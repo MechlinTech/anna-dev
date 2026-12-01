@@ -1,0 +1,80 @@
+# =============================================================================
+# WordPress / Local WP — files that should NOT go to GitHub
+# Tracked intentionally: custom theme `eleanor-vance` + project docs
+# =============================================================================
+
+# --- Secrets & local environment ---
+app/public/wp-config.php
+app/.envrc
+.env
+.env.*
+*.env
+
+# --- Local WP runtime (not needed on GitHub) ---
+logs/
+conf/
+app/sql/
+*.log
+
+# --- WordPress core (install via WordPress / Local; do not commit) ---
+app/public/wp-admin/
+app/public/wp-includes/
+app/public/index.php
+app/public/license.txt
+app/public/readme.html
+app/public/wp-*.php
+app/public/xmlrpc.php
+app/public/.htaccess
+app/public/local-xdebuginfo.php
+
+# Keep the sample config as a reference (no secrets)
+!app/public/wp-config-sample.php
+
+# --- Media, cache, upgrades (generated / environment-specific) ---
+app/public/wp-content/uploads/
+app/public/wp-content/upgrade/
+app/public/wp-content/cache/
+app/public/wp-content/backup*/
+app/public/wp-content/backups/
+app/public/wp-content/ai1wm-backups/
+app/public/wp-content/debug.log
+app/public/wp-content/advanced-cache.php
+app/public/wp-content/object-cache.php
+app/public/wp-content/wp-cache-config.php
+
+# --- Third-party plugins (install from wordpress.org / vendors) ---
+app/public/wp-content/plugins/*
+!app/public/wp-content/plugins/index.php
+# Uncomment the next line if you add a *custom* plugin you want to track:
+# !app/public/wp-content/plugins/your-custom-plugin/
+
+# --- Default / starter themes (not our project theme) ---
+app/public/wp-content/themes/twentytwenty*/
+app/public/wp-content/themes/hello-elementor/
+app/public/wp-content/themes/index.php
+
+# --- Custom theme: ignore build toolchain binary (large; download when needed) ---
+app/public/wp-content/themes/eleanor-vance/bin/tailwindcss.exe
+app/public/wp-content/themes/eleanor-vance/node_modules/
+app/public/wp-content/themes/eleanor-vance/npm-debug.log*
+
+# --- OS / editor junk ---
+.DS_Store
+Thumbs.db
+Desktop.ini
+ehthumbs.db
+*.swp
+*.swo
+*~
+.idea/
+.vscode/
+*.sublime-project
+*.sublime-workspace
+
+# --- Dependencies / package managers (if added later) ---
+node_modules/
+vendor/
+composer.lock
+package-lock.json
+yarn.lock
+.pnpm-store/

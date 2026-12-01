@@ -1,0 +1,1 @@
+/* Kept for compatibility. Site interactions live in site.js. */
