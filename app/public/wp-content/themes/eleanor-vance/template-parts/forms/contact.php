@@ -69,7 +69,7 @@ $fields  = $contact['fields'];
 	</div>
 
 	<button
-		class="inline-flex items-center justify-center gap-space-sm px-6 py-3.5 rounded-lg bg-primary text-on-primary font-label-lg text-label-lg hover:bg-primary-container transition-all duration-300 hover:-translate-y-0.5"
+		class="btn btn-forest"
 		type="submit"
 		data-contact-submit
 	>

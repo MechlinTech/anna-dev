@@ -59,9 +59,11 @@ module.exports = {
 				'on-tertiary': '#ffffff',
 			},
 			borderRadius: {
-				DEFAULT: '0.125rem',
-				lg: '0.25rem',
-				xl: '0.5rem',
+				DEFAULT: '0.25rem',
+				lg: '0.5rem',
+				xl: '0.75rem',
+				'2xl': '1.25rem',
+				'3xl': '1.75rem',
 				full: '0.75rem',
 			},
 			spacing: {
@@ -110,10 +112,20 @@ module.exports = {
 					'0%': { opacity: '0', transform: 'translate3d(0, 28px, 0)' },
 					'100%': { opacity: '1', transform: 'translate3d(0, 0, 0)' },
 				},
+				'book-float': {
+					'0%, 100%': { transform: 'translate3d(0, 0, 0)' },
+					'50%': { transform: 'translate3d(0, -12px, 0)' },
+				},
+				'cue-bob': {
+					'0%, 100%': { transform: 'translate3d(-50%, 0, 0)', opacity: '0.65' },
+					'50%': { transform: 'translate3d(-50%, 8px, 0)', opacity: '1' },
+				},
 			},
 			animation: {
 				'firefly-drift': 'firefly-drift 4.5s ease-in-out infinite',
 				'reveal-up': 'reveal-up 0.8s ease-out both',
+				'book-float': 'book-float 6s ease-in-out infinite',
+				'cue-bob': 'cue-bob 2.2s ease-in-out infinite',
 			},
 		},
 	},

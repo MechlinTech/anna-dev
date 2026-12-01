@@ -19,7 +19,7 @@ $contact = isset( $args['contact'] ) ? $args['contact'] : ev_contact_content();
 
 	<ul class="space-y-space-md">
 		<?php foreach ( $contact['details'] as $detail ) : ?>
-			<li class="flex items-start gap-space-md rounded-xl bg-surface-container-low p-space-lg">
+			<li class="story-card flex items-start gap-4 p-5">
 				<span class="inline-flex items-center justify-center w-11 h-11 rounded-lg bg-primary-fixed text-on-primary-fixed shrink-0">
 					<span class="material-symbols-outlined text-[22px]"><?php echo esc_html( $detail['icon'] ); ?></span>
 				</span>

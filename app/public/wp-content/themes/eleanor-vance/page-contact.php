@@ -12,16 +12,16 @@ $contact = ev_contact_content();
 <main class="w-full bg-surface" data-page="contact">
 	<?php get_template_part( 'template-parts/contact/hero', null, array( 'contact' => $contact ) ); ?>
 
-	<section class="w-full py-16 lg:py-24">
-		<div class="max-w-7xl mx-auto px-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter lg:gap-12">
+	<section class="w-full py-16 lg:py-24 bg-surface">
+		<div class="max-w-7xl mx-auto px-margin grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
 			<div class="lg:col-span-5">
 				<?php get_template_part( 'template-parts/contact/details', null, array( 'contact' => $contact ) ); ?>
 			</div>
 
 			<div class="lg:col-span-7 reveal">
-				<div class="rounded-xl bg-surface-container-lowest shadow-sm border border-outline-variant/30 p-space-lg sm:p-space-xl">
-					<div class="mb-space-lg space-y-space-sm">
-						<h2 class="font-headline-sm text-headline-sm text-primary"><?php echo esc_html( $contact['form_title'] ); ?></h2>
+				<div class="story-card is-static p-6 sm:p-10">
+					<div class="mb-6 space-y-2">
+						<h2 class="display-section text-primary text-[2rem]"><?php echo esc_html( $contact['form_title'] ); ?></h2>
 						<p class="font-body-md text-body-md text-on-surface-variant"><?php echo esc_html( $contact['form_text'] ); ?></p>
 					</div>
 					<?php get_template_part( 'template-parts/forms/contact', null, array( 'contact' => $contact ) ); ?>

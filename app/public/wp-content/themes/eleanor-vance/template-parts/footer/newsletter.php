@@ -11,10 +11,10 @@ $footer     = isset( $args['footer'] ) ? $args['footer'] : ev_footer_config();
 $newsletter = $footer['newsletter'];
 ?>
 <div class="lg:col-span-4 reveal">
-	<h3 class="font-label-sm text-label-sm uppercase tracking-widest text-secondary mb-space-sm">
+	<h3 class="font-label-sm text-label-sm uppercase tracking-widest text-secondary-fixed mb-space-sm">
 		<?php echo esc_html( $newsletter['title'] ); ?>
 	</h3>
-	<p class="font-body-sm text-body-sm text-on-surface-variant mb-space-md">
+	<p class="font-body-sm text-body-sm text-on-primary/70 mb-space-md">
 		<?php echo esc_html( $newsletter['text'] ); ?>
 	</p>
 	<form class="flex flex-col sm:flex-row gap-space-sm" data-newsletter-form novalidate>
@@ -29,7 +29,7 @@ $newsletter = $footer['newsletter'];
 			required
 		/>
 		<button
-			class="inline-flex items-center justify-center gap-space-sm px-5 py-3 rounded-lg bg-secondary-container text-on-secondary-fixed font-label-lg text-label-lg hover:bg-secondary-fixed transition-all duration-300 hover:-translate-y-0.5 shrink-0"
+			class="btn btn-gold shrink-0"
 			type="submit"
 			data-newsletter-submit
 		>
