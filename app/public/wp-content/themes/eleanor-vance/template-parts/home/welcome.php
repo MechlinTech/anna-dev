@@ -9,20 +9,35 @@
 
 $welcome = isset( $args['welcome'] ) ? $args['welcome'] : ev_home_welcome();
 ?>
-<section class="w-full bg-surface py-24 lg:py-32" id="welcome-story">
-	<div class="max-w-7xl mx-auto px-margin grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-		<div class="lg:col-span-6 space-y-6 reveal">
-			<span class="section-kicker"><?php echo esc_html( $welcome['eyebrow'] ); ?></span>
+<section class="w-full bg-surface-container-lowest py-16 sm:py-20 lg:py-28 scroll-mt-20" id="<?php echo esc_attr( $welcome['id'] ); ?>">
+	<div class="max-w-7xl mx-auto px-margin grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
+		<div class="lg:col-span-6 reveal">
 			<h2 class="display-section text-primary"><?php echo esc_html( $welcome['title'] ); ?></h2>
-			<p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed"><?php echo esc_html( $welcome['text'] ); ?></p>
-			<p class="pull-quote"><?php echo esc_html( $welcome['aside'] ); ?></p>
+			<p class="drop-cap font-body-lg text-body-lg text-on-surface-variant mt-6"><?php echo esc_html( $welcome['text'] ); ?></p>
+			<blockquote class="pull-quote mt-6"><?php echo esc_html( $welcome['quote'] ); ?></blockquote>
+			<?php if ( ! empty( $welcome['stats'] ) ) : ?>
+				<dl class="stat-row mt-8">
+					<?php foreach ( $welcome['stats'] as $stat ) : ?>
+						<div>
+							<dt><?php echo esc_html( $stat['value'] ); ?></dt>
+							<dd><?php echo esc_html( $stat['label'] ); ?></dd>
+						</div>
+					<?php endforeach; ?>
+				</dl>
+			<?php endif; ?>
+			<div class="mt-8">
+				<a class="btn btn-outline" href="<?php echo esc_url( $welcome['cta']['url'] ); ?>">
+					<span><?php echo esc_html( $welcome['cta']['label'] ); ?></span>
+				</a>
+			</div>
 		</div>
 		<div class="lg:col-span-6 reveal">
-			<div class="offset-frame">
-				<div class="relative z-10 rounded-3xl overflow-hidden bg-surface-container p-3 gold-ring">
-					<img class="w-full aspect-[4/3] object-cover rounded-2xl" alt="<?php echo esc_attr( $welcome['alt'] ); ?>" src="<?php echo esc_url( $welcome['image'] ); ?>" loading="lazy" decoding="async"/>
+			<figure class="welcome-figure">
+				<div class="welcome-frame">
+					<img alt="<?php echo esc_attr( $welcome['alt'] ); ?>" src="<?php echo esc_url( $welcome['image'] ); ?>" width="960" height="720" loading="lazy" decoding="async"/>
 				</div>
-			</div>
+				<figcaption><?php echo esc_html( $welcome['caption'] ); ?></figcaption>
+			</figure>
 		</div>
 	</div>
 </section>

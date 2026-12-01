@@ -18,29 +18,73 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 function ev_footer_config() {
 	$identity = ev_site_identity();
-	$nav      = ev_nav_items();
-
-	$explore = array();
-	foreach ( $nav as $item ) {
-		$explore[] = array(
-			'label' => $item['label'],
-			'url'   => $item['url'],
-		);
-	}
+	$contact  = function_exists( 'ev_contact_url' ) ? ev_contact_url() : home_url( '/contact/' );
+	$journal  = function_exists( 'ev_journal_url' ) ? ev_journal_url() : home_url( '/journal/' );
 
 	return array(
-		'brand'      => array(
+		'brand'   => array(
 			'name'    => $identity['author_name'],
 			'tagline' => $identity['tagline'],
 			'blurb'   => $identity['footer_blurb'] ?? $identity['tagline'],
 		),
-		'columns'    => array(
+		'columns' => array(
 			array(
 				'title' => 'Explore',
-				'links' => $explore,
+				'links' => array(
+					array(
+						'label' => 'Home',
+						'url'   => home_url( '/' ),
+					),
+					array(
+						'label' => 'The Books',
+						'url'   => home_url( '/#books-showcase' ),
+					),
+					array(
+						'label' => 'The World',
+						'url'   => home_url( '/#the-realm' ),
+					),
+					array(
+						'label' => 'Characters',
+						'url'   => home_url( '/#characters' ),
+					),
+				),
+			),
+			array(
+				'title' => 'Realm',
+				'links' => array(
+					array(
+						'label' => 'About',
+						'url'   => home_url( '/#about-author' ),
+					),
+					array(
+						'label' => 'Journal',
+						'url'   => $journal,
+					),
+					array(
+						'label' => 'Prologue',
+						'url'   => home_url( '/#welcome-story' ),
+					),
+				),
+			),
+			array(
+				'title' => 'Correspondence',
+				'links' => array(
+					array(
+						'label' => 'Write a letter',
+						'url'   => $contact,
+					),
+					array(
+						'label' => 'Press',
+						'url'   => $contact,
+					),
+					array(
+						'label' => 'Rights',
+						'url'   => $contact,
+					),
+				),
 			),
 		),
-		'social'     => array(
+		'social'  => array(
 			array(
 				'label' => 'Email',
 				'icon'  => 'mail',
@@ -51,26 +95,14 @@ function ev_footer_config() {
 				'icon'  => 'instagram',
 				'url'   => $identity['instagram'],
 			),
-			array(
-				'label' => 'Contact',
-				'icon'  => 'forum',
-				'url'   => ev_contact_url(),
-			),
 		),
-		'newsletter' => array(
-			'title'       => 'Letters from the Realm',
-			'text'        => 'Chapter excerpts, release notes, and quiet lore — delivered when the forest whispers.',
-			'placeholder' => 'you@example.com',
-			'button'      => 'Subscribe',
-			'success'     => 'Welcome to the realm — you are on the list.',
-		),
-		'bottom'     => array(
+		'bottom'  => array(
 			'copyright' => sprintf(
 				'© %1$s %2$s. All rights reserved.',
 				gmdate( 'Y' ),
 				$identity['author_name']
 			),
-			'note'      => $identity['footer_note'] ?? 'Crafted with wonder for readers of enchanted forests.',
+			'note'      => $identity['footer_note'] ?? '',
 		),
 	);
 }

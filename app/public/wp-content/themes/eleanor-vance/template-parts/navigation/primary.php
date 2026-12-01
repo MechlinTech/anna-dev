@@ -7,10 +7,10 @@
 
 $items = ev_nav_items();
 ?>
-<nav class="primary-nav hidden md:flex items-center gap-1" aria-label="Primary" data-primary-nav>
+<nav class="primary-nav hidden lg:flex items-center gap-0.5" aria-label="<?php echo esc_attr__( 'Primary', 'eleanor-vance' ); ?>" data-primary-nav>
 	<?php foreach ( $items as $item ) : ?>
 		<a
-			class="nav-link font-label-lg text-label-lg px-3 py-1.5"
+			class="nav-link"
 			data-nav-section="<?php echo esc_attr( $item['section'] ); ?>"
 			href="<?php echo esc_url( $item['url'] ); ?>"
 		>

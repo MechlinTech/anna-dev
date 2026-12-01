@@ -28,10 +28,11 @@ function ev_home_content() {
 		'hero'       => ev_home_hero(),
 		'welcome'    => ev_home_welcome(),
 		'books'      => ev_home_books(),
-		'characters' => ev_home_characters(),
 		'realm'      => ev_home_realm(),
+		'characters' => ev_home_characters(),
 		'about'      => ev_home_about(),
-		'cta'        => ev_home_cta(),
+		'letters'    => ev_home_letters(),
+		'quote'      => ev_home_quote(),
 	);
 
 	return $content;
@@ -43,64 +44,46 @@ function ev_home_content() {
  * @return array<string,mixed>
  */
 function ev_home_hero() {
-	$identity = ev_site_identity();
-
 	return array(
-		'badge'       => $identity['author_name'],
-		'title'       => 'Step Into a World of Wonder, Magic & Adventure',
-		'text'        => 'Discover a world of extraordinary characters, magical adventures and unforgettable stories.',
-		'primary_cta' => array(
-			'label' => 'Explore the Books',
+		'eyebrow'       => 'The Elderwood Chronicles',
+		'title'         => 'Where forests remember',
+		'title_accent'  => 'every secret.',
+		'text'          => 'A trilogy of folklore, whispered woodland secrets, and quiet magic — written for readers who still believe the rustle of an enchanted leaf.',
+		'primary_cta'   => array(
+			'label' => 'Begin the journey',
 			'url'   => '#books-showcase',
 		),
 		'secondary_cta' => array(
-			'label' => 'Meet the Author',
-			'url'   => '#about-author',
-		),
-		'background'  => ev_img(
-			'hero-forest.jpg',
-			'https://lh3.googleusercontent.com/aida-public/AB6AXuADbJWFXFwn1XcITwsQWOdG8oh_nCOXW_anj3CfNKhbYPT7-4rx6yKMEMLv_hpmmSEFQAavZf7PYtVdz_cDFZMG6q2j5l5y8L7iOq36QeQJq5pw4NVC5pSP4grCT2VExzvr2mc0NDjlCxvVPm-dtdS044EeVv1r9c7xCvKN-EZdO7hjvTp7olYeFFgrGU9oVdgEmRmeHycO9TozZ8kvkU6qa1b-Mvo8bcXWuWxxTE6E'
-		),
-		'companion'   => array(
-			'label' => 'Companion',
-			'name'  => 'Pip, the Lantern Fox',
-			'image' => ev_img(
-				'companion-fox.jpg',
-				'https://lh3.googleusercontent.com/aida-public/AB6AXuArJ-OHqNpoV_VhGL5gEbs4liPLTDKjrcaVfRPIyob1gvIp08tAN9a0Xv_5vk_U053N59anpR65PJAloQMhludhdw8LwJtgTaV99Q4AcVE6afmTKuLRPxP7p3dwjlYDorw3v_6TOrjPbQW5LKb4hMiV5iVN1oNsIveXRK15--ZPURbYuh_aKECEKeZWT4eZWT19NjmUV9_Em7n3rgjBkI2WeeWsnrQRvwOkwq16D067'
-			),
-			'alt'   => 'Pip the lantern fox.',
+			'label' => 'Read the prologue',
+			'url'   => '#welcome-story',
 		),
 		'featured_books' => array(
 			array(
-				'id'      => 'secondary-left',
-				'title'   => 'Bells of Silvermere',
-				'image'   => ev_img(
+				'id'    => 'left',
+				'title' => 'Bells of Silvermere',
+				'image' => ev_img(
 					'hero-book-2.jpg',
 					'https://lh3.googleusercontent.com/aida-public/AB6AXuDCmehEi_ETNsOtat_u4vnLkllYDy3BjbJh4eT5PNdgm_zS38XIcRWWRDKEIDNzMx6ekIUsi0OWY_1uEmXdU-zGRqSHbR6En_zN_2HHSzICgMoaWcUKLS6Hh-ME6gAhMjbf-ge5opdm2tieixI7EiTlbQls2aWvnSx53KBu4B7aQjrkvHAOyDeVtrCNrvx60eICkNRA8c9-tJw6e-nvrQ--L6AgK6lRsL07WeWRXo6W'
 				),
-				'alt'     => 'Cover art for Bells of Silvermere.',
-				'primary' => false,
+				'alt'   => 'Cover art for Bells of Silvermere.',
 			),
 			array(
-				'id'      => 'secondary-right',
-				'title'   => 'The Starlit Conservatory',
-				'image'   => ev_img(
+				'id'    => 'center',
+				'title' => 'The Starlit Conservatory',
+				'image' => ev_img(
 					'hero-book-3.jpg',
 					'https://lh3.googleusercontent.com/aida-public/AB6AXuCPSDnrQsTTwRJN121R04csE-W5EygpltijQdV3QQ_II6xAmODL2SyGI5UqBS2sV0d6FWSjCJ1J7iBRTqCrDWZwOI-Ilthts7yNeD5n10IUrntuBUijJcCkBB3V_Fvbm-hG0bcSk76sIuCQB25yDRcxleGvsdyZbcGejltcGhR7yfRHAAvFxfWfgxmm4m3vBWqxsHtfu2az6pVDyTS5nO03d57FKlyXhDwT1Ttpqu15'
 				),
-				'alt'     => 'Cover art for The Starlit Conservatory.',
-				'primary' => false,
+				'alt'   => 'Cover art for The Starlit Conservatory.',
 			),
 			array(
-				'id'      => 'primary',
-				'title'   => 'The Whispering Oak',
-				'eyebrow' => 'Book I',
-				'image'   => ev_img(
+				'id'    => 'right',
+				'title' => 'The Whispering Oak',
+				'image' => ev_img(
 					'hero-book-1.jpg',
 					'https://lh3.googleusercontent.com/aida-public/AB6AXuDnj_s2GFMPE38zrwYA5ece9BCeUVy8-onjtA39UEAAQpxGA7Xj4vViFNQl7IpAvLqsfiWaKjvg4sZ-oFrH4VugHi-XXphCHEOTZbcG4m7wrdVeSQCBNb3pE4JWeJ2HV1mI6U5beDqqV4zQH_IO1UTZ9BxzR3Nidzx9WRbSFaXVizoB0-lhfFZ7-GHS_x-I_mdKtQFvLwK75whVatSGdZHUy2ChoNRvt-Z5pXqWJiON'
 				),
-				'alt'     => 'Cover art for The Whispering Oak.',
-				'primary' => true,
+				'alt'   => 'Cover art for The Whispering Oak.',
 			),
 		),
 	);
@@ -113,34 +96,52 @@ function ev_home_hero() {
  */
 function ev_home_welcome() {
 	return array(
-		'eyebrow' => '01 / Prologue',
-		'title'   => 'Welcome to the Story',
-		'text'    => 'Step beyond the edge of the ordinary map into a realm woven from ancient folklore, whispered woodland secrets, and quiet, enduring magic. Here, every turning page reveals lantern-lit clearings, forgotten alliances, and heroes who find their courage in the most unexpected places.',
-		'aside'   => 'Written for readers who still believe in the rustle of enchanted leaves and the warmth of a hearthside tale, these stories invite you to linger, wonder, and belong.',
+		'id'      => 'welcome-story',
+		'title'   => 'A doorway between maps and myth',
+		'text'    => 'Cross the last inked road and the realm begins. Ancient folklore, lantern-lit clearings, and quiet, enduring magic wait on the other side of the page — for readers who still listen when the leaves speak.',
+		'quote'   => 'I still believe the rustle of an enchanted leaf is a kind of map, if you are patient enough to read it.',
+		'cta'     => array(
+			'label' => 'Enter the realm',
+			'url'   => '#the-realm',
+		),
+		'stats'   => array(
+			array(
+				'value' => '3',
+				'label' => 'Volumes',
+			),
+			array(
+				'value' => '12',
+				'label' => 'Years in the telling',
+			),
+			array(
+				'value' => '4',
+				'label' => 'Hearts of the realm',
+			),
+		),
 		'image'   => ev_img(
 			'welcome-book.jpg',
 			'https://lh3.googleusercontent.com/aida-public/AB6AXuDYonEzrjirupCVriuVSTvwl9mzX4P3tEs3JvzSa4tEJeDHvfUBLw5qP94umXpq7OhqrSWEzG2IrUrlvjggmddovKrCG02CGY27zc50lAExrl8dFbBTLWWlisUqkE6AfRBvQSiIr-ACl73AxpvTrMENVTBB1CaAAMVCTELROZAgSH_6_fA1LhqmgRbFrQMy2LLNqXSLCno7ewx3neFuGCGeyqn0HuiczCyiH0FlPZV2'
 		),
 		'alt'     => 'An open antique book resting on a mossy stone table in a sunlit forest clearing.',
+		'caption' => 'The first page, still warm from the hearth.',
 	);
 }
 
 /**
- * Book series cards + dialogs.
+ * Book series cards and dialogs.
  *
  * @return array<string,mixed>
  */
 function ev_home_books() {
 	return array(
-		'id'      => 'books-showcase',
-		'eyebrow' => '02 / The Chronicles',
-		'title'   => 'Discover the Book Series',
-		'text'    => 'Begin your journey with the first volume or explore the complete collection of tales from the realm.',
-		'items'   => array(
+		'id'    => 'books-showcase',
+		'title' => 'Three volumes. One living realm.',
+		'items' => array(
 			array(
 				'id'       => 'book-1',
 				'volume'   => 'Book I',
 				'title'    => 'The Whispering Oak',
+				'subtitle' => 'The Cartographer’s Key',
 				'excerpt'  => 'When a forgotten key surfaces beneath the roots of the Whispering Oak, a reluctant cartographer must cross into a realm where memories are traded like gold.',
 				'dialog'   => 'A reluctant cartographer follows a forgotten key into a woodland where memories are currency and every path remembers who walked it last.',
 				'image'    => ev_img(
@@ -153,8 +154,9 @@ function ev_home_books() {
 				'id'       => 'book-2',
 				'volume'   => 'Book II',
 				'title'    => 'Bells of Silvermere',
+				'subtitle' => 'A Sunken Pact',
 				'excerpt'  => 'Across the Silvermere, ancient bells begin to chime beneath the water, awakening a pact made centuries ago between the woodland spirits and the crown.',
-				'dialog'   => 'Sunken bells awaken an ancient pact, drawing woodland spirits and crown alike into a story that begins beneath the waterline.',
+				'dialog'   => 'Sunken bells awaken an ancient pact, drawing woodland spirits and the crown alike into a story that begins beneath the waterline.',
 				'image'    => ev_img(
 					'series-book-2.jpg',
 					'https://lh3.googleusercontent.com/aida-public/AB6AXuC20WXkHUqOtfhwSlGJkW9A1Uctg5uq_4-21pIOS8ZowqygvGBwkBdXiDV62r2YJnVdGiDFkzNfw7ATVtq7CFzrKRf3k4imPCCZduOMBCbiichL39wj-hQbprdnv4Dwdgv01tYkGuGH--7UXV7K8ezBntQkF_PIOWhOdNido8c9svUlOxhsvbqLuXxIracbkfTRD-w6wGWNbFCRVCAVP2iJo6UrcRlXlfwdlPc3qHs0'
@@ -165,6 +167,7 @@ function ev_home_books() {
 				'id'       => 'book-3',
 				'volume'   => 'Book III',
 				'title'    => 'The Starlit Conservatory',
+				'subtitle' => 'The Last Prophecy',
 				'excerpt'  => 'As winter settles over the Starlit Conservatory, the final threads of the prophecy converge, demanding a choice that will reshape the magic of the realm forever.',
 				'dialog'   => 'Winter settles over the conservatory as prophecy threads converge, asking one final choice that will reshape the realm’s magic.',
 				'image'    => ev_img(
@@ -178,21 +181,50 @@ function ev_home_books() {
 }
 
 /**
- * Character cards + dialogs.
+ * Realm places.
+ *
+ * @return array<string,mixed>
+ */
+function ev_home_realm() {
+	return array(
+		'id'    => 'the-realm',
+		'title' => 'Elderwood, Silvermere, and the paths between.',
+		'text'  => 'Three corners of a living realm, each with its own weather and its own memory. Every path remembers who walked it last.',
+		'places' => array(
+			array(
+				'icon'  => 'park',
+				'title' => 'The Whispering Canopy',
+				'text'  => 'Lantern-lit boughs where the oldest trees keep the realm’s memory in their rings.',
+			),
+			array(
+				'icon'  => 'water_drop',
+				'title' => 'Silvermere Depths',
+				'text'  => 'Sunken bells beneath the lake, still keeping a pact the crown tried to forget.',
+			),
+			array(
+				'icon'  => 'auto_awesome',
+				'title' => 'The High Conservatory',
+				'text'  => 'A winter house of glass and starlight, where the last threads of prophecy meet.',
+			),
+		),
+	);
+}
+
+/**
+ * Character cards and dialogs.
  *
  * @return array<string,mixed>
  */
 function ev_home_characters() {
 	return array(
 		'id'      => 'characters',
-		'eyebrow' => '03 / Dramatis Personae',
-		'title'   => 'Meet the Characters',
-		'text'    => 'Every legend is carried by the hearts of those who dare to walk its paths.',
+		'eyebrow' => 'The company',
+		'title'   => 'The hearts that carry the legend',
 		'items'   => array(
 			array(
 				'id'     => 'character-1',
 				'name'   => 'Mira Quill',
-				'role'   => 'The Cartographer',
+				'role'   => 'Cartographer',
 				'excerpt'=> 'A quiet keeper of forgotten trails who can hear the ink whisper when a map is drawn under starlight.',
 				'dialog' => 'Mira charts forgotten trails and listens for the soft ink-whisper that appears when maps are drawn under starlight.',
 				'image'  => ev_img(
@@ -204,7 +236,7 @@ function ev_home_characters() {
 			array(
 				'id'     => 'character-2',
 				'name'   => 'Thornwick',
-				'role'   => 'Warden of the Oaks',
+				'role'   => 'Warden',
 				'excerpt'=> 'Sworn to protect the ancient roots of the realm, he remembers every promise spoken beneath the canopy.',
 				'dialog' => 'Thornwick guards the ancient roots and keeps every promise spoken beneath the canopy.',
 				'image'  => ev_img(
@@ -216,7 +248,7 @@ function ev_home_characters() {
 			array(
 				'id'     => 'character-3',
 				'name'   => 'Lumen Vale',
-				'role'   => 'The Starlight Alchemist',
+				'role'   => 'Alchemist',
 				'excerpt'=> 'An inventive tinkerer whose pocket-sized lanterns trap fleeting memories and warm the coldest nights.',
 				'dialog' => 'Lumen crafts pocket lanterns that hold fleeting memories and bring warmth to the coldest nights.',
 				'image'  => ev_img(
@@ -228,7 +260,7 @@ function ev_home_characters() {
 			array(
 				'id'     => 'character-4',
 				'name'   => 'Nyx',
-				'role'   => 'The Silent Sentinel',
+				'role'   => 'Sentinel',
 				'excerpt'=> 'A watcher of the twilight borders who speaks only in riddles, yet never fails those in genuine need.',
 				'dialog' => 'Nyx watches the twilight borders, answering only in riddles, yet never failing those in genuine need.',
 				'image'  => ev_img(
@@ -242,29 +274,7 @@ function ev_home_characters() {
 }
 
 /**
- * Realm section.
- *
- * @return array<string,mixed>
- */
-function ev_home_realm() {
-	return array(
-		'eyebrow' => '04 / The Realm',
-		'title'   => 'Explore the Magical World',
-		'text'    => 'From the lantern-lit boughs of Elderwood to the sunken chimes of Silvermere, every corner of this universe is steeped in living lore, seasonal festivals, and quiet wonders waiting to be charted.',
-		'cta'     => array(
-			'label' => 'Journey Into the Books',
-			'url'   => '#books-showcase',
-		),
-		'image'   => ev_img(
-			'realm.jpg',
-			'https://lh3.googleusercontent.com/aida-public/AB6AXuBwN-S_nKlJ59yfzC-UWOgZa1_NyoYPNiL4I2Q70bdYO68g1QcTkbYsm9JwXsyysR6SnCWlzrR4ClRG6HsoEug0rqrL7slwjkKNoMwjD58lNIgBvK0ovVMWqVcKKMYCF9Qr4vPHnt_6Bwio-6-K43oj6B2oVCg2oJsSzzuhO8ci4VumJ5jMMe5GaaHnjdp3EwuoTLhTVEJx33mgZJKrCcptN69noLW17OKXQcPLFlOR'
-		),
-		'alt'     => 'An enchanted valley at dusk with treehouse villages nestled in giant oaks.',
-	);
-}
-
-/**
- * About author section.
+ * About the author.
  *
  * @return array<string,mixed>
  */
@@ -273,36 +283,59 @@ function ev_home_about() {
 
 	return array(
 		'id'      => 'about-author',
-		'eyebrow' => '05 / The Storyteller',
-		'title'   => 'About the Author',
-		'text'    => $identity['author_name'] . ' is an author of whimsical, atmospheric fantasy inspired by mist-covered woodlands, antique folklore, and the quiet magic of everyday wonder. When not charting new realms by candlelight, they can be found wandering forest trails with a battered notebook and a pocketful of acorns.',
+		'title'   => 'About Eleanor Vance',
+		'role'    => 'Author',
+		'text'    => $identity['author_name'] . ' writes whimsical, atmospheric fantasy drawn from mist-covered woodlands, antique folklore, and the quiet magic of everyday wonder. When she is not charting a new realm by candlelight, she is on a forest trail with a battered notebook and a pocketful of acorns.',
 		'cta'     => array(
-			'label' => 'Write to Eleanor',
+			'label' => 'Write a letter',
 			'url'   => function_exists( 'ev_contact_url' ) ? ev_contact_url() : home_url( '/contact/' ),
+		),
+		'stats'   => array(
+			array(
+				'value' => '1,248',
+				'label' => 'Readers who lingered',
+			),
+			array(
+				'value' => '32',
+				'label' => 'Lands charted',
+			),
+			array(
+				'value' => '18',
+				'label' => 'Seasons told',
+			),
 		),
 		'image'   => ev_img(
 			'author.jpg',
 			'https://lh3.googleusercontent.com/aida-public/AB6AXuAqf1QAhBILJ9ieAQEJPZWfcGPOENWDWh_J0fDzGnvxWZi5SWvT44XAXrVseb9ZG8pejVl_aP6cvRzXG-A9MJS4mjjX1ZKq9JGo5siAoKjMLTondb-BlgWlj5p1Mo2zcSlGOq-qKT6-vsugrQfrl8qLBoHk8PaxvP8y0Ko9gVhg1wat8-oolLUAKMxDOK5vcZTiLto8kL2Fe6nRQw7e3Ic1BKE1lW3kuMLVDzeItV7J'
 		),
-		'alt'     => 'Portrait of Eleanor Vance in a candlelit study.',
+		'alt'     => 'Portrait of Eleanor Vance.',
 	);
 }
 
 /**
- * Closing CTA section.
+ * Newsletter band.
  *
- * @return array<string,mixed>
+ * @return array<string,string>
  */
-function ev_home_cta() {
-	$hero = ev_home_hero();
-
+function ev_home_letters() {
 	return array(
-		'title'      => 'Your Next Great Adventure Awaits',
-		'text'       => 'Open the first chapter and step into a world of enchanted forests, timeless friendships, and unforgettable magic.',
-		'cta'        => array(
-			'label' => 'Discover the Books',
-			'url'   => '#books-showcase',
-		),
-		'background' => $hero['background'],
+		'id'          => 'letters',
+		'title'       => 'Letters from the Realm',
+		'text'        => 'A quiet note when a new chapter, a map, or a season is ready to be read.',
+		'placeholder' => 'Email address',
+		'button'      => 'Join the list',
+		'success'     => 'Welcome to the realm — you are on the list.',
+	);
+}
+
+/**
+ * Closing quotation.
+ *
+ * @return array<string,string>
+ */
+function ev_home_quote() {
+	return array(
+		'text' => 'Where the map’s ink first listens for the old adventure.',
+		'cite' => 'Mira Quill',
 	);
 }

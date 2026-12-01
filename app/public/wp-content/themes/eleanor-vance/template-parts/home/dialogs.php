@@ -19,6 +19,9 @@ $characters = isset( $args['characters'] ) ? $args['characters'] : ev_home_chara
 			<div class="sm:col-span-3 p-6 sm:p-8 space-y-4 flex flex-col">
 				<span class="section-kicker"><?php echo esc_html( $book['volume'] ); ?></span>
 				<h3 class="display-section text-primary text-[2rem]"><?php echo esc_html( $book['title'] ); ?></h3>
+				<?php if ( ! empty( $book['subtitle'] ) ) : ?>
+					<p class="book-subtitle"><?php echo esc_html( $book['subtitle'] ); ?></p>
+				<?php endif; ?>
 				<p class="font-body-md text-body-md text-on-surface-variant flex-grow"><?php echo esc_html( $book['dialog'] ); ?></p>
 				<button class="btn btn-forest self-start" type="button" data-close-detail>Close</button>
 			</div>

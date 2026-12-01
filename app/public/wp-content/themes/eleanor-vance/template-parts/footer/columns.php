@@ -10,20 +10,16 @@
 $footer  = isset( $args['footer'] ) ? $args['footer'] : ev_footer_config();
 $columns = isset( $footer['columns'] ) ? $footer['columns'] : array();
 ?>
-<div class="lg:col-span-4 reveal">
+<div class="lg:col-span-8 grid grid-cols-2 sm:grid-cols-3 gap-8 sm:gap-6 reveal">
 	<?php foreach ( $columns as $column ) : ?>
-		<div>
-			<h3 class="font-label-sm text-label-sm uppercase tracking-widest text-secondary-fixed mb-space-md">
+		<div class="min-w-0">
+			<h3 class="font-label-sm text-label-sm uppercase tracking-widest text-secondary mb-4">
 				<?php echo esc_html( $column['title'] ); ?>
 			</h3>
-			<ul class="space-y-space-sm">
+			<ul class="space-y-2.5">
 				<?php foreach ( $column['links'] as $link ) : ?>
 					<li>
-						<a
-							class="font-body-sm text-body-sm text-on-primary/70 hover:text-secondary-fixed transition-colors"
-							href="<?php echo esc_url( $link['url'] ); ?>"
-							<?php echo 0 === strpos( (string) $link['url'], 'mailto:' ) ? '' : ( 0 === strpos( (string) $link['url'], 'http' ) && false === strpos( (string) $link['url'], home_url() ) ? 'target="_blank" rel="noopener noreferrer"' : '' ); ?>
-						>
+						<a class="footer-link" href="<?php echo esc_url( $link['url'] ); ?>">
 							<?php echo esc_html( $link['label'] ); ?>
 						</a>
 					</li>

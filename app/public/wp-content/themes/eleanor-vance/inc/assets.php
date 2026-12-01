@@ -48,6 +48,7 @@ function ev_assets() {
 			'nonce'     => wp_create_nonce( 'ev_forms' ),
 			'isHome'    => is_front_page(),
 			'isContact' => is_page( 'contact' ),
+			'isJournal' => is_page( 'journal' ),
 		)
 	);
 }

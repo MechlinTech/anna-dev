@@ -19,6 +19,7 @@ $ev_includes = array(
 	'/inc/helpers.php',
 	'/inc/setup.php',
 	'/inc/assets.php',
+	'/inc/journal.php',
 	'/inc/navigation.php',
 	'/inc/content-home.php',
 	'/inc/contact.php',

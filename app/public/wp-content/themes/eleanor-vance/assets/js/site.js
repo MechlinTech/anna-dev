@@ -7,7 +7,8 @@
 	var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 	var config = window.evTheme || {};
 	var isHome = !!config.isHome;
-	var isContact = !!config.isContact;
+	var isJournal = !!config.isJournal;
+	var desktopNav = window.matchMedia('(min-width: 1024px)');
 
 	function closeMenu() {
 		if (!menu || !toggle) {
@@ -53,6 +54,18 @@
 				closeMenu();
 			}
 		});
+
+		function closeMenuOnDesktop() {
+			if (desktopNav.matches) {
+				closeMenu();
+			}
+		}
+
+		if (typeof desktopNav.addEventListener === 'function') {
+			desktopNav.addEventListener('change', closeMenuOnDesktop);
+		} else if (typeof desktopNav.addListener === 'function') {
+			desktopNav.addListener(closeMenuOnDesktop);
+		}
 	}
 
 	function updateHeader() {
@@ -60,27 +73,9 @@
 			return;
 		}
 
-		if (!isHome) {
-			header.classList.remove('is-hero');
-			header.classList.add('is-solid');
-			header.querySelectorAll('.site-brand, .menu-toggle').forEach(function (el) {
-				el.classList.add('text-primary');
-			});
-			return;
-		}
-
-		var pastHero = window.scrollY > 48;
-		header.classList.toggle('is-hero', !pastHero);
-		header.classList.toggle('is-solid', pastHero);
-		if (!pastHero) {
-			header.querySelectorAll('.site-brand, .menu-toggle').forEach(function (el) {
-				el.classList.remove('text-primary');
-			});
-		} else {
-			header.querySelectorAll('.site-brand, .menu-toggle').forEach(function (el) {
-				el.classList.add('text-primary');
-			});
-		}
+		header.classList.remove('is-hero');
+		header.classList.add('is-solid');
+		header.classList.toggle('is-scrolled', window.scrollY > 8);
 	}
 
 	function setActiveSection(id) {
@@ -97,8 +92,8 @@
 	}
 
 	function updateActiveNav() {
-		if (isContact) {
-			setActiveSection('contact');
+		if (isJournal) {
+			setActiveSection('journal');
 			return;
 		}
 
@@ -108,8 +103,9 @@
 		}
 
 		var sections = [
-			{ id: 'home', el: document.querySelector('main > .flex > section') },
+			{ id: 'home', el: document.getElementById('home') },
 			{ id: 'books-showcase', el: document.getElementById('books-showcase') },
+			{ id: 'the-realm', el: document.getElementById('the-realm') },
 			{ id: 'characters', el: document.getElementById('characters') },
 			{ id: 'about-author', el: document.getElementById('about-author') },
 		];
