@@ -7,11 +7,11 @@
 
 $items = ev_nav_items();
 ?>
-<div id="mobile-nav" class="mobile-nav md:hidden absolute left-0 right-0 top-16 bg-surface shadow-lg px-margin" data-mobile-nav>
-	<nav class="flex flex-col gap-space-sm py-4" aria-label="Mobile" data-mobile-links>
+<div id="mobile-nav" class="mobile-nav md:hidden absolute left-0 right-0 top-16 bg-surface/95 backdrop-blur-xl shadow-2xl border-b border-outline-variant/40 px-margin" data-mobile-nav>
+	<nav class="flex flex-col gap-1 py-5" aria-label="Mobile" data-mobile-links>
 		<?php foreach ( $items as $item ) : ?>
 			<a
-				class="nav-link font-label-lg text-label-lg text-on-surface-variant px-3 py-2 rounded-lg"
+				class="nav-link font-headline-sm text-headline-sm text-primary px-3 py-3 rounded-xl border border-transparent hover:border-outline-variant/50 hover:bg-surface-container-low"
 				data-nav-section="<?php echo esc_attr( $item['section'] ); ?>"
 				href="<?php echo esc_url( $item['url'] ); ?>"
 			>

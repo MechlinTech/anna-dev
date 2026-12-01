@@ -24,15 +24,16 @@ $identity = ev_site_identity();
 <?php $header_state = is_front_page() ? 'is-hero' : 'is-solid'; ?>
 <header class="site-header fixed top-0 w-full z-50 <?php echo esc_attr( $header_state ); ?>" data-site-header>
 	<div class="h-16 max-w-7xl mx-auto px-margin flex items-center justify-between">
-		<a class="site-brand font-headline-sm text-headline-sm tracking-tight" href="<?php echo esc_url( home_url( '/' ) ); ?>">
+		<a class="site-brand inline-flex items-center gap-2 font-headline-sm text-headline-sm tracking-tight" href="<?php echo esc_url( home_url( '/' ) ); ?>">
+			<span class="inline-block w-2 h-2 rounded-full bg-secondary-container" aria-hidden="true"></span>
 			<?php echo esc_html( $identity['author_name'] ); ?>
 		</a>
 
 		<?php get_template_part( 'template-parts/navigation/primary' ); ?>
 
 		<div class="flex items-center gap-space-md">
-			<a class="hidden sm:flex w-8 h-8 rounded-full bg-primary items-center justify-center" href="<?php echo esc_url( home_url( '/#about-author' ) ); ?>" aria-label="About the author">
-				<span class="material-symbols-outlined text-on-primary text-[18px]">person</span>
+			<a class="hidden sm:flex w-9 h-9 rounded-full bg-secondary-container text-on-secondary-fixed items-center justify-center shadow-sm hover:-translate-y-0.5 transition-transform" href="<?php echo esc_url( home_url( '/#about-author' ) ); ?>" aria-label="About the author">
+				<span class="material-symbols-outlined text-[18px]">person</span>
 			</a>
 			<button id="menu-toggle" class="menu-toggle md:hidden p-space-xs" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav">
 				<span class="material-symbols-outlined menu-icon" data-menu-icon>menu</span>

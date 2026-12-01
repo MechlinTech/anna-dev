@@ -39,23 +39,6 @@ function ev_footer_config() {
 				'title' => 'Explore',
 				'links' => $explore,
 			),
-			array(
-				'title' => 'Connect',
-				'links' => array(
-					array(
-						'label' => 'Contact',
-						'url'   => ev_contact_url(),
-					),
-					array(
-						'label' => $identity['email'],
-						'url'   => 'mailto:' . $identity['email'],
-					),
-					array(
-						'label' => 'Instagram',
-						'url'   => $identity['instagram'],
-					),
-				),
-			),
 		),
 		'social'     => array(
 			array(
@@ -65,13 +48,13 @@ function ev_footer_config() {
 			),
 			array(
 				'label' => 'Instagram',
-				'icon'  => 'public',
+				'icon'  => 'instagram',
 				'url'   => $identity['instagram'],
 			),
 			array(
-				'label' => 'Books',
-				'icon'  => 'auto_stories',
-				'url'   => home_url( '/#books-showcase' ),
+				'label' => 'Contact',
+				'icon'  => 'forum',
+				'url'   => ev_contact_url(),
 			),
 		),
 		'newsletter' => array(
