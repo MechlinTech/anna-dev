@@ -72,13 +72,6 @@ $characters = array(
 	<div class="relative z-10 max-w-[1280px] mx-auto px-6 sm:px-8 lg:px-12">
 		<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center lg:min-h-[700px]">
 			<div class="lg:col-span-7 flex flex-col items-start gap-4 text-left reveal-on-scroll is-visible">
-				<div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#f1ede6] dark:bg-[#21201a] border border-[#dcd6c8] dark:border-[#3a4a41] shadow-sm">
-					<span class="material-symbols-outlined material-symbols-filled text-[#815600] dark:text-[#fec46b] text-[15px]">auto_awesome</span>
-					<span class="text-[11px] uppercase tracking-widest text-[#815600] dark:text-[#fec46b] font-bold">
-						<?php esc_html_e( 'New York Times & Sunday Times Bestseller', 'eleanor-vance' ); ?>
-					</span>
-				</div>
-
 				<h1 class="font-serif text-4xl sm:text-5xl lg:text-[58px] font-semibold tracking-tight text-[#14241c] dark:text-[#fdf9f1] leading-[1.12]">
 					<?php esc_html_e( 'Where forests remember', 'eleanor-vance' ); ?>
 					<span class="italic text-[#815600] dark:text-[#fec46b] font-normal"><?php esc_html_e( 'every secret.', 'eleanor-vance' ); ?></span>
