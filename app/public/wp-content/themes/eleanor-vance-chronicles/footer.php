@@ -32,23 +32,24 @@ if ( ! defined( 'ABSPATH' ) ) {
 				</p>
 			</div>
 
-			<nav aria-label="<?php esc_attr_e( 'Footer', 'eleanor-vance' ); ?>" class="flex flex-wrap justify-center gap-6">
-				<a class="ev-nav-link text-[11px] uppercase tracking-wider text-[#434844] dark:text-[#d4c4b2] hover:text-[#815600] dark:hover:text-[#fec46b] font-semibold pb-1" href="<?php echo esc_url( home_url( '/#home' ) ); ?>"><?php esc_html_e( 'Home', 'eleanor-vance' ); ?></a>
-				<a class="ev-nav-link text-[11px] uppercase tracking-wider text-[#434844] dark:text-[#d4c4b2] hover:text-[#815600] dark:hover:text-[#fec46b] font-semibold pb-1" href="<?php echo esc_url( home_url( '/#the-chronicles' ) ); ?>"><?php esc_html_e( 'Books', 'eleanor-vance' ); ?></a>
-				<a class="ev-nav-link text-[11px] uppercase tracking-wider text-[#434844] dark:text-[#d4c4b2] hover:text-[#815600] dark:hover:text-[#fec46b] font-semibold pb-1" href="<?php echo esc_url( home_url( '/#the-realm' ) ); ?>"><?php esc_html_e( 'World', 'eleanor-vance' ); ?></a>
-				<a class="ev-nav-link text-[11px] uppercase tracking-wider text-[#434844] dark:text-[#d4c4b2] hover:text-[#815600] dark:hover:text-[#fec46b] font-semibold pb-1" href="<?php echo esc_url( home_url( '/#dramatis-personae' ) ); ?>"><?php esc_html_e( 'Characters', 'eleanor-vance' ); ?></a>
-				<a class="ev-nav-link text-[11px] uppercase tracking-wider text-[#434844] dark:text-[#d4c4b2] hover:text-[#815600] dark:hover:text-[#fec46b] font-semibold pb-1<?php echo is_page( 'about' ) ? ' is-active' : ''; ?>" href="<?php echo esc_url( ev_about_url() ); ?>" data-nav="about"<?php echo is_page( 'about' ) ? ' aria-current="page"' : ''; ?>><?php esc_html_e( 'About', 'eleanor-vance' ); ?></a>
-				<a class="ev-nav-link text-[11px] uppercase tracking-wider text-[#434844] dark:text-[#d4c4b2] hover:text-[#815600] dark:hover:text-[#fec46b] font-semibold pb-1" href="<?php echo esc_url( home_url( '/#dispatch' ) ); ?>"><?php esc_html_e( 'Letters', 'eleanor-vance' ); ?></a>
+			<nav aria-label="<?php esc_attr_e( 'Footer', 'eleanor-vance' ); ?>" class="flex flex-wrap justify-center gap-x-6 gap-y-3">
+				<?php foreach ( ev_primary_nav() as $item ) : ?>
+					<a class="ev-nav-link text-[11px] uppercase tracking-wider text-[#434844] dark:text-[#d4c4b2] hover:text-[#815600] dark:hover:text-[#fec46b] font-semibold pb-1<?php echo $item['current'] ? ' is-active' : ''; ?>" href="<?php echo esc_url( $item['url'] ); ?>" data-nav="<?php echo esc_attr( $item['id'] ); ?>"<?php echo $item['current'] ? ' aria-current="page"' : ''; ?>><?php echo esc_html( $item['label'] ); ?></a>
+				<?php endforeach; ?>
 			</nav>
 
 			<div class="flex justify-center md:justify-end items-center gap-3">
-				<a aria-label="Dispatch Newsletter" class="w-10 h-10 rounded-full bg-white dark:bg-[#21201a] border border-[#e6dfd1] dark:border-[#36352f] flex items-center justify-center text-[#434844] dark:text-[#d4c4b2] hover:text-[#815600] transition-colors shadow-sm" href="<?php echo esc_url( home_url( '/#dispatch' ) ); ?>">
+				<a aria-label="<?php esc_attr_e( 'Contact', 'eleanor-vance' ); ?>" class="w-10 h-10 rounded-full bg-white dark:bg-[#21201a] border border-[#e6dfd1] dark:border-[#36352f] flex items-center justify-center text-[#434844] dark:text-[#d4c4b2] hover:text-[#815600] transition-colors shadow-sm" href="<?php echo esc_url( ev_contact_url() ); ?>">
 					<span class="material-symbols-outlined text-[20px]">mail</span>
 				</a>
-				<a aria-label="Visual Lore" class="w-10 h-10 rounded-full bg-white dark:bg-[#21201a] border border-[#e6dfd1] dark:border-[#36352f] flex items-center justify-center text-[#434844] dark:text-[#d4c4b2] hover:text-[#815600] transition-colors shadow-sm" href="<?php echo esc_url( home_url( '/#the-realm' ) ); ?>">
-					<span class="material-symbols-outlined text-[20px]">photo_camera</span>
+				<a aria-label="<?php esc_attr_e( 'Instagram', 'eleanor-vance' ); ?>" class="w-10 h-10 rounded-full bg-white dark:bg-[#21201a] border border-[#e6dfd1] dark:border-[#36352f] flex items-center justify-center text-[#434844] dark:text-[#d4c4b2] hover:text-[#815600] transition-colors shadow-sm" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">
+					<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+						<rect x="3" y="3" width="18" height="18" rx="5"></rect>
+						<circle cx="12" cy="12" r="4"></circle>
+						<circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle>
+					</svg>
 				</a>
-				<a aria-label="Chronicles" class="w-10 h-10 rounded-full bg-white dark:bg-[#21201a] border border-[#e6dfd1] dark:border-[#36352f] flex items-center justify-center text-[#434844] dark:text-[#d4c4b2] hover:text-[#815600] transition-colors shadow-sm" href="<?php echo esc_url( home_url( '/#the-chronicles' ) ); ?>">
+				<a aria-label="<?php esc_attr_e( 'Books', 'eleanor-vance' ); ?>" class="w-10 h-10 rounded-full bg-white dark:bg-[#21201a] border border-[#e6dfd1] dark:border-[#36352f] flex items-center justify-center text-[#434844] dark:text-[#d4c4b2] hover:text-[#815600] transition-colors shadow-sm" href="<?php echo esc_url( ev_books_url() ); ?>">
 					<span class="material-symbols-outlined text-[20px]">auto_stories</span>
 				</a>
 			</div>

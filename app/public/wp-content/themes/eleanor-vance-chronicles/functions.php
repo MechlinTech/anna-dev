@@ -98,14 +98,165 @@ function ev_about_url() {
 }
 
 /**
+ * Publish a theme page once, then remember its ID.
+ *
+ * @param string $slug   Page slug.
+ * @param string $title  Page title.
+ * @param string $option Option name.
+ */
+function ev_ensure_theme_page( $slug, $title, $option ) {
+	$stored = (int) get_option( $option );
+	if ( $stored ) {
+		$page = get_post( $stored );
+		if ( $page && 'page' === $page->post_type && 'publish' === $page->post_status && $slug === $page->post_name ) {
+			return;
+		}
+	}
+
+	$existing = get_page_by_path( $slug );
+	if ( $existing instanceof WP_Post && 'publish' === $existing->post_status ) {
+		update_option( $option, (int) $existing->ID );
+		return;
+	}
+
+	$page_id = wp_insert_post(
+		array(
+			'post_title'   => $title,
+			'post_name'    => $slug,
+			'post_status'  => 'publish',
+			'post_type'    => 'page',
+			'post_content' => '',
+		),
+		true
+	);
+
+	if ( ! is_wp_error( $page_id ) && $page_id ) {
+		update_option( $option, (int) $page_id );
+	}
+}
+
+/**
+ * Publish Books and Contact so each menu item has a page.
+ */
+function ev_ensure_site_pages() {
+	ev_ensure_theme_page( 'books', __( 'Books', 'eleanor-vance' ), 'ev_books_page_id' );
+	ev_ensure_theme_page( 'contact', __( 'Contact', 'eleanor-vance' ), 'ev_contact_page_id' );
+}
+add_action( 'init', 'ev_ensure_site_pages', 20 );
+
+/**
+ * Permalink for a stored theme page.
+ *
+ * @param string $option Option name.
+ * @param string $slug   Fallback slug.
+ * @return string
+ */
+function ev_theme_page_url( $option, $slug ) {
+	$page_id = (int) get_option( $option );
+	if ( $page_id ) {
+		$url = get_permalink( $page_id );
+		if ( $url ) {
+			return $url;
+		}
+	}
+
+	$page = get_page_by_path( $slug );
+	if ( $page instanceof WP_Post ) {
+		return get_permalink( $page );
+	}
+
+	return home_url( '/' . $slug . '/' );
+}
+
+/**
+ * Permalink for the Books page.
+ *
+ * @return string
+ */
+function ev_books_url() {
+	return ev_theme_page_url( 'ev_books_page_id', 'books' );
+}
+
+/**
+ * Permalink for the Contact page.
+ *
+ * @return string
+ */
+function ev_contact_url() {
+	return ev_theme_page_url( 'ev_contact_page_id', 'contact' );
+}
+
+/**
+ * Which of the four menus matches the current screen.
+ *
+ * @return string
+ */
+function ev_current_nav() {
+	if ( is_page( 'about' ) ) {
+		return 'about';
+	}
+
+	if ( is_page( 'books' ) ) {
+		return 'books';
+	}
+
+	if ( is_page( 'contact' ) ) {
+		return 'contact';
+	}
+
+	if ( is_front_page() ) {
+		return 'home';
+	}
+
+	return '';
+}
+
+/**
+ * The only primary menu: Home, About, Books, Contact.
+ *
+ * @return array<int,array{id:string,label:string,url:string,current:bool}>
+ */
+function ev_primary_nav() {
+	$current = ev_current_nav();
+
+	return array(
+		array(
+			'id'      => 'home',
+			'label'   => __( 'Home', 'eleanor-vance' ),
+			'url'     => home_url( '/' ),
+			'current' => 'home' === $current,
+		),
+		array(
+			'id'      => 'about',
+			'label'   => __( 'About', 'eleanor-vance' ),
+			'url'     => ev_about_url(),
+			'current' => 'about' === $current,
+		),
+		array(
+			'id'      => 'books',
+			'label'   => __( 'Books', 'eleanor-vance' ),
+			'url'     => ev_books_url(),
+			'current' => 'books' === $current,
+		),
+		array(
+			'id'      => 'contact',
+			'label'   => __( 'Contact', 'eleanor-vance' ),
+			'url'     => ev_contact_url(),
+			'current' => 'contact' === $current,
+		),
+	);
+}
+
+/**
  * Mark the About screen so navigation can stay in sync.
  *
  * @param string[] $classes Body classes.
  * @return string[]
  */
 function ev_about_body_class( $classes ) {
-	if ( is_page( 'about' ) ) {
-		$classes[] = 'ev-page-about';
+	$current = ev_current_nav();
+	if ( $current ) {
+		$classes[] = 'ev-page-' . $current;
 	}
 	return $classes;
 }
@@ -126,7 +277,7 @@ function ev_enqueue_assets() {
 		'ev-theme-style',
 		get_stylesheet_uri(),
 		array( 'ev-google-fonts' ),
-		'1.5.7'
+		'1.6.0'
 	);
 
 	wp_enqueue_script(
@@ -146,7 +297,7 @@ function ev_enqueue_assets() {
 		'ev-theme-script',
 		get_template_directory_uri() . '/assets/js/theme.js',
 		array(),
-		'1.5.3',
+		'1.6.1',
 		true
 	);
 
@@ -195,35 +346,91 @@ add_action( 'wp_ajax_ev_dispatch_subscribe', 'ev_handle_dispatch_subscribe' );
 add_action( 'wp_ajax_nopriv_ev_dispatch_subscribe', 'ev_handle_dispatch_subscribe' );
 
 /**
+ * Validate and send a contact letter.
+ *
+ * @return array{ok:bool,message:string}
+ */
+function ev_process_contact_request() {
+	if ( ! empty( $_POST['company'] ) ) {
+		return array(
+			'ok'      => true,
+			'message' => __( 'Your letter has been sealed and dispatched to the Highland Studio.', 'eleanor-vance' ),
+		);
+	}
+
+	$name    = isset( $_POST['name'] ) ? sanitize_text_field( wp_unslash( $_POST['name'] ) ) : '';
+	$email   = isset( $_POST['email'] ) ? sanitize_email( wp_unslash( $_POST['email'] ) ) : '';
+	$topic   = isset( $_POST['topic'] ) ? sanitize_text_field( wp_unslash( $_POST['topic'] ) ) : '';
+	$message = isset( $_POST['message'] ) ? sanitize_textarea_field( wp_unslash( $_POST['message'] ) ) : '';
+
+	if ( '' === $topic ) {
+		$topic = __( 'Reader Letter', 'eleanor-vance' );
+	}
+
+	if ( '' === $name || ! is_email( $email ) || '' === $message ) {
+		return array(
+			'ok'      => false,
+			'message' => __( 'Please complete all required fields.', 'eleanor-vance' ),
+		);
+	}
+
+	if ( strlen( $name ) > 120 || strlen( $topic ) > 160 || strlen( $message ) > 5000 ) {
+		return array(
+			'ok'      => false,
+			'message' => __( 'Please shorten the letter and try again.', 'eleanor-vance' ),
+		);
+	}
+
+	$admin_email = sanitize_email( (string) get_option( 'admin_email' ) );
+	$subject     = sprintf( '[%s] %s from %s', get_bloginfo( 'name' ), $topic, $name );
+	$body        = sprintf( "Name: %s\nEmail: %s\nTopic: %s\n\nMessage:\n%s", $name, $email, $topic, $message );
+	$headers     = array( 'Reply-To: ' . $name . ' <' . $email . '>' );
+
+	$sent = is_email( $admin_email ) ? wp_mail( $admin_email, $subject, $body, $headers ) : false;
+	if ( ! $sent ) {
+		return array(
+			'ok'      => false,
+			'message' => __( 'The letter could not be sent just now. Please try again in a moment.', 'eleanor-vance' ),
+		);
+	}
+
+	return array(
+		'ok'      => true,
+		'message' => __( 'Your letter has been sealed and dispatched to the Highland Studio.', 'eleanor-vance' ),
+	);
+}
+
+/**
  * AJAX Handler: Write to Eleanor Correspondence Form.
  */
 function ev_handle_contact_submit() {
 	check_ajax_referer( 'ev_contact_nonce', 'nonce' );
 
-	$name    = isset( $_POST['name'] ) ? sanitize_text_field( wp_unslash( $_POST['name'] ) ) : '';
-	$email   = isset( $_POST['email'] ) ? sanitize_email( wp_unslash( $_POST['email'] ) ) : '';
-	$topic   = isset( $_POST['topic'] ) ? sanitize_text_field( wp_unslash( $_POST['topic'] ) ) : 'Reader Letter';
-	$message = isset( $_POST['message'] ) ? sanitize_textarea_field( wp_unslash( $_POST['message'] ) ) : '';
-
-	if ( empty( $name ) || ! is_email( $email ) || empty( $message ) ) {
-		wp_send_json_error( array( 'message' => __( 'Please complete all required fields.', 'eleanor-vance' ) ), 400 );
+	$result = ev_process_contact_request();
+	if ( empty( $result['ok'] ) ) {
+		wp_send_json_error( array( 'message' => $result['message'] ), 400 );
 	}
 
-	$admin_email = get_option( 'admin_email' );
-	$subject     = sprintf( '[%s] %s from %s', get_bloginfo( 'name' ), $topic, $name );
-	$body        = sprintf( "Name: %s\nEmail: %s\nTopic: %s\n\nMessage:\n%s", $name, $email, $topic, $message );
-	$headers     = array( 'Reply-To: ' . $name . ' <' . $email . '>' );
-
-	wp_mail( $admin_email, $subject, $body, $headers );
-
-	wp_send_json_success(
-		array(
-			'message' => __( 'Your letter has been sealed and dispatched to the Highland Studio.', 'eleanor-vance' ),
-		)
-	);
+	wp_send_json_success( array( 'message' => $result['message'] ) );
 }
 add_action( 'wp_ajax_ev_contact_submit', 'ev_handle_contact_submit' );
 add_action( 'wp_ajax_nopriv_ev_contact_submit', 'ev_handle_contact_submit' );
+
+/**
+ * Non-JavaScript contact form submission.
+ */
+function ev_handle_contact_post() {
+	if ( ! isset( $_POST['nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['nonce'] ) ), 'ev_contact_nonce' ) ) {
+		wp_safe_redirect( add_query_arg( 'sent', '0', ev_contact_url() ) );
+		exit;
+	}
+
+	$result = ev_process_contact_request();
+	wp_safe_redirect( add_query_arg( 'sent', empty( $result['ok'] ) ? '0' : '1', ev_contact_url() ) );
+	exit;
+}
+add_action( 'admin_post_nopriv_ev_contact_submit', 'ev_handle_contact_post' );
+add_action( 'admin_post_ev_contact_submit', 'ev_handle_contact_post' );
 
 /**
  * Local hero background video, when the theme file is present.
