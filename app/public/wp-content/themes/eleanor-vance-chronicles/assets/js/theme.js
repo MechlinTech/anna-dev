@@ -115,81 +115,19 @@ document.addEventListener('DOMContentLoaded', function () {
     requestAnimationFrame(revealInView);
   });
 
-  // 2. Active menu tab for the section in view
-  var sectionIds = ['home', 'the-chronicles', 'the-realm', 'dramatis-personae', 'dispatch'];
-  var navLinks = document.querySelectorAll('a.ev-nav-link');
-
-  function setActiveNav() {
-    if (document.body.classList.contains('ev-page-about')) {
-      navLinks.forEach(function (link) {
-        var onAbout = link.getAttribute('data-nav') === 'about';
-        link.classList.toggle('is-active', onAbout);
-        if (onAbout) {
-          link.setAttribute('aria-current', 'page');
-        } else {
-          link.removeAttribute('aria-current');
-        }
-      });
-      return;
-    }
-
-    var marker = window.scrollY + Math.max(140, Math.round(window.innerHeight * 0.32));
-    var current = sectionIds[0];
-    sectionIds.forEach(function (id) {
-      var section = document.getElementById(id);
-      if (!section) {
-        return;
-      }
-      var top = section.getBoundingClientRect().top + window.scrollY;
-      if (top <= marker) {
-        current = id;
-      }
-    });
-
-    navLinks.forEach(function (link) {
-      if (link.getAttribute('data-nav') === 'about') {
-        link.classList.remove('is-active');
-        link.removeAttribute('aria-current');
-        return;
-      }
-      var hash = (link.hash || '').replace('#', '');
-      var active = hash === current;
-      link.classList.toggle('is-active', active);
-      if (active) {
-        link.setAttribute('aria-current', 'true');
-      } else {
-        link.removeAttribute('aria-current');
-      }
-    });
-  }
+  // 2. Keep the current page marked in every copy of the four-item menu.
+  var navLinks = document.querySelectorAll('a.ev-nav-link[data-nav]');
+  var currentNav = document.body.getAttribute('data-nav') || '';
 
   navLinks.forEach(function (link) {
-    link.addEventListener('click', function () {
-      var hash = (link.hash || '').replace('#', '');
-      if (sectionIds.indexOf(hash) === -1) {
-        return;
-      }
-      navLinks.forEach(function (item) {
-        if (item.getAttribute('data-nav') === 'about') {
-          return;
-        }
-        var itemHash = (item.hash || '').replace('#', '');
-        var active = itemHash === hash;
-        item.classList.toggle('is-active', active);
-        if (active) {
-          item.setAttribute('aria-current', 'true');
-        } else {
-          item.removeAttribute('aria-current');
-        }
-      });
-    });
+    var active = currentNav !== '' && link.getAttribute('data-nav') === currentNav;
+    link.classList.toggle('is-active', active);
+    if (active) {
+      link.setAttribute('aria-current', 'page');
+    } else {
+      link.removeAttribute('aria-current');
+    }
   });
-
-  window.addEventListener('scroll', setActiveNav, { passive: true });
-  window.addEventListener('resize', setActiveNav);
-  window.addEventListener('hashchange', setActiveNav);
-  window.addEventListener('load', setActiveNav);
-  setActiveNav();
 
   // 3. Light / Dark Theme Toggle
   var themeToggle = document.getElementById('ev-theme-toggle');
@@ -227,7 +165,9 @@ document.addEventListener('DOMContentLoaded', function () {
     });
     mobileMenu.querySelectorAll('a').forEach(function (link) {
       link.addEventListener('click', function () {
-        setMenuOpen(false);
+        window.setTimeout(function () {
+          setMenuOpen(false);
+        }, 0);
       });
     });
     document.addEventListener('keydown', function (event) {
@@ -365,12 +305,15 @@ document.addEventListener('DOMContentLoaded', function () {
 
   document.querySelectorAll('.ev-book-card').forEach(function (card) {
     card.addEventListener('click', function (event) {
-      if (event.target.closest('.ev-audio-btn, .ev-open-book-btn')) {
+      if (event.target.closest('.ev-audio-btn, .ev-open-book-btn, .ev-buy-btn, button, a')) {
         return;
       }
       openBook(card.getAttribute('data-book-id'), 'synopsis');
     });
     card.addEventListener('keydown', function (event) {
+      if (event.target.closest('.ev-audio-btn, .ev-open-book-btn, .ev-buy-btn, button, a')) {
+        return;
+      }
       if (event.key === 'Enter' || event.key === ' ') {
         event.preventDefault();
         openBook(card.getAttribute('data-book-id'), 'synopsis');
@@ -416,11 +359,21 @@ document.addEventListener('DOMContentLoaded', function () {
       if (edition && sheet) {
         sheet.querySelectorAll('.ev-edition').forEach(function (item) {
           item.classList.toggle('is-selected', item === edition);
+          item.setAttribute('aria-pressed', item === edition ? 'true' : 'false');
         });
         var reserve = sheet.querySelector('[data-reserve]');
         if (reserve) {
-          reserve.textContent = 'Reserve ' + edition.getAttribute('data-edition-name') + ' · ' + edition.getAttribute('data-edition-price');
+          reserve.disabled = false;
+          reserve.textContent = 'Buy Now · ' + edition.getAttribute('data-edition-name') + ' · ' + edition.getAttribute('data-edition-price');
         }
+        return;
+      }
+      var reserveBtn = event.target.closest('[data-reserve]');
+      if (reserveBtn && sheet) {
+        var selected = sheet.querySelector('.ev-edition.is-selected');
+        var editionName = selected ? selected.getAttribute('data-edition-name') : 'this edition';
+        reserveBtn.textContent = 'Request received · ' + editionName;
+        reserveBtn.disabled = true;
         return;
       }
       if (listen) {
@@ -573,6 +526,53 @@ document.addEventListener('DOMContentLoaded', function () {
         .catch(function () {
           if (dispatchStatus) {
             dispatchStatus.textContent = 'Unable to subscribe right now. Please try again.';
+          }
+        });
+    });
+  }
+
+  var contactForm = document.getElementById('ev-contact-form');
+  var contactStatus = document.getElementById('ev-contact-status');
+  if (contactForm && typeof evThemeData !== 'undefined') {
+    contactForm.addEventListener('submit', function (event) {
+      event.preventDefault();
+      if (!contactForm.checkValidity()) {
+        contactForm.reportValidity();
+        return;
+      }
+
+      var submit = contactForm.querySelector('[type="submit"]');
+      if (submit) {
+        submit.disabled = true;
+      }
+
+      var formData = new FormData(contactForm);
+      formData.set('action', 'ev_contact_submit');
+
+      fetch(evThemeData.ajaxUrl, {
+        method: 'POST',
+        body: formData,
+      })
+        .then(function (res) {
+          return res.json();
+        })
+        .then(function (data) {
+          var message = (data && data.data && data.data.message) || 'Please try again.';
+          if (contactStatus) {
+            contactStatus.textContent = message;
+          }
+          if (data && data.success) {
+            contactForm.reset();
+          }
+        })
+        .catch(function () {
+          if (contactStatus) {
+            contactStatus.textContent = 'The letter could not be sent just now. Please try again in a moment.';
+          }
+        })
+        .then(function () {
+          if (submit) {
+            submit.disabled = false;
           }
         });
     });

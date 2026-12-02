@@ -384,23 +384,191 @@ a.group:hover .ev-logo {
   color: #fec46b;
 }
 
-#ev-mobile-menu .ev-nav-link {
-  border-radius: 999px;
-  padding: 10px 14px;
+@media (max-width: 1023px) {
+  #ev-mobile-menu:not(.hidden) {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 22px;
+  }
 }
 
-#ev-mobile-menu .ev-nav-link::after {
-  display: none;
+#ev-mobile-menu .ev-mobile-link {
+  display: inline-block;
+  width: auto;
+  padding: 0 0 6px;
+  border-radius: 0;
+  color: #ffffff;
+  font-size: clamp(28px, 8vw, 42px);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  line-height: 1.05;
+  text-transform: uppercase;
 }
 
-#ev-mobile-menu .ev-nav-link.is-active {
-  background: #14241c;
-  color: #f7f3eb;
+#ev-mobile-menu .ev-mobile-link::after {
+  display: block;
+  height: 3px;
+  background: #4c62f5;
 }
 
-.dark #ev-mobile-menu .ev-nav-link.is-active {
-  background: #fcc269;
+#ev-mobile-menu .ev-mobile-link.is-active,
+.dark #ev-mobile-menu .ev-mobile-link.is-active {
+  background: transparent;
+  color: #ffffff;
+}
+
+.ev-buy-btn:focus-visible,
+.ev-nav-link:focus-visible,
+.ev-contact__form :focus-visible {
+  outline: 2px solid #815600;
+  outline-offset: 3px;
+}
+
+.ev-contact {
+  background: #fdf9f1;
   color: #14241c;
+  padding: 28px 0 88px;
+}
+
+.dark .ev-contact {
+  background: #14130e;
+  color: #fdf9f1;
+}
+
+.ev-contact__inner {
+  width: min(1120px, calc(100% - 48px));
+  margin: 0 auto;
+}
+
+.ev-contact__hero h1 {
+  margin: 12px 0 0;
+  max-width: 14ch;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(40px, 6vw, 64px);
+  font-weight: 600;
+  line-height: 1.05;
+}
+
+.ev-contact__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(240px, 0.8fr);
+  gap: 28px;
+  align-items: start;
+  margin-top: 36px;
+}
+
+.ev-contact__form,
+.ev-contact__aside {
+  padding: 28px;
+  border-radius: 28px;
+  background: #fff;
+  border: 1px solid #e6dfd1;
+}
+
+.dark .ev-contact__form,
+.dark .ev-contact__aside {
+  background: #1d1c16;
+  border-color: #36352f;
+}
+
+.ev-contact__aside h2 {
+  margin: 0;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 32px;
+  font-weight: 600;
+}
+
+.ev-contact__aside p {
+  margin: 14px 0 22px;
+  color: #434844;
+  line-height: 1.6;
+}
+
+.dark .ev-contact__aside p {
+  color: #d4c4b2;
+}
+
+.ev-contact__field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.ev-contact__field span {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #815600;
+}
+
+.dark .ev-contact__field span {
+  color: #fec46b;
+}
+
+.ev-contact__field input,
+.ev-contact__field select,
+.ev-contact__field textarea {
+  width: 100%;
+  border: 1px solid #e6dfd1;
+  border-radius: 16px;
+  background: #faf6ee;
+  color: #14241c;
+  padding: 14px 16px;
+  font: inherit;
+}
+
+.dark .ev-contact__field input,
+.dark .ev-contact__field select,
+.dark .ev-contact__field textarea {
+  border-color: #36352f;
+  background: #21201a;
+  color: #fdf9f1;
+}
+
+.ev-contact__status {
+  min-height: 1.4em;
+  margin: 14px 0 0;
+  font-weight: 600;
+  color: #815600;
+}
+
+.dark .ev-contact__status {
+  color: #fec46b;
+}
+
+.ev-contact__trap {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.ev-contact__form button[disabled] {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+@media (max-width: 800px) {
+  .ev-contact {
+    padding: 16px 0 72px;
+  }
+
+  .ev-contact__inner {
+    width: min(1120px, calc(100% - 32px));
+  }
+
+  .ev-contact__layout {
+    grid-template-columns: 1fr;
+  }
+
+  .ev-contact__form,
+  .ev-contact__aside {
+    padding: 22px 18px;
+  }
 }
 
 footer .ev-nav-link::after {

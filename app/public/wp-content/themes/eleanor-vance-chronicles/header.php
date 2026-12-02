@@ -24,7 +24,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	</script>
 	<?php wp_head(); ?>
 </head>
-<body <?php body_class( 'bg-[#fdf9f1] dark:bg-[#14130e] text-[#1c1c17] dark:text-[#fdf9f1] antialiased selection:bg-[#fcc269]/40 selection:text-[#14241c] transition-colors duration-300' ); ?>>
+<body data-nav="<?php echo esc_attr( ev_current_nav() ); ?>" <?php body_class( 'bg-[#fdf9f1] dark:bg-[#14130e] text-[#1c1c17] dark:text-[#fdf9f1] antialiased selection:bg-[#fcc269]/40 selection:text-[#14241c] transition-colors duration-300' ); ?>>
 <?php wp_body_open(); ?>
 <script>
 	if (window.location.hash === '#the-storyteller') {
@@ -49,26 +49,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 		<!-- Primary Navigation -->
 		<nav aria-label="<?php esc_attr_e( 'Primary', 'eleanor-vance' ); ?>" class="hidden lg:flex items-center gap-6">
-			<?php
-			$nav_items = array(
-				'home'              => __( 'Home', 'eleanor-vance' ),
-				'the-chronicles'    => __( 'Books', 'eleanor-vance' ),
-				'the-realm'         => __( 'World', 'eleanor-vance' ),
-				'dramatis-personae' => __( 'Characters', 'eleanor-vance' ),
-				'the-storyteller'   => __( 'About', 'eleanor-vance' ),
-				'dispatch'          => __( 'Letters', 'eleanor-vance' ),
-			);
-			foreach ( $nav_items as $slug => $label ) :
-				$is_about = ( 'the-storyteller' === $slug );
-				$href     = $is_about ? ev_about_url() : home_url( '/#' . $slug );
-				$current  = $is_about && is_page( 'about' );
-				?>
-				<a href="<?php echo esc_url( $href ); ?>" class="ev-nav-link text-[12px] uppercase tracking-[0.16em] font-semibold text-[#434844] dark:text-[#d4c4b2] hover:text-[#14241c] dark:hover:text-[#fec46b] whitespace-nowrap pb-1<?php echo $current ? ' is-active' : ''; ?>"<?php echo $is_about ? ' data-nav="about"' : ''; ?><?php echo $current ? ' aria-current="page"' : ''; ?>>
-					<?php echo esc_html( $label ); ?>
+			<?php foreach ( ev_primary_nav() as $item ) : ?>
+				<a href="<?php echo esc_url( $item['url'] ); ?>" class="ev-nav-link text-[12px] uppercase tracking-[0.16em] font-semibold text-[#434844] dark:text-[#d4c4b2] hover:text-[#14241c] dark:hover:text-[#fec46b] whitespace-nowrap pb-1<?php echo $item['current'] ? ' is-active' : ''; ?>" data-nav="<?php echo esc_attr( $item['id'] ); ?>"<?php echo $item['current'] ? ' aria-current="page"' : ''; ?>>
+					<?php echo esc_html( $item['label'] ); ?>
 				</a>
-				<?php
-			endforeach;
-			?>
+			<?php endforeach; ?>
 		</nav>
 
 		<!-- Actions & Theme Toggle -->
@@ -84,7 +69,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 			</button>
 
 			<a
-				href="<?php echo esc_url( home_url( '/#the-chronicles' ) ); ?>"
+				href="<?php echo esc_url( ev_books_url() ); ?>"
 				class="ev-order-btn hidden md:inline-flex items-center justify-center text-[12px] font-semibold uppercase tracking-wider px-5 py-2.5 rounded-full whitespace-nowrap"
 			>
 				<?php esc_html_e( 'Order Latest Novel', 'eleanor-vance' ); ?>
@@ -102,13 +87,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 	</div>
 
 	<!-- Mobile Navigation Drawer -->
-	<div id="ev-mobile-menu" class="hidden lg:hidden border-t border-[#e6dfd1] dark:border-[#2b2a24] bg-[#fdf9f1] dark:bg-[#14130e] px-6 py-4 space-y-2 shadow-lg">
-		<a href="<?php echo esc_url( home_url( '/#home' ) ); ?>" class="ev-nav-link block py-2 text-[12px] uppercase tracking-[0.16em] font-semibold"><?php esc_html_e( 'Home', 'eleanor-vance' ); ?></a>
-		<a href="<?php echo esc_url( home_url( '/#the-chronicles' ) ); ?>" class="ev-nav-link block py-2 text-[12px] uppercase tracking-[0.16em] font-semibold"><?php esc_html_e( 'Books', 'eleanor-vance' ); ?></a>
-		<a href="<?php echo esc_url( home_url( '/#the-realm' ) ); ?>" class="ev-nav-link block py-2 text-[12px] uppercase tracking-[0.16em] font-semibold"><?php esc_html_e( 'World', 'eleanor-vance' ); ?></a>
-		<a href="<?php echo esc_url( home_url( '/#dramatis-personae' ) ); ?>" class="ev-nav-link block py-2 text-[12px] uppercase tracking-[0.16em] font-semibold"><?php esc_html_e( 'Characters', 'eleanor-vance' ); ?></a>
-		<a href="<?php echo esc_url( ev_about_url() ); ?>" class="ev-nav-link block py-2 text-[12px] uppercase tracking-[0.16em] font-semibold<?php echo is_page( 'about' ) ? ' is-active' : ''; ?>" data-nav="about"<?php echo is_page( 'about' ) ? ' aria-current="page"' : ''; ?>><?php esc_html_e( 'About', 'eleanor-vance' ); ?></a>
-		<a href="<?php echo esc_url( home_url( '/#dispatch' ) ); ?>" class="ev-nav-link block py-2 text-[12px] uppercase tracking-[0.16em] font-semibold"><?php esc_html_e( 'Letters', 'eleanor-vance' ); ?></a>
+	<div id="ev-mobile-menu" class="hidden lg:hidden border-t border-black bg-[#0d0d0d] px-6 py-7 shadow-lg">
+		<?php foreach ( ev_primary_nav() as $item ) : ?>
+			<a href="<?php echo esc_url( $item['url'] ); ?>" class="ev-nav-link ev-mobile-link<?php echo $item['current'] ? ' is-active' : ''; ?>" data-nav="<?php echo esc_attr( $item['id'] ); ?>"<?php echo $item['current'] ? ' aria-current="page"' : ''; ?>><?php echo esc_html( $item['label'] ); ?></a>
+		<?php endforeach; ?>
 	</div>
 </header>
 
