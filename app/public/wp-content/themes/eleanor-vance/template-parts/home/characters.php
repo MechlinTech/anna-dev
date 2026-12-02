@@ -16,10 +16,19 @@ $characters = isset( $args['characters'] ) ? $args['characters'] : ev_home_chara
 			<h2 class="display-section text-primary mt-3"><?php echo esc_html( $characters['title'] ); ?></h2>
 		</div>
 
+		<?php if ( ! empty( $characters['gathering']['image'] ) ) : ?>
+			<figure class="cast-gathering reveal">
+				<img alt="<?php echo esc_attr( $characters['gathering']['alt'] ); ?>" src="<?php echo esc_url( $characters['gathering']['image'] ); ?>" width="1024" height="658" loading="lazy" decoding="async"/>
+				<?php if ( ! empty( $characters['gathering']['caption'] ) ) : ?>
+					<figcaption><?php echo esc_html( $characters['gathering']['caption'] ); ?></figcaption>
+				<?php endif; ?>
+			</figure>
+		<?php endif; ?>
+
 		<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-6">
 			<?php foreach ( $characters['items'] as $character ) : ?>
 				<button class="story-card overflow-hidden reveal" type="button" data-open-detail="<?php echo esc_attr( $character['id'] . '-dialog' ); ?>">
-					<div class="media-frame aspect-[3/4] bg-surface-container">
+					<div class="media-frame is-plate aspect-[3/4] bg-surface-container">
 						<img alt="<?php echo esc_attr( $character['alt'] ); ?>" src="<?php echo esc_url( $character['image'] ); ?>" width="640" height="853" loading="lazy" decoding="async"/>
 					</div>
 					<div class="p-4 sm:p-5">

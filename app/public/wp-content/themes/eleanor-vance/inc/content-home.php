@@ -189,22 +189,57 @@ function ev_home_realm() {
 	return array(
 		'id'    => 'the-realm',
 		'title' => 'Elderwood, Silvermere, and the paths between.',
-		'text'  => 'Three corners of a living realm, each with its own weather and its own memory. Every path remembers who walked it last.',
+		'text'   => 'Three corners of a living realm, each with its own weather and its own memory. Every path remembers who walked it last.',
+		'video'  => ev_video( 'realm-forest.mp4' ),
+		'poster' => ev_img( 'hero-forest.jpg' ),
 		'places' => array(
 			array(
 				'icon'  => 'park',
 				'title' => 'The Whispering Canopy',
 				'text'  => 'Lantern-lit boughs where the oldest trees keep the realm’s memory in their rings.',
+				'image' => ev_img( 'vessel-canopy.png' ),
+				'alt'   => 'A green well of canopy-light, still dripping.',
 			),
 			array(
 				'icon'  => 'water_drop',
 				'title' => 'Silvermere Depths',
 				'text'  => 'Sunken bells beneath the lake, still keeping a pact the crown tried to forget.',
+				'image' => ev_img( 'vessel-silvermere.png' ),
+				'alt'   => 'A silver well of lake-water, with a single falling drop.',
 			),
 			array(
 				'icon'  => 'auto_awesome',
 				'title' => 'The High Conservatory',
 				'text'  => 'A winter house of glass and starlight, where the last threads of prophecy meet.',
+				'image' => ev_img( 'vessel-conservatory.png' ),
+				'alt'   => 'A violet well of starlight, banded in silver.',
+			),
+		),
+		'familiars' => array(
+			'title' => 'Familiars of the path',
+			'text'  => 'Not every guide in the realm walks on two feet. These three keep the ways between the wood, the lake, and the starlit house.',
+			'items' => array(
+				array(
+					'name'  => 'Bramble',
+					'role'  => 'Canopy familiar',
+					'text'  => 'A spiral-tailed squirrel patterned like an old map, who treats the high branches as a private joke.',
+					'image' => ev_img( 'familiar-bramble.png' ),
+					'alt'   => 'Bramble, a patterned squirrel with a spiral tail.',
+				),
+				array(
+					'name'  => 'Silkwyn',
+					'role'  => 'Silk dancer',
+					'text'  => 'She crosses the twilight on a golden thread, and every step along it is a small ceremony.',
+					'image' => ev_img( 'familiar-silkwyn.png' ),
+					'alt'   => 'Silkwyn, a spider in pink slippers, hanging from a golden thread.',
+				),
+				array(
+					'name'  => 'Solwick',
+					'role'  => 'Meadow ward',
+					'text'  => 'Half hound and half honey-wing, he guards the paths where the light grows thickest.',
+					'image' => ev_img( 'familiar-solwick.png' ),
+					'alt'   => 'Solwick, a winged hound striped like a honeybee.',
+				),
 			),
 		),
 	);
@@ -217,57 +252,50 @@ function ev_home_realm() {
  */
 function ev_home_characters() {
 	return array(
-		'id'      => 'characters',
-		'eyebrow' => 'The company',
-		'title'   => 'The hearts that carry the legend',
-		'items'   => array(
+		'id'        => 'characters',
+		'eyebrow'   => 'The company',
+		'title'     => 'The hearts that carry the legend',
+		'gathering' => array(
+			'image'   => ev_img( 'company-hall.jpg' ),
+			'alt'     => 'The company of Elderwood gathered in a timber hall, a squirrel and a small dog among them.',
+			'caption' => 'The whole company, between one lesson and the next.',
+		),
+		'items'     => array(
 			array(
-				'id'     => 'character-1',
-				'name'   => 'Mira Quill',
-				'role'   => 'Cartographer',
-				'excerpt'=> 'A quiet keeper of forgotten trails who can hear the ink whisper when a map is drawn under starlight.',
-				'dialog' => 'Mira charts forgotten trails and listens for the soft ink-whisper that appears when maps are drawn under starlight.',
-				'image'  => ev_img(
-					'character-1.jpg',
-					'https://lh3.googleusercontent.com/aida-public/AB6AXuDbSp928o7LI-iS9xpyanFZwLOoO4vuSe6Ff-hQtVhfHjzW40ksorzQH-bJ-x0JM20NP1T_P6YUx5RMsy-lp9vdQsAl9p9M52oY3TiEGpT7FGfPfMCrHZ--Rs_cSZKA6wkX5fF-8sDzi9rzS5ZnycX9qIuui_r0LE6wl-hN3FRbt7iLIW0OYJaX0OjrnjP3tLLmh-bjX1ahwkNqGDCUg1xYnawMEzCsXqEOJoZgH0i2'
-				),
-				'alt'    => 'Portrait of Mira Quill.',
+				'id'      => 'character-1',
+				'name'    => 'Mira Quill',
+				'role'    => 'Cartographer',
+				'excerpt' => 'A keeper of unfinished trails, with a pencil never far from her hand. She hears the ink whisper when a map is drawn under starlight.',
+				'dialog'  => 'Mira charts forgotten paths with a folded page in one hand and a pencil in the other, listening for the ink-whisper that appears under starlight.',
+				'image'   => ev_img( 'mira-quill.jpg' ),
+				'alt'     => 'Mira Quill, pencil raised, a page of notes in her other hand.',
 			),
 			array(
-				'id'     => 'character-2',
-				'name'   => 'Thornwick',
-				'role'   => 'Warden',
-				'excerpt'=> 'Sworn to protect the ancient roots of the realm, he remembers every promise spoken beneath the canopy.',
-				'dialog' => 'Thornwick guards the ancient roots and keeps every promise spoken beneath the canopy.',
-				'image'  => ev_img(
-					'character-2.jpg',
-					'https://lh3.googleusercontent.com/aida-public/AB6AXuCsX2s7Fy1yu9xFuk-txUT0tpGyLYfHcKfWRbMWdq5WKG-aIPTjSvM6FzOnwQG4ZALBmPVvkS8zeJxlksEc_xjbShE9Cn83e6Pw8j0O_EX8oYseUN955MyhUgZ2B19mRhJYEAWb_ZOM48rJVBZJyuzu3PwBe6B3EQiL8V8aC1t4yeWFwk5250Z3fsztikj7P6eKZ1Y_wCrxzo23SjBW2cyCFHJ6zrVThdzKMYB9AQoJ'
-				),
-				'alt'    => 'Portrait of Thornwick.',
+				'id'      => 'character-2',
+				'name'    => 'Thornwick',
+				'role'    => 'Elder of the Greenwood',
+				'excerpt' => 'She remembers every promise spoken beneath the canopy, and the greenwood still answers when she says a name.',
+				'dialog'  => 'Thornwick keeps the old promises of the wood. The trees answer her, and she does not forget who asked.',
+				'image'   => ev_img( 'thornwick.jpg' ),
+				'alt'     => 'Thornwick, elder of the greenwood, in a flowered blue sweater and a long green skirt.',
 			),
 			array(
-				'id'     => 'character-3',
-				'name'   => 'Lumen Vale',
-				'role'   => 'Alchemist',
-				'excerpt'=> 'An inventive tinkerer whose pocket-sized lanterns trap fleeting memories and warm the coldest nights.',
-				'dialog' => 'Lumen crafts pocket lanterns that hold fleeting memories and bring warmth to the coldest nights.',
-				'image'  => ev_img(
-					'character-3.jpg',
-					'https://lh3.googleusercontent.com/aida-public/AB6AXuB8IU0QUoArAE7ULCj6lYf49OZolx340Afbuh3HN5wOMvKQe-JAtU5fEJHl9Pel1TxtzwmeQ3xK9L6SVLGUow_UZwOhVFlSm4rLeEJEUl1I1UYzclGMBeQMTbdU4H2ms0BlVYt8ueih0M1BX9Q2JUw_DjxQKpCwVFDADKbkVRiQQDOc3ItFJpdQ9B-McRwIpFLePS_xnysSC_C2bLi4xZgHXbt1QXHP5O6MhG-rgU_p'
-				),
-				'alt'    => 'Portrait of Lumen Vale.',
+				'id'      => 'character-3',
+				'name'    => 'Elowen Page',
+				'role'    => 'Chronicler',
+				'excerpt' => 'She carries the realm’s written memory against her chest, and she waits until a page is ready to speak.',
+				'dialog'  => 'Elowen keeps one book close and a quill in her hair. She reads only what the forest is willing to let the ink remember.',
+				'image'   => ev_img( 'elowen-page.jpg' ),
+				'alt'     => 'Elowen Page, a chronicler in purple, holding a closed book, with a quill in her hair.',
 			),
 			array(
-				'id'     => 'character-4',
-				'name'   => 'Nyx',
-				'role'   => 'Sentinel',
-				'excerpt'=> 'A watcher of the twilight borders who speaks only in riddles, yet never fails those in genuine need.',
-				'dialog' => 'Nyx watches the twilight borders, answering only in riddles, yet never failing those in genuine need.',
-				'image'  => ev_img(
-					'character-4.jpg',
-					'https://lh3.googleusercontent.com/aida-public/AB6AXuC7oqjQocar8ly8xjC4dgnVnv_MWQf8BkgLZy90nRcg6fbIifU03uNOWYHAcKRZdG_yjVqOkMoehP06eGV0o9V_x_zPGTlKYyGRIvNJcv-78GSP-BZa-nwIablNRO3MfPCtG6pAcyz2YKvj_5KU-umI-Pph6dMK_f1_D3dOfDWVgsmi93Pt1rtC-5WCkrNiObuNJHVCfGYeVkDpolG6QBIXvjLdBG2CMY3cmPLe8_Tq'
-				),
-				'alt'    => 'Portrait of Nyx.',
+				'id'      => 'character-4',
+				'name'    => 'Lumen Vale',
+				'role'    => 'Star-Crowned',
+				'excerpt' => 'A bright heart of the Starlit Conservatory. She wears its little star-crown as if the light had simply chosen her.',
+				'dialog'  => 'Lumen wears the conservatory’s small star-crown, and cold halls grow kinder when she arrives.',
+				'image'   => ev_img( 'lumen-vale.jpg' ),
+				'alt'     => 'Lumen Vale setting a small star-crown in her gold hair.',
 			),
 		),
 	);

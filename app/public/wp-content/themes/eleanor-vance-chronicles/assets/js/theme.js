@@ -116,11 +116,24 @@ document.addEventListener('DOMContentLoaded', function () {
   });
 
   // 2. Active menu tab for the section in view
-  var sectionIds = ['home', 'the-chronicles', 'the-realm', 'dramatis-personae', 'the-storyteller', 'dispatch'];
+  var sectionIds = ['home', 'the-chronicles', 'the-realm', 'dramatis-personae', 'dispatch'];
   var navLinks = document.querySelectorAll('a.ev-nav-link');
 
   function setActiveNav() {
-    var marker = window.scrollY + 110;
+    if (document.body.classList.contains('ev-page-about')) {
+      navLinks.forEach(function (link) {
+        var onAbout = link.getAttribute('data-nav') === 'about';
+        link.classList.toggle('is-active', onAbout);
+        if (onAbout) {
+          link.setAttribute('aria-current', 'page');
+        } else {
+          link.removeAttribute('aria-current');
+        }
+      });
+      return;
+    }
+
+    var marker = window.scrollY + Math.max(140, Math.round(window.innerHeight * 0.32));
     var current = sectionIds[0];
     sectionIds.forEach(function (id) {
       var section = document.getElementById(id);
@@ -132,7 +145,13 @@ document.addEventListener('DOMContentLoaded', function () {
         current = id;
       }
     });
+
     navLinks.forEach(function (link) {
+      if (link.getAttribute('data-nav') === 'about') {
+        link.classList.remove('is-active');
+        link.removeAttribute('aria-current');
+        return;
+      }
       var hash = (link.hash || '').replace('#', '');
       var active = hash === current;
       link.classList.toggle('is-active', active);
@@ -144,9 +163,32 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
+  navLinks.forEach(function (link) {
+    link.addEventListener('click', function () {
+      var hash = (link.hash || '').replace('#', '');
+      if (sectionIds.indexOf(hash) === -1) {
+        return;
+      }
+      navLinks.forEach(function (item) {
+        if (item.getAttribute('data-nav') === 'about') {
+          return;
+        }
+        var itemHash = (item.hash || '').replace('#', '');
+        var active = itemHash === hash;
+        item.classList.toggle('is-active', active);
+        if (active) {
+          item.setAttribute('aria-current', 'true');
+        } else {
+          item.removeAttribute('aria-current');
+        }
+      });
+    });
+  });
+
   window.addEventListener('scroll', setActiveNav, { passive: true });
   window.addEventListener('resize', setActiveNav);
   window.addEventListener('hashchange', setActiveNav);
+  window.addEventListener('load', setActiveNav);
   setActiveNav();
 
   // 3. Light / Dark Theme Toggle
@@ -195,23 +237,25 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  // 5. Book excerpt dialog and narrated-sample buttons
+  // 5. Book product dialog and narrated-sample buttons
   var modal = document.getElementById('ev-book-modal');
+  var modalPanel = modal ? modal.querySelector('.ev-book-dialog__panel') : null;
   var modalClose = document.getElementById('ev-modal-close');
-  var modalTitle = document.getElementById('ev-modal-book-title');
-  var modalChapter = document.getElementById('ev-modal-chapter');
-  var modalExcerpt = document.getElementById('ev-modal-excerpt');
   var lastFocus = null;
   var audioCtx = null;
   var stopSample = null;
+
+  function playIcon(btn) {
+    return btn.querySelector('.ev-listen__play .material-symbols-outlined') || btn.querySelector('.material-symbols-outlined');
+  }
 
   function endSample() {
     if (stopSample) {
       stopSample();
       stopSample = null;
     }
-    document.querySelectorAll('.ev-audio-btn').forEach(function (btn) {
-      var icon = btn.querySelector('.material-symbols-outlined');
+    document.querySelectorAll('.ev-audio-btn, .ev-listen').forEach(function (btn) {
+      var icon = playIcon(btn);
       if (icon) {
         icon.textContent = 'play_arrow';
       }
@@ -219,15 +263,44 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  function openModal(title, chapter, excerpt) {
+  function showBookTab(sheet, tabName) {
+    if (!sheet) {
+      return;
+    }
+    sheet.querySelectorAll('[data-tab]').forEach(function (tab) {
+      var active = tab.getAttribute('data-tab') === tabName;
+      tab.classList.toggle('is-active', active);
+      tab.setAttribute('aria-selected', active ? 'true' : 'false');
+      tab.tabIndex = active ? 0 : -1;
+    });
+    sheet.querySelectorAll('[data-panel]').forEach(function (panel) {
+      var active = panel.getAttribute('data-panel') === tabName;
+      panel.classList.toggle('is-active', active);
+      panel.hidden = !active;
+    });
+  }
+
+  function openBook(bookId, tabName) {
     if (!modal) {
       return;
     }
+    var sheet = modal.querySelector('[data-book-sheet="' + bookId + '"]');
+    if (!sheet) {
+      return;
+    }
     lastFocus = document.activeElement;
-    if (modalTitle) modalTitle.textContent = title || '';
-    if (modalChapter) modalChapter.textContent = chapter || '';
-    if (modalExcerpt) modalExcerpt.textContent = excerpt || '';
-    modal.classList.remove('hidden');
+    modal.querySelectorAll('[data-book-sheet]').forEach(function (item) {
+      item.hidden = item !== sheet;
+    });
+    showBookTab(sheet, tabName || 'synopsis');
+    if (modalPanel) {
+      var title = sheet.querySelector('.ev-book-title');
+      if (title && title.id) {
+        modalPanel.setAttribute('aria-labelledby', title.id);
+      }
+      modalPanel.scrollTop = 0;
+    }
+    sheet.scrollTop = 0;
     modal.classList.add('is-open');
     modal.setAttribute('aria-hidden', 'false');
     document.body.classList.add('ev-modal-open');
@@ -276,7 +349,7 @@ document.addEventListener('DOMContentLoaded', function () {
       osc.start(now);
       osc.stop(now + 1.6);
     });
-    var icon = btn.querySelector('.material-symbols-outlined');
+    var icon = playIcon(btn);
     if (icon) {
       icon.textContent = 'pause';
     }
@@ -290,40 +363,85 @@ document.addEventListener('DOMContentLoaded', function () {
     };
   }
 
+  document.querySelectorAll('.ev-book-card').forEach(function (card) {
+    card.addEventListener('click', function (event) {
+      if (event.target.closest('.ev-audio-btn, .ev-open-book-btn')) {
+        return;
+      }
+      openBook(card.getAttribute('data-book-id'), 'synopsis');
+    });
+    card.addEventListener('keydown', function (event) {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        openBook(card.getAttribute('data-book-id'), 'synopsis');
+      }
+    });
+  });
+
   document.querySelectorAll('.ev-open-book-btn').forEach(function (btn) {
-    btn.addEventListener('click', function () {
+    btn.addEventListener('click', function (event) {
+      event.stopPropagation();
       endSample();
-      openModal(btn.dataset.title, btn.dataset.chapter, btn.dataset.excerpt);
+      openBook(btn.getAttribute('data-book-id'), btn.getAttribute('data-open-tab') || 'chapter');
     });
   });
 
   document.querySelectorAll('.ev-audio-btn').forEach(function (btn) {
-    btn.addEventListener('click', function () {
+    btn.addEventListener('click', function (event) {
+      event.stopPropagation();
       if (btn.classList.contains('is-playing')) {
         endSample();
         return;
       }
-      var article = btn.closest('article');
-      var heading = article ? article.querySelector('h3') : null;
-      openModal(
-        heading ? heading.textContent : '',
-        'Narrated sample',
-        btn.dataset.transcript || ''
-      );
       playChord(btn.dataset.chord, btn);
     });
   });
+
+  if (modal) {
+    modal.addEventListener('click', function (event) {
+      var tab = event.target.closest('[data-tab]');
+      var jump = event.target.closest('[data-go-tab]');
+      var edition = event.target.closest('.ev-edition');
+      var listen = event.target.closest('.ev-listen');
+      var sheet = event.target.closest('[data-book-sheet]');
+
+      if (tab && sheet) {
+        showBookTab(sheet, tab.getAttribute('data-tab'));
+        return;
+      }
+      if (jump && sheet) {
+        showBookTab(sheet, jump.getAttribute('data-go-tab'));
+        return;
+      }
+      if (edition && sheet) {
+        sheet.querySelectorAll('.ev-edition').forEach(function (item) {
+          item.classList.toggle('is-selected', item === edition);
+        });
+        var reserve = sheet.querySelector('[data-reserve]');
+        if (reserve) {
+          reserve.textContent = 'Reserve ' + edition.getAttribute('data-edition-name') + ' · ' + edition.getAttribute('data-edition-price');
+        }
+        return;
+      }
+      if (listen) {
+        if (listen.classList.contains('is-playing')) {
+          endSample();
+          return;
+        }
+        playChord(listen.getAttribute('data-chord'), listen);
+      }
+    });
+
+    modal.querySelectorAll('[data-close-book]').forEach(function (closer) {
+      closer.addEventListener('click', closeModal);
+    });
+  }
 
   if (modalClose && modal) {
     modalClose.addEventListener('click', closeModal);
   }
 
   if (modal) {
-    modal.addEventListener('click', function (event) {
-      if (event.target === modal) {
-        closeModal();
-      }
-    });
     document.addEventListener('keydown', function (event) {
       if (event.key === 'Escape' && modal.classList.contains('is-open')) {
         closeModal();
@@ -331,7 +449,100 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  // 6. Forest Dispatch AJAX Subscription
+  // 6. Character dialog
+  var castModal = document.getElementById('ev-cast-modal');
+  var castPanel = castModal ? castModal.querySelector('.ev-cast-dialog__panel') : null;
+  var castClose = document.getElementById('ev-cast-close');
+  var castSheets = castModal ? castModal.querySelector('.ev-cast-dialog__sheets') : null;
+  var castLastFocus = null;
+
+  function showCast(characterId) {
+    if (!castModal) {
+      return;
+    }
+    var sheet = castModal.querySelector('[data-cast-sheet="' + characterId + '"]');
+    if (!sheet) {
+      return;
+    }
+    castModal.querySelectorAll('[data-cast-sheet]').forEach(function (item) {
+      item.hidden = item !== sheet;
+    });
+    castModal.querySelectorAll('[data-cast-id]').forEach(function (pill) {
+      var active = pill.getAttribute('data-cast-id') === characterId;
+      pill.classList.toggle('is-selected', active);
+      pill.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+    if (castPanel) {
+      var title = sheet.querySelector('.ev-cast-name');
+      if (title && title.id) {
+        castPanel.setAttribute('aria-labelledby', title.id);
+      }
+    }
+    if (castSheets) {
+      castSheets.scrollTop = 0;
+    }
+  }
+
+  function openCast(characterId) {
+    if (!castModal) {
+      return;
+    }
+    castLastFocus = document.activeElement;
+    showCast(characterId);
+    castModal.classList.add('is-open');
+    castModal.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('ev-modal-open');
+    if (castClose) {
+      castClose.focus();
+    }
+  }
+
+  function closeCast() {
+    if (!castModal) {
+      return;
+    }
+    castModal.classList.remove('is-open');
+    castModal.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('ev-modal-open');
+    if (castLastFocus && typeof castLastFocus.focus === 'function') {
+      castLastFocus.focus();
+    }
+  }
+
+  document.querySelectorAll('.ev-character-card').forEach(function (card) {
+    card.addEventListener('click', function () {
+      openCast(card.getAttribute('data-character-id'));
+    });
+    card.addEventListener('keydown', function (event) {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        openCast(card.getAttribute('data-character-id'));
+      }
+    });
+  });
+
+  if (castModal) {
+    castModal.addEventListener('click', function (event) {
+      var pill = event.target.closest('[data-cast-id]');
+      if (pill) {
+        showCast(pill.getAttribute('data-cast-id'));
+      }
+    });
+    castModal.querySelectorAll('[data-close-cast]').forEach(function (closer) {
+      closer.addEventListener('click', closeCast);
+    });
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && castModal.classList.contains('is-open')) {
+        closeCast();
+      }
+    });
+  }
+
+  if (castClose && castModal) {
+    castClose.addEventListener('click', closeCast);
+  }
+
+  // 7. Forest Dispatch AJAX Subscription
   var dispatchForm = document.getElementById('ev-dispatch-form');
   var dispatchStatus = document.getElementById('ev-dispatch-status');
   if (dispatchForm && typeof evThemeData !== 'undefined') {

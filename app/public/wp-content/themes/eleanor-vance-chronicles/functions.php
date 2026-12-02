@@ -30,6 +30,88 @@ function ev_theme_setup() {
 add_action( 'after_setup_theme', 'ev_theme_setup' );
 
 /**
+ * Use a hyphen in the browser title.
+ */
+function ev_title_separator() {
+	return '-';
+}
+add_filter( 'document_title_separator', 'ev_title_separator', 99 );
+
+/**
+ * Keep the browser title on a plain hyphen.
+ */
+function ev_plain_title_dashes( $title ) {
+	return str_replace( array( '—', '–' ), '-', $title );
+}
+add_filter( 'document_title', 'ev_plain_title_dashes', 99 );
+
+/**
+ * Publish the About page once, then remember its ID.
+ */
+function ev_ensure_about_page() {
+	$stored = (int) get_option( 'ev_about_page_id' );
+	if ( $stored ) {
+		$page = get_post( $stored );
+		if ( $page && 'page' === $page->post_type && 'publish' === $page->post_status ) {
+			return;
+		}
+	}
+
+	$existing = get_page_by_path( 'about' );
+	if ( $existing instanceof WP_Post ) {
+		update_option( 'ev_about_page_id', (int) $existing->ID );
+		return;
+	}
+
+	$page_id = wp_insert_post(
+		array(
+			'post_title'   => __( 'About', 'eleanor-vance' ),
+			'post_name'    => 'about',
+			'post_status'  => 'publish',
+			'post_type'    => 'page',
+			'post_content' => '',
+		),
+		true
+	);
+
+	if ( ! is_wp_error( $page_id ) && $page_id ) {
+		update_option( 'ev_about_page_id', (int) $page_id );
+	}
+}
+add_action( 'init', 'ev_ensure_about_page' );
+
+/**
+ * Permalink for the About page.
+ *
+ * @return string
+ */
+function ev_about_url() {
+	$page_id = (int) get_option( 'ev_about_page_id' );
+	if ( $page_id ) {
+		$url = get_permalink( $page_id );
+		if ( $url ) {
+			return $url;
+		}
+	}
+
+	return home_url( '/about/' );
+}
+
+/**
+ * Mark the About screen so navigation can stay in sync.
+ *
+ * @param string[] $classes Body classes.
+ * @return string[]
+ */
+function ev_about_body_class( $classes ) {
+	if ( is_page( 'about' ) ) {
+		$classes[] = 'ev-page-about';
+	}
+	return $classes;
+}
+add_filter( 'body_class', 'ev_about_body_class' );
+
+/**
  * Enqueue Google Fonts, Tailwind CSS, theme stylesheet, and interactive JS.
  */
 function ev_enqueue_assets() {
@@ -44,7 +126,7 @@ function ev_enqueue_assets() {
 		'ev-theme-style',
 		get_stylesheet_uri(),
 		array( 'ev-google-fonts' ),
-		'1.3.1'
+		'1.5.7'
 	);
 
 	wp_enqueue_script(
@@ -64,7 +146,7 @@ function ev_enqueue_assets() {
 		'ev-theme-script',
 		get_template_directory_uri() . '/assets/js/theme.js',
 		array(),
-		'1.2.0',
+		'1.5.3',
 		true
 	);
 
@@ -75,6 +157,7 @@ function ev_enqueue_assets() {
 			'ajaxUrl'      => admin_url( 'admin-ajax.php' ),
 			'dispatchNonce'=> wp_create_nonce( 'ev_dispatch_nonce' ),
 			'contactNonce' => wp_create_nonce( 'ev_contact_nonce' ),
+			'aboutUrl'     => ev_about_url(),
 		)
 	);
 }
@@ -165,51 +248,123 @@ function ev_get_chronicles_books() {
 	return array(
 		array(
 			'id'            => 'whispering-oak',
-			'volume'        => 'BOOK I',
+			'volume'        => 'Book I',
 			'series'        => 'Chronicles of Eldenmere',
 			'title'         => 'The Whispering Oak',
 			'pages'         => '384',
+			'published'     => '2024',
+			'isbn'          => '978-1-914820-01-4',
 			'format'        => 'Hardcover · Audio',
 			'price'         => '$26.99 Deluxe Hardcover',
 			'narrator'      => 'Morven Christie',
 			'chord_hz'      => 220,
 			'cover_url'     => 'https://lh3.googleusercontent.com/aida-public/AB6AXuDjAzVSiao69fQnn3_E1k07Ij8zXt2WNuO-KdX0-WM2X9PGx6Y1cqjw04BJ8H896ApgRbMPbT1H6G1jnnCi6Firn9Qbzq-xHrvtH-wNyVgtvLr6253NrE6ftWb5XzeBVqTL4f-KVOXb-7lKmWRacT4xT_OeriKIiiQsaCT6ppou_FwT4pzWeyjJlARhHLW8nyngB2dvoGTvqVWpP0h1CqUqaUBzgMUaJDmForMCc60',
 			'synopsis'      => 'When a forgotten brass key surfaces beneath the roots of the ancient Whispering Oak, an apprentice cartographer named Mira Quill must cross into a twilight realm where memories are traded like gold.',
-			'transcript'    => 'Every tree remembers the name of the first traveler who rested beneath its boughs—and the brass key in Mira’s pocket hummed with three centuries of unspoken promises.',
+			'transcript'    => 'Every tree remembers the name of the first traveler who rested beneath its boughs - and the brass key in Mira’s pocket hummed with three centuries of unspoken promises.',
 			'chapter_title' => 'Chapter I · The Key Beneath the Moss',
-			'excerpt'       => 'Rain fell in thin silver threads across the slate rooftops of Oakhaven, drumming softly against the brass astrolabe bolted to Mira Quill’s drafting desk. Before her lay six unfinished surveys of the Western Ridges—and one blank square of vellum where no surveyor had ever returned with clean ink.',
+			'excerpt'       => 'Rain fell in thin silver threads across the slate rooftops of Oakhaven, drumming softly against the brass astrolabe bolted to Mira Quill’s drafting desk.',
+			'chapter'       => array(
+				'Rain fell in thin silver threads across the slate rooftops of Oakhaven, drumming softly against the brass astrolabe bolted to Mira Quill’s drafting desk. Before her lay six unfinished surveys of the Western Ridges - and one blank square of vellum where no surveyor had ever returned with clean ink.',
+				'She turned the small tarnished key between her thumb and forefinger. Found tangled in the wind-felled roots of the oldest oak in the Shire, its bow was wrought in the shape of two interlocking crescent leaves. Whenever lantern light grazed its teeth, faint hairline markings seemed to shift, as though the metal itself were trying to sketch a compass rose.',
+				'“A door without a hinge,” her master had muttered before vanishing into the mist last autumn, “only opens when you forget which direction home lies.” Mira extinguished the tallow candle, slipped the key into her oilskin satchel, and stepped out toward the tree line where the lanterns already burned amber in the fog.',
+			),
+			'editions'      => array(
+				array(
+					'name'   => 'Deluxe Foil Hardcover',
+					'price'  => '$26.99',
+					'detail' => 'Emerald cloth binding, gilded edges, ribbon marker & fold-out map',
+				),
+				array(
+					'name'   => 'Unabridged Audiobook',
+					'price'  => '$19.99',
+					'detail' => '11h 42m narrated by Morven Christie with original Celtic harp score',
+				),
+				array(
+					'name'   => 'Illustrated Ebook Edition',
+					'price'  => '$12.99',
+					'detail' => 'DRM-free EPUB with full-color botanical chapter plates',
+				),
+			),
 		),
 		array(
 			'id'            => 'bells-of-silvermere',
-			'volume'        => 'BOOK II',
+			'volume'        => 'Book II',
 			'series'        => 'Chronicles of Eldenmere',
 			'title'         => 'Bells of Silvermere',
 			'pages'         => '448',
+			'published'     => '2024',
+			'isbn'          => '978-1-914820-02-1',
 			'format'        => 'Hardcover · Audio',
 			'price'         => '$28.99 Deluxe Hardcover',
 			'narrator'      => 'Morven Christie',
 			'chord_hz'      => 246.94,
 			'cover_url'     => 'https://lh3.googleusercontent.com/aida-public/AB6AXuChvLcdzWu_HhFB5HMwn1bdUUo96LhtrbxawIvsZt8rImuPNXIOhYqatKcqDu_rZwhQQSqc1xz0lkVm9fe80Rq5jTx3_e9ugXnDeuCKzWx2jAjgyo1q2HcDFBRMlARrMCzT_yzIgVW9TuXbeUyRJMdQP2ciTWhROtKGH59xvNQB0-GHuKJRbjZPP_AP7C8u5J4MFMXtimw9Ra76P9IqwWyfZTeaX8Bob4j2fNACbzA',
 			'synopsis'      => 'Across the reflective expanse of Silvermere, submerged bronze bells toll on their own accord. A twilight alchemist must row into the fog with an amber lantern to renegotiate a treaty made with water spirits centuries ago.',
-			'transcript'    => 'Six fathoms down, the drowned spire rang once—a slow bronze sigh that rippled the dark mirror of Silvermere from shore to reed-bed.',
+			'transcript'    => 'Six fathoms down, the drowned spire rang once - a slow bronze sigh that rippled the dark mirror of Silvermere from shore to reed-bed.',
 			'chapter_title' => 'Chapter I · Where Bronze Sleeps',
-			'excerpt'       => 'No oar was permitted to break the surface of Silvermere after dusk without a lantern lit from ember-wax. Lumen Vale adjusted her round brass spectacles, balanced the cedar skiff with one boot on the gunwale, and lowered the storm-glass wick.',
+			'excerpt'       => 'No oar was permitted to break the surface of Silvermere after dusk without a lantern lit from ember-wax.',
+			'chapter'       => array(
+				'No oar was permitted to break the surface of Silvermere after dusk without a lantern lit from ember-wax. Lumen Vale adjusted her round brass spectacles, balanced the cedar skiff with one boot on the gunwale, and lowered the storm-glass wick until the flame stood no taller than a thumb.',
+				'The lake gave nothing back but her own lantern, stretched thin as a coin. Then, six fathoms down, the drowned spire rang once - a slow bronze sigh that lifted a ring of ripples from shore to reed-bed. The pact was awake, and it had heard her name.',
+				'She shipped the oars and let the skiff drift toward the sound. In the bow, the amber lantern warmed the fog to the color of old honey. Somewhere beneath the keel, a bell the size of a chapel door turned on its hook and waited to be answered.',
+			),
+			'editions'      => array(
+				array(
+					'name'   => 'Deluxe Foil Hardcover',
+					'price'  => '$28.99',
+					'detail' => 'Lake-blue cloth, silver-gilt edges, ribbon marker & tide chart',
+				),
+				array(
+					'name'   => 'Unabridged Audiobook',
+					'price'  => '$21.99',
+					'detail' => '13h 05m narrated by Morven Christie with bronze-bell score',
+				),
+				array(
+					'name'   => 'Illustrated Ebook Edition',
+					'price'  => '$14.99',
+					'detail' => 'DRM-free EPUB with full-color plates of the sunken spire',
+				),
+			),
 		),
 		array(
 			'id'            => 'starlit-conservatory',
-			'volume'        => 'BOOK III',
+			'volume'        => 'Book III',
 			'series'        => 'Chronicles of Eldenmere',
 			'title'         => 'The Starlit Conservatory',
 			'pages'         => '512',
+			'published'     => '2025',
+			'isbn'          => '978-1-914820-03-8',
 			'format'        => 'Hardcover · Audio',
 			'price'         => '$29.99 Deluxe Hardcover',
 			'narrator'      => 'Morven Christie',
 			'chord_hz'      => 261.63,
 			'cover_url'     => 'https://lh3.googleusercontent.com/aida-public/AB6AXuCILVXbrm_AMj0OLzzF1nzJZEkAADpWPVYHFbG-1CevV1e1wZCLVgvPSkjEJ0T8GHgrwDPHXjW50w_gqWPi1NGKrEKSCvKzPHp0MMz-H_dBnJMDUHDbmTjPBhrFG21VAziCTI-VW_TUL0lF1tqA2gs-GOl2bMX0s-_CeSMatCDV3Jk7UURWVZLpmUV3SAkut6NnXoxcxBd8x0nM-TxWZEWJX0qmOyZN_QmektTajVs',
 			'synopsis'      => 'As a long frost settles over the mountain observatory, the final threads of prophecy converge. The cartographer and the alchemist must assemble the fractured constellation wheel before darkness erases the forest.',
-			'transcript'    => 'Above the frosted glass dome of the High Astrarium, the winter stars rotated out of measure—waiting for one missing gear of gilded oak.',
+			'transcript'    => 'Above the frosted glass dome of the High Astrarium, the winter stars rotated out of measure - waiting for one missing gear of gilded oak.',
 			'chapter_title' => 'Chapter I · Glass Under Winter Stars',
-			'excerpt'       => 'Frost crept across the leaded panes of the High Astrarium in delicate fern-patterns, blurring the mountain horizon into pale silver. At the center of the stone rotunda, the great brass armillary sphere stood motionless.',
+			'excerpt'       => 'Frost crept across the leaded panes of the High Astrarium in delicate fern-patterns, blurring the mountain horizon into pale silver.',
+			'chapter'       => array(
+				'Frost crept across the leaded panes of the High Astrarium in delicate fern-patterns, blurring the mountain horizon into pale silver. At the center of the stone rotunda, the great brass armillary sphere stood motionless, one oak gear missing from its heart.',
+				'Elowen Page set the closed chronicle on the reading ledge and listened. Above the frosted dome the winter stars had rotated out of measure. They were waiting, patient as snow, for the gear Mira had sketched and Lumen had not yet cast.',
+				'A single candle burned under a glass bell so the draft from the mountains would not take it. Elowen lifted the quill from her hair, dipped it, and wrote the first line of the last prophecy in a hand small enough to fit between the stars.',
+			),
+			'editions'      => array(
+				array(
+					'name'   => 'Deluxe Foil Hardcover',
+					'price'  => '$29.99',
+					'detail' => 'Midnight cloth, star-gilt edges, ribbon marker & sky chart',
+				),
+				array(
+					'name'   => 'Unabridged Audiobook',
+					'price'  => '$22.99',
+					'detail' => '14h 18m narrated by Morven Christie with glass-harp score',
+				),
+				array(
+					'name'   => 'Illustrated Ebook Edition',
+					'price'  => '$14.99',
+					'detail' => 'DRM-free EPUB with full-color observatory plates',
+				),
+			),
 		),
 	);
 }

@@ -27,6 +27,22 @@ function ev_img( $file, $remote = '' ) {
 }
 
 /**
+ * Resolve a theme video URL when the file is present.
+ *
+ * @param string $file File name inside assets/video.
+ * @return string
+ */
+function ev_video( $file ) {
+	$path = EV_THEME_DIR . '/assets/video/' . ltrim( $file, '/' );
+
+	if ( file_exists( $path ) && filesize( $path ) > 1000 ) {
+		return EV_THEME_URI . '/assets/video/' . ltrim( $file, '/' );
+	}
+
+	return '';
+}
+
+/**
  * Load a template part with an explicit args array.
  *
  * @param string               $slug Template slug under template-parts.
