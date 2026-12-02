@@ -32,11 +32,11 @@ $author_img = 'https://lh3.googleusercontent.com/aida-public/AB6AXuBxF66I-EjYidu
 				<p><?php esc_html_e( 'She keeps the old habit of reading a chapter aloud before it is finished. If the room stays quiet, the sentence stays. If a line sounds like a path, it is copied into the book. Readers who arrive for plot often stay for the weather, the relics, and the people who carry them.', 'eleanor-vance' ); ?></p>
 				<p><?php esc_html_e( 'The work is for anyone who still leaves a light in the window for the next adventure. Letters, seasonal lore, and the occasional unfinished paragraph travel out through the Forest Dispatch.', 'eleanor-vance' ); ?></p>
 				<div class="ev-about__actions">
-					<a class="ev-about__btn ev-about__btn--solid" href="<?php echo esc_url( home_url( '/#the-chronicles' ) ); ?>">
+					<a class="ev-about__btn ev-about__btn--solid" href="<?php echo esc_url( ev_books_url() ); ?>">
 						<?php esc_html_e( 'Explore the chronicles', 'eleanor-vance' ); ?>
 					</a>
-					<a class="ev-about__btn ev-about__btn--ghost" href="<?php echo esc_url( home_url( '/#dispatch' ) ); ?>">
-						<?php esc_html_e( 'Letters from the realm', 'eleanor-vance' ); ?>
+					<a class="ev-about__btn ev-about__btn--ghost" href="<?php echo esc_url( ev_contact_url() ); ?>">
+						<?php esc_html_e( 'Write to Eleanor', 'eleanor-vance' ); ?>
 					</a>
 				</div>
 			</div>
