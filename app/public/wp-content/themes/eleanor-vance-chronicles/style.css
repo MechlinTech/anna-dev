@@ -2,10 +2,10 @@
 Theme Name: Eleanor Vance Chronicles
 Theme URI: https://eleanorvance.example.com
 Author: Eleanor Vance Studio
-Description: Luminous parchment & twilight fantasy author WordPress theme for the Chronicles of Eldenmere.
-Version: 1.0.0
+Description: A dark, atmospheric fantasy author theme for the Chronicles of Eldenmere. The Home and Characters pages are built from sections (hero, feature rows, character profiles, banners, book catalogue) that can be added, edited, reordered and given new images from Page Sections in the WordPress admin.
+Version: 2.0.0
 Requires at least: 6.0
-Tested up to: 6.7
+Tested up to: 6.8
 Requires PHP: 8.0
 License: GNU General Public License v2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -1874,5 +1874,456 @@ body.ev-modal-open {
 
   .ev-about__btn {
     width: 100%;
+  }
+}
+
+
+/* ------------------------------------------------------------------
+   Book showcase rows (homepage + Characters page)
+------------------------------------------------------------------- */
+.ev-book-showcase {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 34rem;
+  margin-inline: auto;
+  padding: clamp(1.75rem, 5vw, 3rem) clamp(1rem, 4vw, 2rem);
+  overflow: hidden;
+  border: 1px solid #e6dfd1;
+  border-radius: 1rem;
+  background:
+    radial-gradient(ellipse at 50% 28%, rgba(255, 222, 161, 0.5), transparent 62%),
+    linear-gradient(160deg, #f7f3eb, #efe6d3);
+  box-shadow: 0 24px 48px -24px rgba(20, 36, 28, 0.35);
+}
+
+.dark .ev-book-showcase {
+  border-color: #36352f;
+  background:
+    radial-gradient(ellipse at 50% 28%, rgba(254, 196, 107, 0.16), transparent 62%),
+    linear-gradient(160deg, #21201a, #14130e);
+  box-shadow: 0 24px 48px -24px rgba(0, 0, 0, 0.7);
+}
+
+.ev-showcase-book {
+  position: relative;
+  flex: 0 0 auto;
+  width: 30%;
+  aspect-ratio: 3 / 4.15;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid rgba(232, 214, 176, 0.95);
+  border-radius: 10px;
+  background: #1a1814;
+  box-shadow: 0 18px 36px rgba(12, 18, 14, 0.38);
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ev-showcase-book img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.ev-showcase-book.is-trim img {
+  position: absolute;
+  top: -17.5%;
+  left: 0;
+  height: 124%;
+}
+
+.ev-showcase-book.is-left {
+  z-index: 1;
+  margin-right: -5%;
+  transform: rotate(-7deg) translateY(4%);
+}
+
+.ev-showcase-book.is-right {
+  z-index: 1;
+  margin-left: -5%;
+  transform: rotate(7deg) translateY(4%);
+}
+
+.ev-showcase-book.is-featured {
+  z-index: 2;
+  width: 38%;
+  box-shadow: 0 28px 52px rgba(12, 18, 14, 0.5);
+}
+
+.ev-book-showcase:hover .ev-showcase-book.is-featured {
+  transform: translateY(-3%) scale(1.03);
+}
+
+.ev-book-showcase:hover .ev-showcase-book.is-left {
+  transform: rotate(-10deg) translate(-3%, 2%);
+}
+
+.ev-book-showcase:hover .ev-showcase-book.is-right {
+  transform: rotate(10deg) translate(3%, 2%);
+}
+
+@media (min-width: 1024px) {
+  .ev-book-showcase {
+    max-width: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ev-showcase-book {
+    transition: none;
+  }
+}
+
+/* Single book cover variant */
+.ev-book-showcase--single {
+  padding: clamp(1.75rem, 5vw, 3rem);
+}
+
+.ev-book-showcase--single .ev-showcase-book.is-featured {
+  width: min(52%, 18rem);
+  margin: 0;
+  transform: none;
+}
+
+.ev-book-showcase--single:hover .ev-showcase-book.is-featured {
+  transform: translateY(-3%) scale(1.03);
+}
+
+/* Cover art is letterboxed differently per book; crop each one to its artwork. */
+.ev-book-showcase--single .ev-showcase-book img {
+  position: absolute;
+  top: -11%;
+  left: 0;
+  width: 100%;
+  height: 122%;
+}
+
+.ev-book-showcase--single .ev-showcase-book.is-cover-bells-of-silvermere img {
+  top: -9%;
+  height: 120%;
+}
+
+.ev-book-showcase--single .ev-showcase-book.is-cover-starlit-conservatory img {
+  top: -1%;
+  height: 113%;
+}
+
+/* Single cover: scale with the column, tight frame, balanced against the text */
+.ev-book-showcase--single {
+  max-width: 36rem;
+  padding: clamp(1.75rem, 4.5vw, 3rem);
+}
+
+.ev-book-showcase--single .ev-showcase-book.is-featured {
+  width: min(66%, 20rem);
+  border-radius: 12px;
+  box-shadow: 0 30px 60px -12px rgba(12, 18, 14, 0.55), 0 0 0 1px rgba(232, 214, 176, 0.35);
+}
+
+.dark .ev-book-showcase--single .ev-showcase-book.is-featured {
+  box-shadow: 0 30px 70px -10px rgba(0, 0, 0, 0.85), 0 0 60px rgba(254, 196, 107, 0.14);
+}
+
+@media (min-width: 1024px) {
+  .ev-book-showcase--single {
+    max-width: none;
+  }
+}
+
+/* Single cover: no outer border on the frame (transparent keeps the box size identical) */
+.ev-book-showcase--single,
+.dark .ev-book-showcase--single {
+  border-color: transparent;
+}
+
+/* Single cover: no visible box around the image (size and position unchanged) */
+.ev-book-showcase--single,
+.dark .ev-book-showcase--single {
+  border: 0;
+  background: none;
+  box-shadow: none;
+  overflow: visible;
+}
+
+/* Hero fan: familiars (transparent art) on realm-green cards */
+.ev-hero-book--familiar {
+  background:
+    radial-gradient(ellipse at 50% 38%, rgba(255, 222, 161, 0.2), transparent 62%),
+    linear-gradient(165deg, #1f4332, #0f261b);
+}
+
+.ev-hero-book--familiar img {
+  box-sizing: border-box;
+  padding: 9% 7% 7%;
+  object-fit: contain;
+  object-position: center center;
+  background: transparent;
+  filter: drop-shadow(0 10px 14px rgba(0, 0, 0, 0.45));
+}
+
+/* ------------------------------------------------------------------
+   Characters page: portrait plates
+------------------------------------------------------------------- */
+.ev-character__portrait {
+  isolation: isolate;
+}
+
+.ev-character__plate {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 796 / 1024;
+  border: 1px solid #e6dfd1;
+  border-radius: 1.25rem;
+  background: #ffffff;
+  box-shadow: 0 30px 60px -28px rgba(20, 36, 28, 0.45);
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.5s ease;
+}
+
+.ev-character__plate img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+/* offset gold outline behind the plate */
+.ev-character__portrait::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border: 1.5px solid rgba(129, 86, 0, 0.45);
+  border-radius: 1.25rem;
+  transform: translate(14px, 14px);
+}
+
+.ev-character--image-left .ev-character__portrait::before {
+  transform: translate(-14px, 14px);
+}
+
+.ev-character__portrait:hover .ev-character__plate {
+  transform: translateY(-6px);
+  box-shadow: 0 40px 70px -26px rgba(20, 36, 28, 0.55);
+}
+
+.ev-character__number {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.6rem;
+  height: 2.6rem;
+  padding: 0 0.7rem;
+  border-radius: 999px;
+  background: rgba(20, 36, 28, 0.88);
+  color: #fec46b;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+}
+
+.ev-character--image-left .ev-character__number {
+  left: auto;
+  right: 14px;
+}
+
+.ev-character__quote {
+  position: relative;
+  max-width: 36rem;
+  padding-left: 1.1rem;
+  border-left: 2px solid #c9a15a;
+}
+
+.dark .ev-character__plate {
+  border-color: #36352f;
+  box-shadow: 0 30px 70px -24px rgba(0, 0, 0, 0.85), 0 0 60px rgba(254, 196, 107, 0.08);
+}
+
+.dark .ev-character__portrait::before {
+  border-color: rgba(254, 196, 107, 0.4);
+}
+
+@media (max-width: 1023px) {
+  .ev-character__portrait::before,
+  .ev-character--image-left .ev-character__portrait::before {
+    transform: translate(10px, 10px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ev-character__plate {
+    transition: none;
+  }
+}
+
+/* Hero fan: wide familiar (Solwick) in the centre card */
+.ev-hero-book--familiar.ev-book-center img {
+  padding: 8% 3%;
+}
+
+
+/* ------------------------------------------------------------------
+   Permanent dark theme
+------------------------------------------------------------------- */
+html,
+html.dark {
+  color-scheme: dark;
+  background-color: #14130e;
+}
+
+/* Feature row: pictures uploaded from the Media Library fill the frame without the cover crop */
+.ev-book-showcase--single .ev-showcase-book.is-cover-custom img {
+  top: 0;
+  height: 100%;
+}
+
+/* Characters banner: the whole picture, never cropped */
+.ev-characters-hero__img {
+  max-width: 1280px;
+}
+
+/* Book order dialog: dark theme */
+.dark .ev-book-dialog__backdrop {
+  background: rgba(6, 6, 4, 0.78);
+}
+
+.dark .ev-book-dialog__panel {
+  background: #1d1c16;
+  color: #fdf9f1;
+  border: 1px solid #36352f;
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.7);
+}
+
+.dark .ev-book-dialog__close {
+  background: #2b2a24;
+  color: #fdf9f1;
+}
+
+.dark .ev-book-dialog__close:hover {
+  background: #36352f;
+}
+
+.dark .ev-book-sheet__frame,
+.dark .ev-book-sheet__cover {
+  background: #2b2a24;
+}
+
+.dark .ev-book-sheet__frame {
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.55);
+}
+
+.dark .ev-listen,
+.dark .ev-edition {
+  border-color: #36352f;
+  background: #21201a;
+  color: #fdf9f1;
+}
+
+.dark .ev-listen__phones {
+  color: #d4c4b2;
+}
+
+.dark .ev-listen__play,
+.dark .ev-reserve {
+  background: #fcc269;
+  color: #14241c;
+}
+
+.dark .ev-listen.is-playing .ev-listen__play {
+  background: #fec46b;
+}
+
+.dark .ev-book-kicker {
+  color: #fec46b;
+}
+
+.dark .ev-book-title,
+.dark .ev-dropcap::first-letter {
+  color: #fdf9f1;
+}
+
+.dark .ev-book-meta,
+.dark .ev-edition__detail {
+  color: #9c8f7e;
+}
+
+.dark .ev-book-tabs {
+  background: #14130e;
+}
+
+.dark .ev-book-tab {
+  color: #d4c4b2;
+}
+
+.dark .ev-book-tab.is-active {
+  background: #2b2a24;
+  color: #fec46b;
+  box-shadow: none;
+}
+
+.dark .ev-book-copy,
+.dark .ev-chapter p {
+  color: #d4c4b2;
+}
+
+.dark .ev-book-highlight {
+  border-color: #36352f;
+  background: #21201a;
+}
+
+.dark .ev-book-highlight__label,
+.dark .ev-chapter-title,
+.dark .ev-edition__price {
+  color: #fec46b;
+}
+
+.dark .ev-book-highlight__quote {
+  color: #fdf9f1;
+}
+
+.dark .ev-book-btn--solid {
+  background: #fcc269;
+  color: #14241c;
+}
+
+.dark .ev-book-btn--ghost {
+  border-color: #36352f;
+  background: #21201a;
+  color: #fdf9f1;
+}
+
+.dark .ev-edition.is-selected {
+  border-color: #fec46b;
+  background: #2b2a24;
+  box-shadow: inset 0 0 0 1px #fec46b;
+}
+
+.dark .ev-book-dialog__close:focus-visible,
+.dark .ev-book-tab:focus-visible,
+.dark .ev-book-btn:focus-visible,
+.dark .ev-edition:focus-visible,
+.dark .ev-reserve:focus-visible,
+.dark .ev-listen:focus-visible,
+.dark .ev-book-card:focus-visible {
+  outline-color: #fec46b;
+}
+
+/* Logged-in editors: keep the fixed header below the WordPress admin bar */
+body.admin-bar header.fixed {
+  top: 32px;
+}
+
+@media (max-width: 782px) {
+  body.admin-bar header.fixed {
+    top: 46px;
   }
 }

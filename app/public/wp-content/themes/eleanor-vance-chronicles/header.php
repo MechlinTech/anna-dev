@@ -9,19 +9,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 ?><!doctype html>
-<html <?php language_attributes(); ?> class="scroll-smooth">
+<html <?php language_attributes(); ?> class="scroll-smooth dark">
 <head>
 	<meta charset="<?php bloginfo( 'charset' ); ?>" />
 	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-	<script>
-		(function () {
-			try {
-				if (localStorage.getItem('eleanor-vance-theme') === 'dark') {
-					document.documentElement.classList.add('dark');
-				}
-			} catch (e) {}
-		})();
-	</script>
+	<meta name="color-scheme" content="dark" />
+	<meta name="theme-color" content="#14130e" />
 	<?php wp_head(); ?>
 </head>
 <body data-nav="<?php echo esc_attr( ev_current_nav() ); ?>" <?php body_class( 'bg-[#fdf9f1] dark:bg-[#14130e] text-[#1c1c17] dark:text-[#fdf9f1] antialiased selection:bg-[#fcc269]/40 selection:text-[#14241c] transition-colors duration-300' ); ?>>
@@ -32,6 +25,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 	}
 </script>
 
+<?php if ( ev_is_home2() ) : ?>
+	<?php get_template_part( 'template-parts/home-2/nav' ); ?>
+
+<main id="primary" class="eldenmere-main">
+<?php else : ?>
 <header class="fixed top-0 left-0 w-full z-50 bg-[#fdf9f1]/90 dark:bg-[#14130e]/90 backdrop-blur-md border-b border-[#e6dfd1] dark:border-[#2b2a24] shadow-[0_4px_24px_-4px_rgba(20,36,28,0.06)] dark:shadow-[0_12px_32px_-4px_rgba(0,0,0,0.65)] transition-colors duration-300">
 	<div class="h-20 max-w-[1280px] mx-auto px-6 sm:px-8 lg:px-12 flex items-center justify-between gap-4">
 		<!-- Brand & Wordmark -->
@@ -56,18 +54,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 			<?php endforeach; ?>
 		</nav>
 
-		<!-- Actions & Theme Toggle -->
+		<!-- Actions -->
 		<div class="flex items-center gap-3 shrink-0">
-			<button
-				type="button"
-				id="ev-theme-toggle"
-				aria-label="<?php esc_attr_e( 'Toggle visual theme', 'eleanor-vance' ); ?>"
-				class="w-10 h-10 rounded-full bg-[#f1ede6] dark:bg-[#21201a] border border-[#e6dfd1] dark:border-[#36352f] flex items-center justify-center text-[#14241c] dark:text-[#fec46b] hover:border-[#815600] transition-colors shadow-sm cursor-pointer"
-			>
-				<span class="material-symbols-outlined text-[20px] block dark:hidden">dark_mode</span>
-				<span class="material-symbols-outlined text-[20px] hidden dark:block">light_mode</span>
-			</button>
-
 			<a
 				href="<?php echo esc_url( ev_books_url() ); ?>"
 				class="ev-order-btn hidden md:inline-flex items-center justify-center text-[12px] font-semibold uppercase tracking-wider px-5 py-2.5 rounded-full whitespace-nowrap"
@@ -95,3 +83,4 @@ if ( ! defined( 'ABSPATH' ) ) {
 </header>
 
 <main class="w-full pt-20 min-h-screen">
+<?php endif; ?>

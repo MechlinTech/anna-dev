@@ -129,20 +129,8 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   });
 
-  // 3. Light / Dark Theme Toggle
-  var themeToggle = document.getElementById('ev-theme-toggle');
-  if (themeToggle) {
-    themeToggle.addEventListener('click', function () {
-      var htmlEl = document.documentElement;
-      if (htmlEl.classList.contains('dark')) {
-        htmlEl.classList.remove('dark');
-        try { localStorage.setItem('eleanor-vance-theme', 'light'); } catch (e) {}
-      } else {
-        htmlEl.classList.add('dark');
-        try { localStorage.setItem('eleanor-vance-theme', 'dark'); } catch (e) {}
-      }
-    });
-  }
+  // 3. The site uses the dark theme permanently; keep it on whatever else touches the page.
+  document.documentElement.classList.add('dark');
 
   // 4. Mobile Menu Toggle
   var mobileBtn = document.getElementById('ev-mobile-menu-toggle');

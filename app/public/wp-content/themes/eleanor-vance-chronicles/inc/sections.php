@@ -1,0 +1,912 @@
+<?php
+/**
+ * Page sections: registry, defaults, sanitising and front-end rendering.
+ *
+ * The Home and Characters pages are built from an ordered list of sections that the
+ * client manages under "Page Sections" in the WordPress admin. The registry below is the
+ * single source of truth: it drives the admin form, the sanitising and the defaults.
+ *
+ * Image and video values are stored as a URL (or a `theme:` token that points at a file
+ * shipped inside this theme, so defaults keep working on any domain) plus an optional
+ * attachment ID from the Media Library.
+ *
+ * @package Eleanor_Vance_Chronicles
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+/**
+ * Pages that are built from sections, with the section types each one accepts.
+ *
+ * @return array<string,array<string,mixed>>
+ */
+function ev_section_pages() {
+	return array(
+		'home'       => array(
+			'label'  => __( 'Home', 'eleanor-vance' ),
+			'option' => 'ev_sections_home',
+			'types'  => array( 'hero', 'feature', 'character', 'intro', 'catalog' ),
+		),
+		'characters' => array(
+			'label'  => __( 'Characters', 'eleanor-vance' ),
+			'option' => 'ev_sections_characters',
+			'types'  => array( 'banner', 'intro', 'character', 'feature' ),
+		),
+	);
+}
+
+/**
+ * Public URL of a managed page.
+ *
+ * @param string $page Page key.
+ * @return string
+ */
+function ev_section_page_url( $page ) {
+	return 'characters' === $page ? ev_characters_url() : home_url( '/' );
+}
+
+/**
+ * Books that a "Feature row" can open in the order dialog.
+ *
+ * @return array<string,string>
+ */
+function ev_book_choices() {
+	$choices = array( '' => __( 'None (use the custom link below)', 'eleanor-vance' ) );
+	foreach ( ev_get_chronicles_books() as $book ) {
+		$choices[ $book['id'] ] = $book['title'];
+	}
+
+	return $choices;
+}
+
+/**
+ * Section type definitions. Field types: text, textarea, link, image, video, select.
+ *
+ * @return array<string,array<string,mixed>>
+ */
+function ev_section_types() {
+	$side = array(
+		'auto'  => __( 'Automatic (alternates down the page)', 'eleanor-vance' ),
+		'right' => __( 'Image on the right', 'eleanor-vance' ),
+		'left'  => __( 'Image on the left', 'eleanor-vance' ),
+	);
+
+	$anchor = array(
+		'type'    => 'text',
+		'label'   => __( 'Anchor ID (optional)', 'eleanor-vance' ),
+		'help'    => __( 'Lets a link jump to this section, for example #my-section. Letters, numbers and hyphens only.', 'eleanor-vance' ),
+		'heading' => __( 'Advanced', 'eleanor-vance' ),
+	);
+
+	return array(
+		'hero'      => array(
+			'label'   => __( 'Hero', 'eleanor-vance' ),
+			'icon'    => 'cover-image',
+			'desc'    => __( 'Large opening section with a headline, buttons, a background video and three floating images.', 'eleanor-vance' ),
+			'summary' => 'headline',
+			'fields'  => array(
+				'headline'      => array(
+					'type'  => 'text',
+					'label' => __( 'Headline', 'eleanor-vance' ),
+				),
+				'highlight'     => array(
+					'type'  => 'text',
+					'label' => __( 'Highlighted words (shown in gold italics after the headline)', 'eleanor-vance' ),
+				),
+				'subtitle'      => array(
+					'type'  => 'textarea',
+					'label' => __( 'Subtitle', 'eleanor-vance' ),
+				),
+				'btn1_label'    => array(
+					'type'    => 'text',
+					'label'   => __( 'Primary button text', 'eleanor-vance' ),
+					'heading' => __( 'Buttons', 'eleanor-vance' ),
+				),
+				'btn1_url'      => array(
+					'type'  => 'link',
+					'label' => __( 'Primary button link', 'eleanor-vance' ),
+					'help'  => __( 'A full URL, or one of: #section-id, [home], [about], [characters], [books], [contact].', 'eleanor-vance' ),
+				),
+				'btn2_label'    => array(
+					'type'  => 'text',
+					'label' => __( 'Secondary button text', 'eleanor-vance' ),
+				),
+				'btn2_url'      => array(
+					'type'  => 'link',
+					'label' => __( 'Secondary button link', 'eleanor-vance' ),
+				),
+				'bg_image'      => array(
+					'type'    => 'image',
+					'label'   => __( 'Background image (also the video poster)', 'eleanor-vance' ),
+					'size'    => 'full',
+					'heading' => __( 'Background', 'eleanor-vance' ),
+				),
+				'bg_video'      => array(
+					'type'  => 'video',
+					'label' => __( 'Background video (MP4, optional)', 'eleanor-vance' ),
+				),
+				'fan_left'      => array(
+					'type'    => 'image',
+					'label'   => __( 'Left image', 'eleanor-vance' ),
+					'help'    => __( 'Transparent PNGs work best in the floating cards.', 'eleanor-vance' ),
+					'heading' => __( 'Floating images', 'eleanor-vance' ),
+				),
+				'fan_left_alt'  => array(
+					'type'  => 'text',
+					'label' => __( 'Left image description', 'eleanor-vance' ),
+				),
+				'fan_center'    => array(
+					'type'  => 'image',
+					'label' => __( 'Centre image', 'eleanor-vance' ),
+				),
+				'fan_center_alt' => array(
+					'type'  => 'text',
+					'label' => __( 'Centre image description', 'eleanor-vance' ),
+				),
+				'fan_right'     => array(
+					'type'  => 'image',
+					'label' => __( 'Right image', 'eleanor-vance' ),
+				),
+				'fan_right_alt' => array(
+					'type'  => 'text',
+					'label' => __( 'Right image description', 'eleanor-vance' ),
+				),
+				'anchor'        => $anchor,
+			),
+		),
+		'banner'    => array(
+			'label'   => __( 'Banner image', 'eleanor-vance' ),
+			'icon'    => 'format-image',
+			'desc'    => __( 'A full-width picture, shown whole and uncropped.', 'eleanor-vance' ),
+			'summary' => 'image_alt',
+			'fields'  => array(
+				'image'     => array(
+					'type'  => 'image',
+					'label' => __( 'Image', 'eleanor-vance' ),
+					'size'  => 'full',
+				),
+				'image_alt' => array(
+					'type'  => 'text',
+					'label' => __( 'Image description (for screen readers)', 'eleanor-vance' ),
+				),
+				'anchor'    => $anchor,
+			),
+		),
+		'intro'     => array(
+			'label'   => __( 'Heading and text', 'eleanor-vance' ),
+			'icon'    => 'editor-aligncenter',
+			'desc'    => __( 'Centred label, heading and short paragraph.', 'eleanor-vance' ),
+			'summary' => 'title',
+			'fields'  => array(
+				'label'  => array(
+					'type'  => 'text',
+					'label' => __( 'Small label above the heading', 'eleanor-vance' ),
+				),
+				'title'  => array(
+					'type'  => 'text',
+					'label' => __( 'Heading', 'eleanor-vance' ),
+				),
+				'text'   => array(
+					'type'  => 'textarea',
+					'label' => __( 'Text', 'eleanor-vance' ),
+				),
+				'anchor' => $anchor,
+			),
+		),
+		'feature'   => array(
+			'label'   => __( 'Feature row', 'eleanor-vance' ),
+			'icon'    => 'align-pull-right',
+			'desc'    => __( 'Image beside a title, text and an optional button. Can open a book order dialog.', 'eleanor-vance' ),
+			'summary' => 'title',
+			'fields'  => array(
+				'title'        => array(
+					'type'  => 'text',
+					'label' => __( 'Title', 'eleanor-vance' ),
+				),
+				'text'         => array(
+					'type'  => 'textarea',
+					'label' => __( 'Text (the first letter becomes a decorative drop cap)', 'eleanor-vance' ),
+				),
+				'image'        => array(
+					'type'    => 'image',
+					'label'   => __( 'Image', 'eleanor-vance' ),
+					'help'    => __( 'Portrait pictures (about 3:4) fit best.', 'eleanor-vance' ),
+					'heading' => __( 'Image', 'eleanor-vance' ),
+				),
+				'image_alt'    => array(
+					'type'  => 'text',
+					'label' => __( 'Image description (for screen readers)', 'eleanor-vance' ),
+				),
+				'image_side'   => array(
+					'type'    => 'select',
+					'label'   => __( 'Layout', 'eleanor-vance' ),
+					'options' => $side,
+				),
+				'button_label' => array(
+					'type'    => 'text',
+					'label'   => __( 'Button text', 'eleanor-vance' ),
+					'heading' => __( 'Button', 'eleanor-vance' ),
+				),
+				'book'         => array(
+					'type'    => 'select',
+					'label'   => __( 'Button opens the order dialog for', 'eleanor-vance' ),
+					'options' => ev_book_choices(),
+				),
+				'button_url'   => array(
+					'type'  => 'link',
+					'label' => __( 'Custom button link (used when no book is chosen)', 'eleanor-vance' ),
+				),
+				'price'        => array(
+					'type'  => 'text',
+					'label' => __( 'Small text beside the button, e.g. a price (optional)', 'eleanor-vance' ),
+				),
+				'anchor'       => $anchor,
+			),
+		),
+		'character' => array(
+			'label'   => __( 'Character profile', 'eleanor-vance' ),
+			'icon'    => 'id-alt',
+			'desc'    => __( 'Portrait card beside a name, quote, biography and key details.', 'eleanor-vance' ),
+			'summary' => 'name',
+			'fields'  => array(
+				'name'       => array(
+					'type'  => 'text',
+					'label' => __( 'Name', 'eleanor-vance' ),
+				),
+				'role'       => array(
+					'type'  => 'text',
+					'label' => __( 'Role (small gold line above the name)', 'eleanor-vance' ),
+				),
+				'quote'      => array(
+					'type'  => 'textarea',
+					'label' => __( 'Quote', 'eleanor-vance' ),
+				),
+				'bio'        => array(
+					'type'  => 'textarea',
+					'label' => __( 'Biography', 'eleanor-vance' ),
+				),
+				'details'    => array(
+					'type'  => 'textarea',
+					'label' => __( 'Details (one per line, written as Label: Value)', 'eleanor-vance' ),
+					'help'  => __( 'Example: Homeland: Oakhaven, the Western Ridges', 'eleanor-vance' ),
+				),
+				'image'      => array(
+					'type'    => 'image',
+					'label'   => __( 'Portrait image', 'eleanor-vance' ),
+					'help'    => __( 'Portrait pictures (about 4:5) fit best.', 'eleanor-vance' ),
+					'heading' => __( 'Image', 'eleanor-vance' ),
+				),
+				'image_alt'  => array(
+					'type'  => 'text',
+					'label' => __( 'Image description (leave blank to use the name and role)', 'eleanor-vance' ),
+				),
+				'image_side' => array(
+					'type'    => 'select',
+					'label'   => __( 'Layout', 'eleanor-vance' ),
+					'options' => $side,
+				),
+				'anchor'     => $anchor,
+			),
+		),
+		'catalog'   => array(
+			'label'   => __( 'Book catalogue', 'eleanor-vance' ),
+			'icon'    => 'book-alt',
+			'desc'    => __( 'The grid of book cards with excerpts and the order dialog.', 'eleanor-vance' ),
+			'summary' => 'title',
+			'fields'  => array(
+				'label'  => array(
+					'type'  => 'text',
+					'label' => __( 'Small label above the heading', 'eleanor-vance' ),
+				),
+				'title'  => array(
+					'type'  => 'text',
+					'label' => __( 'Heading', 'eleanor-vance' ),
+				),
+				'anchor' => $anchor,
+			),
+		),
+	);
+}
+
+/**
+ * Field definitions for a type.
+ *
+ * @param string $type Section type.
+ * @return array<string,array<string,mixed>>
+ */
+function ev_section_fields( $type ) {
+	$types = ev_section_types();
+
+	return isset( $types[ $type ] ) ? $types[ $type ]['fields'] : array();
+}
+
+/**
+ * Starting content for each page. It mirrors the original design, so a fresh install
+ * (or "Reset to defaults") shows exactly the same site.
+ *
+ * @param string $page Page key.
+ * @return array<int,array<string,mixed>>
+ */
+function ev_default_sections( $page ) {
+	$books = ev_get_chronicles_books();
+
+	$feature = static function ( $uid, $anchor, $book_index ) use ( $books ) {
+		$book = $books[ $book_index ];
+
+		return array(
+			'uid'          => $uid,
+			'type'         => 'feature',
+			'enabled'      => 1,
+			'anchor'       => $anchor,
+			'title'        => $book['title'],
+			'text'         => $book['synopsis'],
+			'image'        => $book['cover_token'],
+			'image_alt'    => $book['title'],
+			'image_side'   => 'auto',
+			'button_label' => __( 'Buy Now', 'eleanor-vance' ),
+			'book'         => $book['id'],
+			'button_url'   => '',
+			'price'        => $book['price'],
+		);
+	};
+
+	if ( 'characters' === $page ) {
+		$sections = array(
+			array(
+				'uid'       => 'banner',
+				'type'      => 'banner',
+				'enabled'   => 1,
+				'anchor'    => '',
+				'image'     => 'theme:images/company-hall.jpg',
+				'image_alt' => __( 'The company of Elderwood gathered in the timber hall.', 'eleanor-vance' ),
+			),
+			array(
+				'uid'     => 'intro',
+				'type'    => 'intro',
+				'enabled' => 1,
+				'anchor'  => '',
+				'label'   => __( 'The Chronicles of Eldenmere', 'eleanor-vance' ),
+				'title'   => __( 'Characters', 'eleanor-vance' ),
+				'text'    => __( 'Meet the dreamers, keepers, and wanderers who carry the legend through every page of the realm.', 'eleanor-vance' ),
+			),
+		);
+
+		foreach ( ev_default_characters() as $character ) {
+			$sections[] = $character;
+		}
+
+		return $sections;
+	}
+
+	return array(
+		array(
+			'uid'            => 'hero',
+			'type'           => 'hero',
+			'enabled'        => 1,
+			'anchor'         => 'home',
+			'headline'       => __( 'Where forests remember', 'eleanor-vance' ),
+			'highlight'      => __( 'every secret.', 'eleanor-vance' ),
+			'subtitle'       => __( 'Immerse yourself in atmospheric fantasy shaped by ancient folklore, whispered woodland pacts, and lantern-lit courage across the storied lands of Eldenmere.', 'eleanor-vance' ),
+			'btn1_label'     => __( 'Explore The Chronicles', 'eleanor-vance' ),
+			'btn1_url'       => '#the-chronicles',
+			'btn2_label'     => __( 'Meet The Storyteller', 'eleanor-vance' ),
+			'btn2_url'       => '[about]',
+			'bg_image'       => 'theme:images/hero-forest-bg.jpg',
+			'bg_video'       => 'theme:video/hero-forest.mp4',
+			'fan_left'       => 'theme:images/familiar-bramble.png',
+			'fan_left_alt'   => __( 'Bramble, a canopy familiar: an ember-orange squirrel with a patterned tail.', 'eleanor-vance' ),
+			'fan_center'     => 'theme:images/familiar-solwick.png',
+			'fan_center_alt' => __( 'Solwick, a winged hound striped like a honeybee.', 'eleanor-vance' ),
+			'fan_right'      => 'theme:images/familiar-silkwyn.png',
+			'fan_right_alt'  => __( 'Silkwyn, a silk dancer: a pink-petalled spider hanging from a golden thread.', 'eleanor-vance' ),
+		),
+		$feature( 'row-1', 'visvarsa-1', 0 ),
+		$feature( 'row-2', 'visvarsa-2', 1 ),
+		$feature( 'row-3', 'visvarsa-3', 2 ),
+		array(
+			'uid'     => 'catalog',
+			'type'    => 'catalog',
+			'enabled' => 1,
+			'anchor'  => 'the-chronicles',
+			'label'   => __( 'The Chronicles', 'eleanor-vance' ),
+			'title'   => __( 'Three volumes. One living realm.', 'eleanor-vance' ),
+		),
+	);
+}
+
+/**
+ * The four original character profiles.
+ *
+ * @return array<int,array<string,mixed>>
+ */
+function ev_default_characters() {
+	$rows = array(
+		array(
+			'id'         => 'mira-quill',
+			'name'       => 'Mira Quill',
+			'role'       => 'The Cartographer',
+			'quote'      => 'A map drawn under starlight never stays still. The ink remembers the road before I do.',
+			'bio'        => 'A keeper of unfinished trails, pencil never far from her hand. She hears the ink whisper when a map is drawn under starlight, and follows it past the edge of every honest survey.',
+			'homeland'   => 'Oakhaven, the Western Ridges',
+			'relic'      => 'Crescent-leaf brass key',
+			'appearance' => 'Book I · The Whispering Oak',
+		),
+		array(
+			'id'         => 'thornwick',
+			'name'       => 'Thornwick',
+			'role'       => 'Elder of the Greenwood',
+			'quote'      => 'Oaks do not hurry, little surveyor. Yet their roots outlast every crown of iron.',
+			'bio'        => 'Eldest voice of the canopy, Thornwick remembers every promise spoken beneath the oaks. The greenwood still answers when she says a name, and a path that was lost by dusk is waiting again by morning.',
+			'homeland'   => 'The Whispering Canopy, Elderwood',
+			'relic'      => 'Oak-bough promise brooch',
+			'appearance' => 'Book I · The Whispering Oak',
+		),
+		array(
+			'id'         => 'elowen-page',
+			'name'       => 'Elowen Page',
+			'role'       => 'The Chronicler',
+			'quote'      => 'A page will speak when it is ready. Until then, I keep it close enough to hear.',
+			'bio'        => 'She carries the realm’s written memory against her chest, quill tucked in her hair, and waits until a page is ready to speak. Nothing in the chronicles is copied down before its hour.',
+			'homeland'   => 'The High Astrarium',
+			'relic'      => 'Closed chronicle and violet quill',
+			'appearance' => 'Book III · The Starlit Conservatory',
+		),
+		array(
+			'id'         => 'lumen-vale',
+			'name'       => 'Lumen Vale',
+			'role'       => 'Star-Crowned',
+			'quote'      => 'The light did not ask permission. It simply chose a place to rest.',
+			'bio'        => 'A bright heart of the Starlit Conservatory, she wears its little star-crown as if the winter sky had set it there itself. Where her lantern goes, the fog remembers the color of honey.',
+			'homeland'   => 'The Starlit Conservatory',
+			'relic'      => 'Little star-crown',
+			'appearance' => 'Book II · Bells of Silvermere',
+		),
+	);
+
+	$sections = array();
+	foreach ( $rows as $row ) {
+		$sections[] = array(
+			'uid'        => $row['id'],
+			'type'       => 'character',
+			'enabled'    => 1,
+			'anchor'     => $row['id'],
+			'name'       => $row['name'],
+			'role'       => $row['role'],
+			'quote'      => $row['quote'],
+			'bio'        => $row['bio'],
+			'details'    => "Homeland: {$row['homeland']}\nSignature Relic: {$row['relic']}\nFirst Appearance: {$row['appearance']}",
+			'image'      => 'theme:images/character-' . $row['id'] . '.jpg',
+			'image_alt'  => $row['name'] . ', ' . $row['role'],
+			'image_side' => 'auto',
+		);
+	}
+
+	return $sections;
+}
+
+/**
+ * Fill a stored section with every field its type defines.
+ *
+ * @param array<string,mixed> $section Raw section.
+ * @return array<string,mixed>
+ */
+function ev_normalize_section( $section ) {
+	$type  = isset( $section['type'] ) ? (string) $section['type'] : '';
+	$blank = array(
+		'uid'     => '',
+		'type'    => $type,
+		'enabled' => 1,
+	);
+
+	foreach ( ev_section_fields( $type ) as $key => $field ) {
+		$blank[ $key ] = '';
+		if ( in_array( $field['type'], array( 'image', 'video' ), true ) ) {
+			$blank[ $key . '_id' ] = 0;
+		}
+	}
+
+	return wp_parse_args( $section, $blank );
+}
+
+/**
+ * Sections of a page, in display order.
+ *
+ * @param string $page         Page key.
+ * @param bool   $visible_only Drop sections that are switched off.
+ * @return array<int,array<string,mixed>>
+ */
+function ev_get_sections( $page, $visible_only = false ) {
+	$pages = ev_section_pages();
+	if ( ! isset( $pages[ $page ] ) ) {
+		return array();
+	}
+
+	$saved    = get_option( $pages[ $page ]['option'], null );
+	$sections = is_array( $saved ) ? $saved : ev_default_sections( $page );
+	$types    = ev_section_types();
+	$result   = array();
+
+	foreach ( $sections as $section ) {
+		if ( ! is_array( $section ) || empty( $section['type'] ) || ! isset( $types[ $section['type'] ] ) ) {
+			continue;
+		}
+
+		$section = ev_normalize_section( $section );
+		if ( $visible_only && empty( $section['enabled'] ) ) {
+			continue;
+		}
+
+		$result[] = $section;
+	}
+
+	return $result;
+}
+
+/**
+ * Turn a stored image/video value into a URL.
+ *
+ * @param string $value Stored URL or `theme:` token.
+ * @param int    $id    Media Library attachment ID, if any.
+ * @param string $size  Image size; an empty string returns the file itself (video).
+ * @return string
+ */
+function ev_media_url( $value, $id = 0, $size = 'large' ) {
+	$id = absint( $id );
+	if ( $id ) {
+		$url = '' === $size ? wp_get_attachment_url( $id ) : wp_get_attachment_image_url( $id, $size );
+		if ( $url ) {
+			return $url;
+		}
+	}
+
+	$value = (string) $value;
+	if ( 0 === strpos( $value, 'theme:' ) ) {
+		return get_template_directory_uri() . '/assets/' . ltrim( substr( $value, 6 ), '/' );
+	}
+
+	return $value;
+}
+
+/**
+ * Local file behind a `theme:` token, or an empty string.
+ *
+ * @param string $value Stored value.
+ * @return string
+ */
+function ev_theme_token_path( $value ) {
+	$value = (string) $value;
+	if ( 0 !== strpos( $value, 'theme:' ) ) {
+		return '';
+	}
+
+	return get_template_directory() . '/assets/' . ltrim( substr( $value, 6 ), '/' );
+}
+
+/**
+ * Image URL of a section field.
+ *
+ * @param array<string,mixed> $section Section.
+ * @param string              $key     Field key.
+ * @return string
+ */
+function ev_section_image( $section, $key ) {
+	$fields = ev_section_fields( isset( $section['type'] ) ? $section['type'] : '' );
+	$size   = isset( $fields[ $key ]['size'] ) ? $fields[ $key ]['size'] : 'large';
+
+	return ev_media_url(
+		isset( $section[ $key ] ) ? $section[ $key ] : '',
+		isset( $section[ $key . '_id' ] ) ? $section[ $key . '_id' ] : 0,
+		$size
+	);
+}
+
+/**
+ * Resolve a stored link: page tokens, #anchors, site-relative paths or full URLs.
+ *
+ * @param string $value Stored link.
+ * @return string
+ */
+function ev_resolve_url( $value ) {
+	$value = trim( (string) $value );
+	$map   = array(
+		'[home]'       => home_url( '/' ),
+		'[about]'      => ev_about_url(),
+		'[characters]' => ev_characters_url(),
+		'[books]'      => ev_books_url(),
+		'[contact]'    => ev_contact_url(),
+	);
+
+	if ( isset( $map[ $value ] ) ) {
+		return $map[ $value ];
+	}
+
+	if ( '' !== $value && '/' === $value[0] && 0 !== strpos( $value, '//' ) ) {
+		return home_url( $value );
+	}
+
+	return $value;
+}
+
+/**
+ * Sanitise a link so only tokens, anchors, paths and web URLs are stored.
+ *
+ * @param string $value Raw link.
+ * @return string
+ */
+function ev_sanitize_link( $value ) {
+	$value = trim( (string) $value );
+	if ( '' === $value ) {
+		return '';
+	}
+
+	if ( preg_match( '/^\[(home|about|characters|books|contact)\]$/', $value ) ) {
+		return $value;
+	}
+
+	if ( '#' === $value[0] ) {
+		return '#' . preg_replace( '/[^A-Za-z0-9_\-]/', '', substr( $value, 1 ) );
+	}
+
+	if ( '/' === $value[0] && 0 !== strpos( $value, '//' ) ) {
+		return '/' . ltrim( esc_url_raw( $value ), '/' );
+	}
+
+	return esc_url_raw( $value );
+}
+
+/**
+ * Sanitise a stored image/video URL (or `theme:` token).
+ *
+ * @param string $value Raw value.
+ * @return string
+ */
+function ev_sanitize_media_value( $value ) {
+	$value = trim( (string) $value );
+	if ( preg_match( '#^theme:[A-Za-z0-9_\-/\.]+$#', $value ) && false === strpos( $value, '..' ) ) {
+		return $value;
+	}
+
+	return esc_url_raw( $value );
+}
+
+/**
+ * Sanitise the sections submitted from the admin form.
+ *
+ * Running this twice on its own output returns the same data, which matters because
+ * WordPress can call a setting's sanitise callback more than once.
+ *
+ * @param mixed  $input Raw submitted sections.
+ * @param string $page  Page key.
+ * @return array<int,array<string,mixed>>
+ */
+function ev_sanitize_sections( $input, $page ) {
+	$pages = ev_section_pages();
+	if ( ! is_array( $input ) || ! isset( $pages[ $page ] ) ) {
+		return array();
+	}
+
+	$allowed = $pages[ $page ]['types'];
+	$output  = array();
+	$anchors = array();
+	$uids    = array();
+
+	foreach ( $input as $raw ) {
+		if ( ! is_array( $raw ) || count( $output ) >= 60 ) {
+			continue;
+		}
+
+		$type = isset( $raw['type'] ) ? sanitize_key( $raw['type'] ) : '';
+		if ( ! in_array( $type, $allowed, true ) ) {
+			continue;
+		}
+
+		$uid = isset( $raw['uid'] ) ? sanitize_key( $raw['uid'] ) : '';
+		if ( '' === $uid || isset( $uids[ $uid ] ) ) {
+			$uid = strtolower( wp_generate_password( 8, false, false ) );
+		}
+		$uids[ $uid ] = true;
+
+		$section = array(
+			'uid'     => $uid,
+			'type'    => $type,
+			'enabled' => empty( $raw['enabled'] ) ? 0 : 1,
+		);
+
+		foreach ( ev_section_fields( $type ) as $key => $field ) {
+			$value = isset( $raw[ $key ] ) ? $raw[ $key ] : '';
+			if ( is_array( $value ) ) {
+				$value = '';
+			}
+			$value = (string) $value;
+
+			switch ( $field['type'] ) {
+				case 'textarea':
+					$section[ $key ] = sanitize_textarea_field( $value );
+					break;
+				case 'link':
+					$section[ $key ] = ev_sanitize_link( $value );
+					break;
+				case 'image':
+				case 'video':
+					$section[ $key ]         = ev_sanitize_media_value( $value );
+					$section[ $key . '_id' ] = isset( $raw[ $key . '_id' ] ) ? absint( $raw[ $key . '_id' ] ) : 0;
+					break;
+				case 'select':
+					$section[ $key ] = isset( $field['options'][ $value ] ) ? (string) $value : (string) key( $field['options'] );
+					break;
+				default:
+					$section[ $key ] = sanitize_text_field( $value );
+			}
+		}
+
+		if ( isset( $section['anchor'] ) ) {
+			$anchor = sanitize_title( $section['anchor'] );
+			if ( '' === $anchor ) {
+				foreach ( array( 'headline', 'title', 'name' ) as $source ) {
+					if ( ! empty( $section[ $source ] ) ) {
+						$anchor = sanitize_title( $section[ $source ] );
+						break;
+					}
+				}
+			}
+			if ( '' === $anchor ) {
+				$anchor = 'section-' . $uid;
+			}
+
+			$base   = $anchor;
+			$suffix = 2;
+			while ( isset( $anchors[ $anchor ] ) ) {
+				$anchor = $base . '-' . $suffix;
+				++$suffix;
+			}
+			$anchors[ $anchor ] = true;
+			$section['anchor']  = $anchor;
+		}
+
+		$output[] = $section;
+	}
+
+	return $output;
+}
+
+/**
+ * Print the order dialog once per request, however many sections need it.
+ */
+function ev_render_book_modal() {
+	static $printed = false;
+	if ( $printed ) {
+		return;
+	}
+	$printed = true;
+	get_template_part( 'template-parts/book-modal' );
+}
+
+/**
+ * Template part used to draw each section type.
+ *
+ * @return array<string,string>
+ */
+function ev_section_templates() {
+	return array(
+		'hero'      => 'template-parts/hero',
+		'banner'    => 'template-parts/page-banner',
+		'intro'     => 'template-parts/section-intro',
+		'feature'   => 'template-parts/showcase-row',
+		'character' => 'template-parts/character-row',
+		'catalog'   => 'template-parts/book-catalog',
+	);
+}
+
+/**
+ * Draw every visible section of a page.
+ *
+ * @param string $page Page key.
+ */
+function ev_render_sections( $page ) {
+	$templates  = ev_section_templates();
+	$row        = 0;
+	$h1_taken   = false;
+	$needs_book = false;
+
+	foreach ( ev_get_sections( $page, true ) as $section ) {
+		$type = $section['type'];
+		$args = array(
+			'section' => $section,
+			'row'     => $row,
+			'h1'      => ! $h1_taken,
+		);
+
+		if ( in_array( $type, array( 'hero', 'intro', 'catalog' ), true ) ) {
+			$h1_taken = true;
+		}
+
+		if ( 'catalog' === $type || ( 'feature' === $type && ! empty( $section['book'] ) ) ) {
+			$needs_book = true;
+		}
+
+		get_template_part( $templates[ $type ], null, $args );
+
+		if ( in_array( $type, array( 'feature', 'character' ), true ) ) {
+			++$row;
+		}
+	}
+
+	if ( $needs_book ) {
+		ev_render_book_modal();
+	}
+}
+
+/**
+ * Whether the image sits on the left for a row-style section.
+ *
+ * @param array<string,mixed> $section Section.
+ * @param int                 $row     Position among the row-style sections (0-based).
+ * @return bool
+ */
+function ev_section_image_left( $section, $row ) {
+	if ( isset( $section['image_side'] ) && 'left' === $section['image_side'] ) {
+		return true;
+	}
+
+	if ( isset( $section['image_side'] ) && 'right' === $section['image_side'] ) {
+		return false;
+	}
+
+	return 1 === ( (int) $row % 2 );
+}
+
+/**
+ * Attribute for the section element: its anchor ID.
+ *
+ * @param array<string,mixed> $section Section.
+ * @return string
+ */
+function ev_section_id_attr( $section ) {
+	return ! empty( $section['anchor'] ) ? ' id="' . esc_attr( $section['anchor'] ) . '"' : '';
+}
+
+/**
+ * Details list for a character: "Label: Value" lines with a matching icon.
+ *
+ * @param string $text Raw textarea value.
+ * @return array<int,array{label:string,value:string,icon:string}>
+ */
+function ev_parse_details( $text ) {
+	$facts = array();
+	$lines = preg_split( '/\r\n|\r|\n/', (string) $text );
+
+	foreach ( $lines as $line ) {
+		$line = trim( $line );
+		if ( '' === $line ) {
+			continue;
+		}
+
+		$label = '';
+		$value = $line;
+		$pos   = strpos( $line, ':' );
+		if ( false !== $pos ) {
+			$label = trim( substr( $line, 0, $pos ) );
+			$value = trim( substr( $line, $pos + 1 ) );
+		}
+
+		$haystack = strtolower( $label );
+		$icon     = 'star';
+		if ( preg_match( '/home|origin|place|realm|location/', $haystack ) ) {
+			$icon = 'location_on';
+		} elseif ( preg_match( '/relic|item|tool|weapon|key/', $haystack ) ) {
+			$icon = 'key';
+		} elseif ( preg_match( '/appear|book|debut|story|first/', $haystack ) ) {
+			$icon = 'auto_stories';
+		}
+
+		$facts[] = array(
+			'label' => $label,
+			'value' => $value,
+			'icon'  => $icon,
+		);
+	}
+
+	return $facts;
+}

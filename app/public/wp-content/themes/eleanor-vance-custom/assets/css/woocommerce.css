@@ -1,0 +1,169 @@
+/**
+ * WooCommerce Compatibility Styles
+ * Matches the Eleanor Vance Custom palette (#032517 forest, #fdf9f1 parchment, #b7822d gold).
+ */
+
+.evc-woo-wrap {
+	background-color: #fdf9f1;
+	padding: 7rem 0 5rem;
+}
+
+.evc-woo-inner {
+	max-width: 80rem;
+	margin: 0 auto;
+	padding: 0 1.5rem;
+}
+
+.woocommerce .woocommerce-breadcrumb {
+	font-size: 0.8125rem;
+	color: #5b635e;
+	margin-bottom: 1.5rem;
+}
+
+.woocommerce .woocommerce-breadcrumb a {
+	color: #032517;
+	text-decoration: none;
+}
+
+.woocommerce h1.page-title,
+.woocommerce h1.product_title,
+.woocommerce h2,
+.woocommerce h3 {
+	font-family: 'Playfair Display', Georgia, serif;
+	color: #032517;
+}
+
+.woocommerce h1.page-title {
+	font-size: clamp(2rem, 4vw, 3rem);
+	line-height: 1.1;
+	margin-bottom: 1.5rem;
+}
+
+/* Product Grid Cards */
+.woocommerce ul.products li.product {
+	background: #ffffff;
+	border: 1px solid rgba(3, 37, 23, 0.08);
+	border-radius: 1.25rem;
+	padding: 1rem 1rem 1.35rem;
+	transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.woocommerce ul.products li.product:hover {
+	transform: translateY(-4px);
+	box-shadow: 0 18px 36px rgba(3, 37, 23, 0.08);
+}
+
+.woocommerce ul.products li.product img {
+	border-radius: 0.85rem;
+	margin-bottom: 1rem;
+}
+
+.woocommerce ul.products li.product .woocommerce-loop-product__title {
+	font-family: 'Playfair Display', Georgia, serif;
+	font-size: 1.2rem;
+	color: #032517;
+	padding: 0.25rem 0;
+}
+
+.woocommerce ul.products li.product .price,
+.woocommerce div.product p.price,
+.woocommerce div.product span.price {
+	color: #8a5c14;
+	font-weight: 600;
+}
+
+.woocommerce span.onsale {
+	background-color: #b7822d;
+	color: #ffffff;
+	font-size: 0.75rem;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	min-height: 2.25rem;
+	min-width: 2.25rem;
+	line-height: 2.25rem;
+}
+
+/* Buttons */
+.woocommerce a.button,
+.woocommerce button.button,
+.woocommerce input.button,
+.woocommerce #respond input#submit,
+.woocommerce a.button.alt,
+.woocommerce button.button.alt,
+.woocommerce input.button.alt,
+.woocommerce #respond input#submit.alt {
+	background-color: #032517;
+	color: #fdf9f1;
+	border-radius: 999px;
+	padding: 0.75rem 1.5rem;
+	font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+	font-size: 0.875rem;
+	font-weight: 600;
+	border: 1px solid #032517;
+	transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+
+.woocommerce a.button:hover,
+.woocommerce button.button:hover,
+.woocommerce input.button:hover,
+.woocommerce #respond input#submit:hover,
+.woocommerce a.button.alt:hover,
+.woocommerce button.button.alt:hover,
+.woocommerce input.button.alt:hover,
+.woocommerce #respond input#submit.alt:hover {
+	background-color: #b7822d;
+	border-color: #b7822d;
+	color: #ffffff;
+	transform: translateY(-1px);
+}
+
+/* Notices */
+.woocommerce-message,
+.woocommerce-info {
+	border-top-color: #032517;
+	background-color: #ffffff;
+	color: #032517;
+	border-radius: 0.75rem;
+}
+
+.woocommerce-message::before,
+.woocommerce-info::before {
+	color: #b7822d;
+}
+
+/* Form Inputs (Checkout, Cart, My Account) */
+.woocommerce form .form-row input.input-text,
+.woocommerce form .form-row textarea,
+.woocommerce form .form-row select,
+.woocommerce .quantity .qty {
+	border: 1px solid rgba(3, 37, 23, 0.18);
+	border-radius: 0.75rem;
+	padding: 0.65rem 0.9rem;
+	background-color: #ffffff;
+	color: #032517;
+}
+
+.woocommerce-cart table.cart,
+.woocommerce-checkout .woocommerce-checkout-review-order-table {
+	background: #ffffff;
+	border-radius: 1rem;
+	border-color: rgba(3, 37, 23, 0.1);
+}
+
+/* Single Product Tabs */
+.woocommerce div.product .woocommerce-tabs ul.tabs li {
+	background-color: #f4efe4;
+	border-color: rgba(3, 37, 23, 0.12);
+	border-radius: 0.75rem 0.75rem 0 0;
+}
+
+.woocommerce div.product .woocommerce-tabs ul.tabs li.active {
+	background-color: #ffffff;
+	border-bottom-color: #ffffff;
+}
+
+@media (max-width: 768px) {
+	.evc-woo-wrap {
+		padding: 6rem 0 3.5rem;
+	}
+}

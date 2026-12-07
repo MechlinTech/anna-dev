@@ -1,0 +1,151 @@
+<?php
+/**
+ * Content for the Eldenmere front page (The Chronicles of Eldenmere).
+ *
+ * Images reuse the theme's existing creature artwork in assets/images.
+ *
+ * @package Eleanor_Vance_Custom
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+/**
+ * Full Eldenmere front page payload.
+ *
+ * @return array<string,mixed>
+ */
+function evc_eldenmere_content() {
+	static $content = null;
+
+	if ( null !== $content ) {
+		return $content;
+	}
+
+	$content = array(
+		'nav'       => array(
+			array( 'href' => '#hollow', 'label' => 'The Hollow' ),
+			array( 'href' => '#chronicles', 'label' => 'The Chronicles' ),
+			array( 'href' => '#bestiary', 'label' => 'The Bestiary' ),
+			array( 'href' => '#nook', 'label' => 'The Storyteller’s Nook' ),
+			array( 'href' => '#raven', 'label' => 'Send a Raven' ),
+		),
+		'hero'      => array(
+			'title'     => 'Where forests remember every secret',
+			'text'      => 'Step into Eldenmere, where lanterns burn for the brave, old oaks keep whispered pacts, and every creature has a story it has never told.',
+			'primary'   => array(
+				'label' => 'Begin the Journey',
+				'url'   => '#chronicles',
+			),
+			'secondary' => array(
+				'label' => 'Meet the Storyteller',
+				'url'   => '#nook',
+			),
+			'cards'     => array(
+				array(
+					'title' => 'The Ember Squirrel',
+					'image' => evc_img( 'familiar-bramble.png' ),
+					'alt'   => 'Squirrel with a cheeky grin',
+					'paper' => false,
+					'mul'   => false,
+				),
+				array(
+					'title' => 'The Lantern Spider',
+					'image' => evc_img( 'familiar-silkwyn.png' ),
+					'alt'   => 'Spider in pink ballet shoes on a golden thread',
+					'paper' => false,
+					'mul'   => false,
+				),
+				array(
+					'title' => 'The Girl with the Tiara',
+					'image' => evc_img( 'lumen-vale.jpg' ),
+					'alt'   => 'Girl in a polka-dot tunic and tiara',
+					'paper' => true,
+					'mul'   => true,
+				),
+			),
+		),
+		'chronicles' => array(
+			'title' => 'The Chronicles of Eldenmere',
+			'lede'  => 'Three volumes, bound in moss and gold. Turn the page to open the next.',
+			'books' => array(
+				array(
+					'n' => 'Book One',
+					't' => 'The Whispering Oak',
+					'b' => 'When a forgotten brass key surfaces beneath the roots of the ancient Whispering Oak, an apprentice cartographer named Mira Quill must cross into a twilight realm where memories are traded like gold.',
+					'p' => '$26.99',
+					'g' => 'linear-gradient(#1b2b6b,#0f3b2e)',
+				),
+				array(
+					'n' => 'Book Two',
+					't' => 'Legends of the Mistwood',
+					'b' => 'Across the reflective expanse of Silvermere, submerged bronze bells toll on their own accord. A twilight alchemist must row into the fog with an amber lantern to renegotiate a treaty made with water spirits centuries ago.',
+					'p' => '$28.99',
+					'g' => 'linear-gradient(#3a2d5c,#1b2a4a)',
+				),
+				array(
+					'n' => 'Book Three',
+					't' => 'The Astrarium’s Bloom',
+					'b' => 'As a long frost settles over the mountain observatory, the final threads of prophecy converge. The cartographer and the alchemist must assemble the fractured constellation wheel before darkness erases the forest.',
+					'p' => '$29.99',
+					'g' => 'linear-gradient(#1a2a4a,#0e1a2e)',
+				),
+			),
+		),
+		'bestiary'  => array(
+			'title' => 'The Bestiary',
+			'lede'  => 'Field notes on the folk and creatures you may meet beneath the boughs. Hover a page, and see what stirs.',
+			'items' => array(
+				array(
+					'title'   => 'The Lantern Spider',
+					'edition' => 'Eldenmere Bestiary, folio I',
+					'text'    => 'It spins its silk from moonlight and hangs it between the oldest trees. Cross a thread gently, and it will tell you which way is true.',
+					'image'   => evc_img( 'familiar-silkwyn.png' ),
+					'alt'     => 'The Lantern Spider',
+					'mul'     => false,
+				),
+				array(
+					'title'   => 'The Ember Squirrel',
+					'edition' => 'Eldenmere Bestiary, folio II',
+					'text'    => 'Its tail glows like a banked hearth. Mira swears it once carried a spark across a frozen river without letting it go out.',
+					'image'   => evc_img( 'familiar-bramble.png' ),
+					'alt'     => 'The Ember Squirrel',
+					'mul'     => false,
+				),
+				array(
+					'title'   => 'The Girl with the Tiara',
+					'edition' => 'Eldenmere Bestiary, folio III',
+					'text'    => 'She curtsies to the trees and the trees, it is said, curtsy back. Replace this note with her real story.',
+					'image'   => evc_img( 'lumen-vale.jpg' ),
+					'alt'     => 'The Girl with the Tiara',
+					'mul'     => true,
+				),
+				array(
+					'title'   => 'The Pencil Girl',
+					'edition' => 'Eldenmere Bestiary, folio IV',
+					'text'    => 'She maps what others only whisper about, one smudged page at a time. Replace this note with her real story.',
+					'image'   => evc_img( 'mira-quill.jpg' ),
+					'alt'     => 'The Pencil Girl',
+					'mul'     => true,
+				),
+			),
+		),
+		'nook'      => array(
+			'seal'  => 'E',
+			'title' => 'The Storyteller’s Nook',
+			'text'  => 'Eleanor Vance writes by lamplight, with a notebook of pressed leaves and a very old kettle. Her tales of Eldenmere grew from walks through quiet woods and the belief that every forest is listening. Replace this note with her own words.',
+		),
+		'raven'     => array(
+			'title'       => 'Send a Raven',
+			'lede'        => 'Write your name on the scroll and a raven will bring word of new tales, lantern-lit events, and secret chapters.',
+			'placeholder' => 'you@yourhollow.com',
+			'button'      => 'Send the Raven',
+			'label'       => 'Your email',
+			'success'     => 'Your raven has taken flight. Watch the sky.',
+		),
+		'footer'    => '© Eleanor Vance · Told beneath the Whispering Oak',
+	);
+
+	return $content;
+}

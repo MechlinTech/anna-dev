@@ -11,17 +11,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 ?>
 </main>
 
+<?php if ( ev_is_home2() ) : ?>
+	<?php get_template_part( 'template-parts/home-2/footer' ); ?>
+<?php else : ?>
 <footer class="w-full bg-[#f7f3eb] dark:bg-[#14130e] text-[#1c1c17] dark:text-[#e7e2d9] border-t border-[#e6dfd1] dark:border-[#2b2a24] transition-colors duration-300">
 	<div class="max-w-[1280px] mx-auto px-6 sm:px-8 lg:px-12 py-16 reveal-on-scroll">
-		<div class="text-center max-w-2xl mx-auto mb-12">
-			<p class="font-serif text-[22px] italic text-[#815600] dark:text-[#fec46b] mb-2">
-				<?php esc_html_e( '“Written for readers who keep a lantern lit for the next adventure.”', 'eleanor-vance' ); ?>
-			</p>
-			<span class="text-[11px] uppercase tracking-widest text-[#737874] dark:text-[#9c8f7e]">
-				<?php esc_html_e( 'The Folio Archive', 'eleanor-vance' ); ?>
-			</span>
-		</div>
-
 		<div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-center py-6 border-t border-b border-[#e6dfd1]/80 dark:border-[#2b2a24]">
 			<div class="flex flex-col items-center md:items-start gap-1">
 				<span class="font-serif text-[22px] text-[#14241c] dark:text-[#fec46b] tracking-wide font-bold">
@@ -63,6 +57,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 		</div>
 	</div>
 </footer>
+<?php endif; ?>
 
 <?php wp_footer(); ?>
 </body>

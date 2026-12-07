@@ -9,6 +9,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+// Page sections: registry and rendering, plus the admin screens that manage them.
+require_once get_template_directory() . '/inc/sections.php';
+require_once get_template_directory() . '/inc/admin-sections.php';
+
 /**
  * Set up theme defaults and register WordPress features.
  */
@@ -136,10 +140,11 @@ function ev_ensure_theme_page( $slug, $title, $option ) {
 }
 
 /**
- * Publish Books and Contact so each menu item has a page.
+ * Publish Books, Characters and Contact so each menu item has a page.
  */
 function ev_ensure_site_pages() {
 	ev_ensure_theme_page( 'books', __( 'Books', 'eleanor-vance' ), 'ev_books_page_id' );
+	ev_ensure_theme_page( 'characters', __( 'Characters', 'eleanor-vance' ), 'ev_characters_page_id' );
 	ev_ensure_theme_page( 'contact', __( 'Contact', 'eleanor-vance' ), 'ev_contact_page_id' );
 }
 add_action( 'init', 'ev_ensure_site_pages', 20 );
@@ -178,6 +183,15 @@ function ev_books_url() {
 }
 
 /**
+ * Permalink for the Characters page.
+ *
+ * @return string
+ */
+function ev_characters_url() {
+	return ev_theme_page_url( 'ev_characters_page_id', 'characters' );
+}
+
+/**
  * Permalink for the Contact page.
  *
  * @return string
@@ -196,6 +210,10 @@ function ev_current_nav() {
 		return 'about';
 	}
 
+	if ( is_page( 'characters' ) ) {
+		return 'characters';
+	}
+
 	if ( is_page( 'books' ) ) {
 		return 'books';
 	}
@@ -212,7 +230,7 @@ function ev_current_nav() {
 }
 
 /**
- * The only primary menu: Home, About, Books, Contact.
+ * The only primary menu: Home, About, Characters, Contact.
  *
  * @return array<int,array{id:string,label:string,url:string,current:bool}>
  */
@@ -233,10 +251,10 @@ function ev_primary_nav() {
 			'current' => 'about' === $current,
 		),
 		array(
-			'id'      => 'books',
-			'label'   => __( 'Books', 'eleanor-vance' ),
-			'url'     => ev_books_url(),
-			'current' => 'books' === $current,
+			'id'      => 'characters',
+			'label'   => __( 'Characters', 'eleanor-vance' ),
+			'url'     => ev_characters_url(),
+			'current' => 'characters' === $current,
 		),
 		array(
 			'id'      => 'contact',
@@ -262,6 +280,9 @@ function ev_about_body_class( $classes ) {
 }
 add_filter( 'body_class', 'ev_about_body_class' );
 
+// Home 2 page (Eldenmere landing page template). Needs ev_ensure_theme_page() and ev_theme_page_url() above.
+require_once get_template_directory() . '/inc/home-2.php';
+
 /**
  * Enqueue Google Fonts, Tailwind CSS, theme stylesheet, and interactive JS.
  */
@@ -277,7 +298,7 @@ function ev_enqueue_assets() {
 		'ev-theme-style',
 		get_stylesheet_uri(),
 		array( 'ev-google-fonts' ),
-		'1.6.0'
+		'2.0.0'
 	);
 
 	wp_enqueue_script(
@@ -297,7 +318,7 @@ function ev_enqueue_assets() {
 		'ev-theme-script',
 		get_template_directory_uri() . '/assets/js/theme.js',
 		array(),
-		'1.6.1',
+		'2.0.0',
 		true
 	);
 
@@ -433,22 +454,6 @@ add_action( 'admin_post_nopriv_ev_contact_submit', 'ev_handle_contact_post' );
 add_action( 'admin_post_ev_contact_submit', 'ev_handle_contact_post' );
 
 /**
- * Local hero background video, when the theme file is present.
- *
- * @return string
- */
-function ev_hero_video_uri() {
-	$relative = '/assets/video/hero-forest.mp4';
-	$path     = get_template_directory() . $relative;
-
-	if ( ! file_exists( $path ) ) {
-		return '';
-	}
-
-	return get_template_directory_uri() . $relative;
-}
-
-/**
  * Helper: Structured Chronicles Books Data (can also be replaced with a Custom Post Type).
  */
 function ev_get_chronicles_books() {
@@ -465,7 +470,8 @@ function ev_get_chronicles_books() {
 			'price'         => '$26.99 Deluxe Hardcover',
 			'narrator'      => 'Morven Christie',
 			'chord_hz'      => 220,
-			'cover_url'     => 'https://lh3.googleusercontent.com/aida-public/AB6AXuDjAzVSiao69fQnn3_E1k07Ij8zXt2WNuO-KdX0-WM2X9PGx6Y1cqjw04BJ8H896ApgRbMPbT1H6G1jnnCi6Firn9Qbzq-xHrvtH-wNyVgtvLr6253NrE6ftWb5XzeBVqTL4f-KVOXb-7lKmWRacT4xT_OeriKIiiQsaCT6ppou_FwT4pzWeyjJlARhHLW8nyngB2dvoGTvqVWpP0h1CqUqaUBzgMUaJDmForMCc60',
+			'cover_token'   => 'theme:images/book-whispering-oak.jpg',
+			'cover_url'     => get_template_directory_uri() . '/assets/images/book-whispering-oak.jpg',
 			'synopsis'      => 'When a forgotten brass key surfaces beneath the roots of the ancient Whispering Oak, an apprentice cartographer named Mira Quill must cross into a twilight realm where memories are traded like gold.',
 			'transcript'    => 'Every tree remembers the name of the first traveler who rested beneath its boughs - and the brass key in Mira’s pocket hummed with three centuries of unspoken promises.',
 			'chapter_title' => 'Chapter I · The Key Beneath the Moss',
@@ -505,7 +511,8 @@ function ev_get_chronicles_books() {
 			'price'         => '$28.99 Deluxe Hardcover',
 			'narrator'      => 'Morven Christie',
 			'chord_hz'      => 246.94,
-			'cover_url'     => 'https://lh3.googleusercontent.com/aida-public/AB6AXuChvLcdzWu_HhFB5HMwn1bdUUo96LhtrbxawIvsZt8rImuPNXIOhYqatKcqDu_rZwhQQSqc1xz0lkVm9fe80Rq5jTx3_e9ugXnDeuCKzWx2jAjgyo1q2HcDFBRMlARrMCzT_yzIgVW9TuXbeUyRJMdQP2ciTWhROtKGH59xvNQB0-GHuKJRbjZPP_AP7C8u5J4MFMXtimw9Ra76P9IqwWyfZTeaX8Bob4j2fNACbzA',
+			'cover_token'   => 'theme:images/book-bells-of-silvermere.jpg',
+			'cover_url'     => get_template_directory_uri() . '/assets/images/book-bells-of-silvermere.jpg',
 			'synopsis'      => 'Across the reflective expanse of Silvermere, submerged bronze bells toll on their own accord. A twilight alchemist must row into the fog with an amber lantern to renegotiate a treaty made with water spirits centuries ago.',
 			'transcript'    => 'Six fathoms down, the drowned spire rang once - a slow bronze sigh that rippled the dark mirror of Silvermere from shore to reed-bed.',
 			'chapter_title' => 'Chapter I · Where Bronze Sleeps',
@@ -545,7 +552,8 @@ function ev_get_chronicles_books() {
 			'price'         => '$29.99 Deluxe Hardcover',
 			'narrator'      => 'Morven Christie',
 			'chord_hz'      => 261.63,
-			'cover_url'     => 'https://lh3.googleusercontent.com/aida-public/AB6AXuCILVXbrm_AMj0OLzzF1nzJZEkAADpWPVYHFbG-1CevV1e1wZCLVgvPSkjEJ0T8GHgrwDPHXjW50w_gqWPi1NGKrEKSCvKzPHp0MMz-H_dBnJMDUHDbmTjPBhrFG21VAziCTI-VW_TUL0lF1tqA2gs-GOl2bMX0s-_CeSMatCDV3Jk7UURWVZLpmUV3SAkut6NnXoxcxBd8x0nM-TxWZEWJX0qmOyZN_QmektTajVs',
+			'cover_token'   => 'theme:images/book-starlit-conservatory.jpg',
+			'cover_url'     => get_template_directory_uri() . '/assets/images/book-starlit-conservatory.jpg',
 			'synopsis'      => 'As a long frost settles over the mountain observatory, the final threads of prophecy converge. The cartographer and the alchemist must assemble the fractured constellation wheel before darkness erases the forest.',
 			'transcript'    => 'Above the frosted glass dome of the High Astrarium, the winter stars rotated out of measure - waiting for one missing gear of gilded oak.',
 			'chapter_title' => 'Chapter I · Glass Under Winter Stars',
