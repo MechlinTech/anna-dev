@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-$books = ev_get_chronicles_books();
+$books = function_exists( 'ev_get_shop_books' ) ? ev_get_shop_books() : ev_get_chronicles_books();
 ?>
 <!-- BOOK PRODUCT DIALOG -->
 <div id="ev-book-modal" class="ev-book-dialog" aria-hidden="true">

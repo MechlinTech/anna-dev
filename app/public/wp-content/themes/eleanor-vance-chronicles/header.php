@@ -21,7 +21,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 <?php wp_body_open(); ?>
 <script>
 	if (window.location.hash === '#the-storyteller') {
-		window.location.replace(<?php echo wp_json_encode( ev_about_url() ); ?>);
+		window.location.replace(<?php echo wp_json_encode( ev_books_url() ); ?>);
 	}
 </script>
 
@@ -30,19 +30,39 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 <main id="primary" class="eldenmere-main">
 <?php else : ?>
-<header class="fixed top-0 left-0 w-full z-50 bg-[#fdf9f1]/90 dark:bg-[#14130e]/90 backdrop-blur-md border-b border-[#e6dfd1] dark:border-[#2b2a24] shadow-[0_4px_24px_-4px_rgba(20,36,28,0.06)] dark:shadow-[0_12px_32px_-4px_rgba(0,0,0,0.65)] transition-colors duration-300">
-	<div class="h-20 max-w-[1280px] mx-auto px-6 sm:px-8 lg:px-12 flex items-center justify-between gap-4">
-		<!-- Brand & Wordmark -->
-		<a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="flex items-center gap-2.5 shrink-0 group" aria-label="<?php echo esc_attr( get_bloginfo( 'name' ) ); ?>">
-			<?php $ev_mark = strtoupper( substr( (string) get_bloginfo( 'name' ), 0, 1 ) ); ?>
-			<svg class="ev-logo" viewBox="0 0 40 40" aria-hidden="true">
-				<circle cx="20" cy="20" r="19" fill="currentColor"></circle>
-				<circle cx="20" cy="20" r="16.15" fill="none" stroke="#e4c27a" stroke-width="0.9"></circle>
-				<text x="20" y="26.2" text-anchor="middle" font-family="Playfair Display, Georgia, serif" font-size="18" font-weight="600"><?php echo esc_html( $ev_mark ? $ev_mark : 'A' ); ?></text>
-			</svg>
-			<span class="font-serif text-[18px] sm:text-[22px] text-[#14241c] dark:text-[#fec46b] tracking-wider font-bold whitespace-nowrap truncate max-w-[8.5rem] sm:max-w-none">
-				<?php bloginfo( 'name' ); ?>
-			</span>
+<header class="ev-site-header fixed top-0 left-0 w-full z-50 bg-[#fdf9f1]/90 dark:bg-[#14130e]/90 backdrop-blur-md border-b border-[#e6dfd1] dark:border-[#2b2a24] shadow-[0_4px_24px_-4px_rgba(20,36,28,0.06)] dark:shadow-[0_12px_32px_-4px_rgba(0,0,0,0.65)] transition-colors duration-300">
+	<div class="ev-site-header__inner max-w-[1280px] mx-auto px-6 sm:px-8 lg:px-12 flex items-center justify-between gap-4">
+		<!-- Brand logo -->
+		<?php
+		$ev_brand    = function_exists( 'ev_site_brand_name' ) ? ev_site_brand_name() : get_bloginfo( 'name' );
+		$ev_logo     = function_exists( 'ev_theme_logo_url' ) ? ev_theme_logo_url() : '';
+		$ev_wordmark = function_exists( 'ev_theme_wordmark_url' ) ? ev_theme_wordmark_url() : '';
+		?>
+		<a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="ev-brand shrink-0 group" aria-label="<?php echo esc_attr( $ev_brand ); ?>">
+			<?php if ( $ev_logo ) : ?>
+				<img
+					class="ev-brand__logo ev-brand__logo--nav"
+					src="<?php echo esc_url( $ev_logo ); ?>"
+					alt=""
+					width="80"
+					height="80"
+					decoding="async"
+				/>
+			<?php endif; ?>
+			<?php if ( $ev_wordmark ) : ?>
+				<img
+					class="ev-brand__wordmark ev-brand__wordmark--nav"
+					src="<?php echo esc_url( $ev_wordmark ); ?>"
+					alt="<?php echo esc_attr( $ev_brand ); ?>"
+					width="1024"
+					height="148"
+					decoding="async"
+				/>
+			<?php else : ?>
+				<span class="ev-brand__name font-serif text-[18px] sm:text-[22px] text-[#14241c] dark:text-[#fec46b] tracking-wider font-bold whitespace-nowrap">
+					<?php echo esc_html( $ev_brand ); ?>
+				</span>
+			<?php endif; ?>
 		</a>
 
 		<!-- Primary Navigation -->
@@ -57,7 +77,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 		<!-- Actions -->
 		<div class="flex items-center gap-3 shrink-0">
 			<a
-				href="<?php echo esc_url( ev_books_url() ); ?>"
+				href="<?php echo esc_url( ev_shop_url() ); ?>"
 				class="ev-order-btn hidden md:inline-flex items-center justify-center text-[12px] font-semibold uppercase tracking-wider px-5 py-2.5 rounded-full whitespace-nowrap"
 			>
 				<?php esc_html_e( 'Order Latest Novel', 'eleanor-vance' ); ?>
@@ -82,5 +102,5 @@ if ( ! defined( 'ABSPATH' ) ) {
 	</div>
 </header>
 
-<main class="w-full pt-20 min-h-screen">
+<main class="ev-site-main w-full min-h-screen">
 <?php endif; ?>

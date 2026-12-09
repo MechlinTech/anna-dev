@@ -9,12 +9,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-$books = ev_get_chronicles_books();
+$books = function_exists( 'ev_get_shop_books' ) ? ev_get_shop_books() : ev_get_chronicles_books();
 $sec   = isset( $args['section'] ) ? $args['section'] : array();
 
-// Section settings come from the admin; the Books page uses the original wording.
+// Section settings come from the admin; the Shop page shows the single active volume.
 $cat_label = isset( $sec['label'] ) ? $sec['label'] : __( 'The Chronicles', 'eleanor-vance' );
-$cat_title = isset( $sec['title'] ) ? $sec['title'] : __( 'Three volumes. One living realm.', 'eleanor-vance' );
+$cat_title = isset( $sec['title'] ) ? $sec['title'] : __( 'One volume. One living realm.', 'eleanor-vance' );
 $cat_tag   = isset( $args['h1'] ) ? ( $args['h1'] ? 'h1' : 'h2' ) : ( is_front_page() ? 'h2' : 'h1' );
 $cat_id    = isset( $sec['anchor'] ) ? $sec['anchor'] : 'the-chronicles';
 ?>
@@ -37,7 +37,7 @@ $cat_id    = isset( $sec['anchor'] ) ? $sec['anchor'] : 'the-chronicles';
 			</div>
 		</div>
 
-		<div class="ev-chronicle-grid">
+		<div class="ev-chronicle-grid<?php echo 1 === count( $books ) ? ' ev-chronicle-grid--single' : ''; ?>">
 			<?php foreach ( $books as $book ) : ?>
 				<article class="ev-card ev-book-card group flex flex-col rounded-2xl bg-white dark:bg-[#1d1c16] border border-[#e6dfd1] dark:border-[#36352f] overflow-hidden shadow-md reveal-on-scroll" data-book-id="<?php echo esc_attr( $book['id'] ); ?>" tabindex="0">
 					<div class="ev-chronicle-cover<?php echo 'bells-of-silvermere' === $book['id'] ? ' ev-chronicle-cover--trim' : ''; ?>">

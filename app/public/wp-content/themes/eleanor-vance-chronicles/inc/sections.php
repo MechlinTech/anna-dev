@@ -27,7 +27,7 @@ function ev_section_pages() {
 		'home'       => array(
 			'label'  => __( 'Home', 'eleanor-vance' ),
 			'option' => 'ev_sections_home',
-			'types'  => array( 'hero', 'feature', 'character', 'intro', 'catalog' ),
+			'types'  => array( 'hero', 'gif', 'feature', 'character', 'intro', 'catalog' ),
 		),
 		'characters' => array(
 			'label'  => __( 'Characters', 'eleanor-vance' ),
@@ -84,76 +84,137 @@ function ev_section_types() {
 		'hero'      => array(
 			'label'   => __( 'Hero', 'eleanor-vance' ),
 			'icon'    => 'cover-image',
-			'desc'    => __( 'Large opening section with a headline, buttons, a background video and three floating images.', 'eleanor-vance' ),
+			'desc'    => __( 'Large opening section with a headline, buttons and an atmospheric background video.', 'eleanor-vance' ),
 			'summary' => 'headline',
 			'fields'  => array(
-				'headline'      => array(
+				'headline'   => array(
 					'type'  => 'text',
 					'label' => __( 'Headline', 'eleanor-vance' ),
 				),
-				'highlight'     => array(
+				'highlight'  => array(
 					'type'  => 'text',
 					'label' => __( 'Highlighted words (shown in gold italics after the headline)', 'eleanor-vance' ),
 				),
-				'subtitle'      => array(
+				'subtitle'   => array(
 					'type'  => 'textarea',
 					'label' => __( 'Subtitle', 'eleanor-vance' ),
 				),
-				'btn1_label'    => array(
+				'btn1_label' => array(
 					'type'    => 'text',
 					'label'   => __( 'Primary button text', 'eleanor-vance' ),
 					'heading' => __( 'Buttons', 'eleanor-vance' ),
 				),
-				'btn1_url'      => array(
+				'btn1_url'   => array(
 					'type'  => 'link',
 					'label' => __( 'Primary button link', 'eleanor-vance' ),
 					'help'  => __( 'A full URL, or one of: #section-id, [home], [about], [characters], [books], [contact].', 'eleanor-vance' ),
 				),
-				'btn2_label'    => array(
+				'btn2_label' => array(
 					'type'  => 'text',
 					'label' => __( 'Secondary button text', 'eleanor-vance' ),
 				),
-				'btn2_url'      => array(
+				'btn2_url'   => array(
 					'type'  => 'link',
 					'label' => __( 'Secondary button link', 'eleanor-vance' ),
 				),
-				'bg_image'      => array(
+				'bg_image'   => array(
 					'type'    => 'image',
 					'label'   => __( 'Background image (also the video poster)', 'eleanor-vance' ),
 					'size'    => 'full',
 					'heading' => __( 'Background', 'eleanor-vance' ),
 				),
-				'bg_video'      => array(
+				'bg_video'   => array(
 					'type'  => 'video',
 					'label' => __( 'Background video (MP4, optional)', 'eleanor-vance' ),
 				),
-				'fan_left'      => array(
+				'anchor'     => $anchor,
+			),
+		),
+		'gif'       => array(
+			'label'   => __( 'Familiar GIF showcase', 'eleanor-vance' ),
+			'icon'    => 'images-alt2',
+			'desc'    => __( 'Three animated familiar sections shown just after the hero.', 'eleanor-vance' ),
+			'summary' => 'title',
+			'fields'  => array(
+				'label'        => array(
+					'type'  => 'text',
+					'label' => __( 'Eyebrow label', 'eleanor-vance' ),
+				),
+				'title'        => array(
+					'type'  => 'text',
+					'label' => __( 'Title', 'eleanor-vance' ),
+				),
+				'text'         => array(
+					'type'  => 'textarea',
+					'label' => __( 'Supporting text', 'eleanor-vance' ),
+				),
+				'frame_1'      => array(
 					'type'    => 'image',
-					'label'   => __( 'Left image', 'eleanor-vance' ),
-					'help'    => __( 'Transparent PNGs work best in the floating cards.', 'eleanor-vance' ),
-					'heading' => __( 'Floating images', 'eleanor-vance' ),
+					'label'   => __( 'Familiar 1 GIF / image', 'eleanor-vance' ),
+					'size'    => 'full',
+					'heading' => __( 'Familiar 1', 'eleanor-vance' ),
 				),
-				'fan_left_alt'  => array(
+				'frame_1_name' => array(
 					'type'  => 'text',
-					'label' => __( 'Left image description', 'eleanor-vance' ),
+					'label' => __( 'Familiar 1 name', 'eleanor-vance' ),
 				),
-				'fan_center'    => array(
-					'type'  => 'image',
-					'label' => __( 'Centre image', 'eleanor-vance' ),
-				),
-				'fan_center_alt' => array(
+				'frame_1_role' => array(
 					'type'  => 'text',
-					'label' => __( 'Centre image description', 'eleanor-vance' ),
+					'label' => __( 'Familiar 1 role', 'eleanor-vance' ),
 				),
-				'fan_right'     => array(
-					'type'  => 'image',
-					'label' => __( 'Right image', 'eleanor-vance' ),
+				'frame_1_text' => array(
+					'type'  => 'textarea',
+					'label' => __( 'Familiar 1 text', 'eleanor-vance' ),
 				),
-				'fan_right_alt' => array(
+				'frame_1_alt'  => array(
 					'type'  => 'text',
-					'label' => __( 'Right image description', 'eleanor-vance' ),
+					'label' => __( 'Familiar 1 image description', 'eleanor-vance' ),
 				),
-				'anchor'        => $anchor,
+				'frame_2'      => array(
+					'type'    => 'image',
+					'label'   => __( 'Familiar 2 GIF / image', 'eleanor-vance' ),
+					'size'    => 'full',
+					'heading' => __( 'Familiar 2', 'eleanor-vance' ),
+				),
+				'frame_2_name' => array(
+					'type'  => 'text',
+					'label' => __( 'Familiar 2 name', 'eleanor-vance' ),
+				),
+				'frame_2_role' => array(
+					'type'  => 'text',
+					'label' => __( 'Familiar 2 role', 'eleanor-vance' ),
+				),
+				'frame_2_text' => array(
+					'type'  => 'textarea',
+					'label' => __( 'Familiar 2 text', 'eleanor-vance' ),
+				),
+				'frame_2_alt'  => array(
+					'type'  => 'text',
+					'label' => __( 'Familiar 2 image description', 'eleanor-vance' ),
+				),
+				'frame_3'      => array(
+					'type'    => 'image',
+					'label'   => __( 'Familiar 3 GIF / image', 'eleanor-vance' ),
+					'size'    => 'full',
+					'heading' => __( 'Familiar 3', 'eleanor-vance' ),
+				),
+				'frame_3_name' => array(
+					'type'  => 'text',
+					'label' => __( 'Familiar 3 name', 'eleanor-vance' ),
+				),
+				'frame_3_role' => array(
+					'type'  => 'text',
+					'label' => __( 'Familiar 3 role', 'eleanor-vance' ),
+				),
+				'frame_3_text' => array(
+					'type'  => 'textarea',
+					'label' => __( 'Familiar 3 text', 'eleanor-vance' ),
+				),
+				'frame_3_alt'  => array(
+					'type'  => 'text',
+					'label' => __( 'Familiar 3 image description', 'eleanor-vance' ),
+				),
+				'anchor'       => $anchor,
 			),
 		),
 		'banner'    => array(
@@ -382,37 +443,73 @@ function ev_default_sections( $page ) {
 
 	return array(
 		array(
-			'uid'            => 'hero',
-			'type'           => 'hero',
-			'enabled'        => 1,
-			'anchor'         => 'home',
-			'headline'       => __( 'Where forests remember', 'eleanor-vance' ),
-			'highlight'      => __( 'every secret.', 'eleanor-vance' ),
-			'subtitle'       => __( 'Immerse yourself in atmospheric fantasy shaped by ancient folklore, whispered woodland pacts, and lantern-lit courage across the storied lands of Eldenmere.', 'eleanor-vance' ),
-			'btn1_label'     => __( 'Explore The Chronicles', 'eleanor-vance' ),
-			'btn1_url'       => '#the-chronicles',
-			'btn2_label'     => __( 'Meet The Storyteller', 'eleanor-vance' ),
-			'btn2_url'       => '[about]',
-			'bg_image'       => 'theme:images/hero-forest-bg.jpg',
-			'bg_video'       => 'theme:video/hero-forest.mp4',
-			'fan_left'       => 'theme:images/familiar-bramble.png',
-			'fan_left_alt'   => __( 'Bramble, a canopy familiar: an ember-orange squirrel with a patterned tail.', 'eleanor-vance' ),
-			'fan_center'     => 'theme:images/familiar-solwick.png',
-			'fan_center_alt' => __( 'Solwick, a winged hound striped like a honeybee.', 'eleanor-vance' ),
-			'fan_right'      => 'theme:images/familiar-silkwyn.png',
-			'fan_right_alt'  => __( 'Silkwyn, a silk dancer: a pink-petalled spider hanging from a golden thread.', 'eleanor-vance' ),
+			'uid'        => 'hero',
+			'type'       => 'hero',
+			'enabled'    => 1,
+			'anchor'     => 'home',
+			'headline'   => __( 'Where forests remember', 'eleanor-vance' ),
+			'highlight'  => __( 'every secret.', 'eleanor-vance' ),
+			'subtitle'   => __( 'Immerse yourself in atmospheric fantasy shaped by ancient folklore, whispered woodland pacts, and lantern-lit courage across the storied lands of Eldenmere.', 'eleanor-vance' ),
+			'btn1_label' => __( 'Meet The Familiars', 'eleanor-vance' ),
+			'btn1_url'   => '#familiars',
+			'btn2_label' => __( 'Meet The Storyteller', 'eleanor-vance' ),
+			'btn2_url'   => '[about]',
+			'bg_image'   => 'theme:images/hero-forest-bg.jpg',
+			'bg_video'   => 'theme:video/hero-forest.mp4',
 		),
+		ev_default_gif_section(),
 		$feature( 'row-1', 'visvarsa-1', 0 ),
-		$feature( 'row-2', 'visvarsa-2', 1 ),
-		$feature( 'row-3', 'visvarsa-3', 2 ),
-		array(
-			'uid'     => 'catalog',
-			'type'    => 'catalog',
-			'enabled' => 1,
-			'anchor'  => 'the-chronicles',
-			'label'   => __( 'The Chronicles', 'eleanor-vance' ),
-			'title'   => __( 'Three volumes. One living realm.', 'eleanor-vance' ),
-		),
+	);
+}
+
+/**
+ * Prefer a theme GIF asset, falling back through PNG/JPG names.
+ *
+ * @param string $slug Base file name without extension (e.g. squirrel_sass_clear).
+ * @return string theme: token or empty string.
+ */
+function ev_theme_gif_token( $slug ) {
+	$dir  = get_template_directory() . '/assets/images/';
+	$base = ltrim( (string) $slug, '/' );
+
+	foreach ( array( 'gif', 'png', 'jpg', 'jpeg', 'webp' ) as $ext ) {
+		if ( file_exists( $dir . $base . '.' . $ext ) ) {
+			return 'theme:images/' . $base . '.' . $ext;
+		}
+	}
+
+	return '';
+}
+
+/**
+ * Default familiar GIF showcase section.
+ *
+ * @return array<string,mixed>
+ */
+function ev_default_gif_section() {
+	return array(
+		'uid'          => 'familiars-gif',
+		'type'         => 'gif',
+		'enabled'      => 1,
+		'anchor'       => 'familiars',
+		'label'        => __( 'The Familiars', 'eleanor-vance' ),
+		'title'        => __( 'Creatures that keep the forest company.', 'eleanor-vance' ),
+		'text'         => __( 'Meet Bramble, Solwick and Silkwyn — the luminous companions who dart between the pages of Eldenmere.', 'eleanor-vance' ),
+		'frame_1'      => ev_theme_gif_token( 'squirrel_sass_clear' ),
+		'frame_1_name' => __( 'Bramble', 'eleanor-vance' ),
+		'frame_1_role' => __( 'Canopy Familiar', 'eleanor-vance' ),
+		'frame_1_text' => __( 'An ember-orange squirrel with tribal markings and a bushy patterned tail. Bramble keeps watch from the highest branches, leaving little trails of warmth wherever the story turns restless.', 'eleanor-vance' ),
+		'frame_1_alt'  => __( 'Animated portrait of Bramble, an ember-orange squirrel with tribal markings.', 'eleanor-vance' ),
+		'frame_2'      => ev_theme_gif_token( 'bee_boxer_clear' ),
+		'frame_2_name' => __( 'Solwick', 'eleanor-vance' ),
+		'frame_2_role' => __( 'Honey-Winged Hound', 'eleanor-vance' ),
+		'frame_2_text' => __( 'A winged boxer-hound striped like a honeybee. Solwick hums through the clearing on gilded wings, equal parts loyal companion and sudden spark of mischief.', 'eleanor-vance' ),
+		'frame_2_alt'  => __( 'Animated portrait of Solwick, a winged boxer-hound striped like a honeybee.', 'eleanor-vance' ),
+		'frame_3'      => ev_theme_gif_token( 'spider_ballet_clear' ),
+		'frame_3_name' => __( 'Silkwyn', 'eleanor-vance' ),
+		'frame_3_role' => __( 'Silk Dancer', 'eleanor-vance' ),
+		'frame_3_text' => __( 'A ballet spider in pink slippers, suspended from a golden thread. Silkwyn spins quiet courage into every scene, graceful even when the woods grow strange.', 'eleanor-vance' ),
+		'frame_3_alt'  => __( 'Animated portrait of Silkwyn, a ballet spider hanging from golden silk.', 'eleanor-vance' ),
 	);
 }
 
@@ -791,11 +888,351 @@ function ev_render_book_modal() {
 function ev_section_templates() {
 	return array(
 		'hero'      => 'template-parts/hero',
+		'gif'       => 'template-parts/gif-showcase',
 		'banner'    => 'template-parts/page-banner',
 		'intro'     => 'template-parts/section-intro',
 		'feature'   => 'template-parts/showcase-row',
 		'character' => 'template-parts/character-row',
 		'catalog'   => 'template-parts/book-catalog',
+	);
+}
+
+/**
+ * Ensure saved Home sections include the familiar GIF showcase after the hero.
+ */
+function ev_ensure_gif_section() {
+	if ( get_option( 'ev_gif_section_seeded' ) ) {
+		return;
+	}
+
+	$option   = 'ev_sections_home';
+	$sections = get_option( $option, null );
+	if ( ! is_array( $sections ) ) {
+		update_option( 'ev_gif_section_seeded', 1, false );
+		return;
+	}
+
+	foreach ( $sections as $section ) {
+		if ( is_array( $section ) && isset( $section['type'] ) && 'gif' === $section['type'] ) {
+			update_option( 'ev_gif_section_seeded', 1, false );
+			return;
+		}
+	}
+
+	$gif      = ev_default_gif_section();
+	$updated  = array();
+	$inserted = false;
+
+	foreach ( $sections as $section ) {
+		$updated[] = $section;
+		if ( ! $inserted && is_array( $section ) && isset( $section['type'] ) && 'hero' === $section['type'] ) {
+			$updated[]  = $gif;
+			$inserted = true;
+		}
+	}
+
+	if ( ! $inserted ) {
+		array_unshift( $updated, $gif );
+	}
+
+	update_option( $option, $updated, false );
+	update_option( 'ev_gif_section_seeded', 1, false );
+}
+add_action( 'init', 'ev_ensure_gif_section', 30 );
+
+/**
+ * Refresh saved familiar media to the new GIF assets and copy.
+ */
+function ev_refresh_gif_assets_v2() {
+	if ( get_option( 'ev_gif_assets_v2' ) ) {
+		return;
+	}
+
+	$option   = 'ev_sections_home';
+	$sections = get_option( $option, null );
+	$defaults = ev_default_gif_section();
+
+	if ( ! is_array( $sections ) ) {
+		update_option( 'ev_gif_assets_v2', 1, false );
+		return;
+	}
+
+	$changed = false;
+	foreach ( $sections as $i => $section ) {
+		if ( ! is_array( $section ) || empty( $section['type'] ) || 'gif' !== $section['type'] ) {
+			continue;
+		}
+
+		foreach ( array( 'frame_1', 'frame_2', 'frame_3' ) as $key ) {
+			$sections[ $i ][ $key ] = $defaults[ $key ];
+			foreach ( array( '_name', '_role', '_text', '_alt' ) as $suffix ) {
+				$field = $key . $suffix;
+				if ( '' === (string) ( isset( $section[ $field ] ) ? $section[ $field ] : '' ) && isset( $defaults[ $field ] ) ) {
+					$sections[ $i ][ $field ] = $defaults[ $field ];
+				}
+			}
+			// Always refresh role/text when upgrading from the old carousel.
+			if ( empty( $section[ $key . '_role' ] ) ) {
+				$sections[ $i ][ $key . '_role' ] = $defaults[ $key . '_role' ];
+			}
+			if ( empty( $section[ $key . '_text' ] ) ) {
+				$sections[ $i ][ $key . '_text' ] = $defaults[ $key . '_text' ];
+			}
+		}
+
+		$changed = true;
+	}
+
+	if ( $changed ) {
+		update_option( $option, $sections, false );
+	}
+
+	update_option( 'ev_gif_assets_v2', 1, false );
+}
+add_action( 'init', 'ev_refresh_gif_assets_v2', 31 );
+
+/**
+ * Refresh Solwick to the white-background GIF asset.
+ */
+function ev_refresh_gif_assets_v3() {
+	if ( get_option( 'ev_gif_assets_v3' ) ) {
+		return;
+	}
+
+	$option   = 'ev_sections_home';
+	$sections = get_option( $option, null );
+	$token    = ev_theme_gif_token( 'gif-solwick' );
+
+	if ( ! is_array( $sections ) || '' === $token ) {
+		update_option( 'ev_gif_assets_v3', 1, false );
+		return;
+	}
+
+	$changed = false;
+	foreach ( $sections as $i => $section ) {
+		if ( ! is_array( $section ) || empty( $section['type'] ) || 'gif' !== $section['type'] ) {
+			continue;
+		}
+		$sections[ $i ]['frame_2']     = $token;
+		$sections[ $i ]['frame_2_alt'] = __( 'Animated portrait of Solwick, a winged boxer-hound striped like a honeybee, on a white background.', 'eleanor-vance' );
+		$changed                       = true;
+	}
+
+	if ( $changed ) {
+		update_option( $option, $sections, false );
+	}
+
+	update_option( 'ev_gif_assets_v3', 1, false );
+}
+add_action( 'init', 'ev_refresh_gif_assets_v3', 32 );
+
+/**
+ * Point saved gif section media at transparent clear GIF assets.
+ */
+function ev_refresh_gif_assets_v4() {
+	if ( get_option( 'ev_gif_assets_v4' ) ) {
+		return;
+	}
+
+	$option   = 'ev_sections_home';
+	$sections = get_option( $option, null );
+	$defaults = ev_default_gif_section();
+
+	if ( ! is_array( $sections ) ) {
+		update_option( 'ev_gif_assets_v4', 1, false );
+		return;
+	}
+
+	$changed = false;
+	foreach ( $sections as $i => $section ) {
+		if ( ! is_array( $section ) || empty( $section['type'] ) || 'gif' !== $section['type'] ) {
+			continue;
+		}
+		$sections[ $i ]['frame_1'] = $defaults['frame_1'];
+		$sections[ $i ]['frame_2'] = $defaults['frame_2'];
+		$sections[ $i ]['frame_3'] = $defaults['frame_3'];
+		$changed                   = true;
+	}
+
+	if ( $changed ) {
+		update_option( $option, $sections, false );
+	}
+
+	update_option( 'ev_gif_assets_v4', 1, false );
+}
+add_action( 'init', 'ev_refresh_gif_assets_v4', 34 );
+
+/**
+ * Hide the Home familiars showcase; familiars now live on Contact.
+ * Kept for sites that already ran it; superseded by ev_restore_home_familiars_v1.
+ */
+function ev_disable_home_gif_showcase() {
+	if ( get_option( 'ev_home_gif_disabled_v1' ) ) {
+		return;
+	}
+
+	$option   = 'ev_sections_home';
+	$sections = get_option( $option, null );
+
+	if ( ! is_array( $sections ) ) {
+		update_option( 'ev_home_gif_disabled_v1', 1, false );
+		return;
+	}
+
+	$changed = false;
+	foreach ( $sections as $i => $section ) {
+		if ( ! is_array( $section ) || empty( $section['type'] ) || 'gif' !== $section['type'] ) {
+			continue;
+		}
+		$sections[ $i ]['enabled'] = 0;
+		$changed                   = true;
+	}
+
+	if ( $changed ) {
+		update_option( $option, $sections, false );
+	}
+
+	update_option( 'ev_home_gif_disabled_v1', 1, false );
+}
+add_action( 'init', 'ev_disable_home_gif_showcase', 33 );
+
+/**
+ * Restore Home familiars (clear GIFs) and remove the Chronicles catalog block.
+ */
+function ev_restore_home_familiars_v1() {
+	if ( get_option( 'ev_home_familiars_restored_v1' ) ) {
+		return;
+	}
+
+	$option   = 'ev_sections_home';
+	$sections = get_option( $option, null );
+	$defaults = ev_default_gif_section();
+
+	if ( ! is_array( $sections ) ) {
+		update_option( 'ev_home_familiars_restored_v1', 1, false );
+		return;
+	}
+
+	$updated      = array();
+	$has_gif      = false;
+	$hero_index   = null;
+
+	foreach ( $sections as $i => $section ) {
+		if ( ! is_array( $section ) || empty( $section['type'] ) ) {
+			continue;
+		}
+
+		// Drop the homepage book catalog ("Three volumes. One living realm.").
+		if ( 'catalog' === $section['type'] ) {
+			continue;
+		}
+
+		if ( 'hero' === $section['type'] ) {
+			$hero_index = count( $updated );
+			if ( isset( $section['btn1_url'] ) && '#the-chronicles' === $section['btn1_url'] ) {
+				$section['btn1_url']   = '#familiars';
+				$section['btn1_label'] = __( 'Meet The Familiars', 'eleanor-vance' );
+			}
+		}
+
+		if ( 'gif' === $section['type'] ) {
+			$has_gif                 = true;
+			$section['enabled']      = 1;
+			$section['anchor']       = $defaults['anchor'];
+			$section['label']        = $defaults['label'];
+			$section['title']        = $defaults['title'];
+			$section['text']         = $defaults['text'];
+			$section['frame_1']      = $defaults['frame_1'];
+			$section['frame_1_name'] = $defaults['frame_1_name'];
+			$section['frame_1_role'] = $defaults['frame_1_role'];
+			$section['frame_1_text'] = $defaults['frame_1_text'];
+			$section['frame_1_alt']  = $defaults['frame_1_alt'];
+			$section['frame_2']      = $defaults['frame_2'];
+			$section['frame_2_name'] = $defaults['frame_2_name'];
+			$section['frame_2_role'] = $defaults['frame_2_role'];
+			$section['frame_2_text'] = $defaults['frame_2_text'];
+			$section['frame_2_alt']  = $defaults['frame_2_alt'];
+			$section['frame_3']      = $defaults['frame_3'];
+			$section['frame_3_name'] = $defaults['frame_3_name'];
+			$section['frame_3_role'] = $defaults['frame_3_role'];
+			$section['frame_3_text'] = $defaults['frame_3_text'];
+			$section['frame_3_alt']  = $defaults['frame_3_alt'];
+		}
+
+		$updated[] = $section;
+	}
+
+	if ( ! $has_gif ) {
+		$insert_at = null === $hero_index ? 0 : $hero_index + 1;
+		array_splice( $updated, $insert_at, 0, array( $defaults ) );
+	}
+
+	update_option( $option, $updated, false );
+	update_option( 'ev_home_familiars_restored_v1', 1, false );
+}
+add_action( 'init', 'ev_restore_home_familiars_v1', 35 );
+
+/**
+ * Keep only The Whispering Oak feature on Home; drop Books II & III rows.
+ */
+function ev_trim_home_book_features_v1() {
+	if ( get_option( 'ev_trim_home_book_features_v1' ) ) {
+		return;
+	}
+
+	$option   = 'ev_sections_home';
+	$sections = get_option( $option, null );
+	$remove   = array( 'bells-of-silvermere', 'starlit-conservatory' );
+
+	if ( ! is_array( $sections ) ) {
+		update_option( 'ev_trim_home_book_features_v1', 1, false );
+		return;
+	}
+
+	$updated = array();
+	foreach ( $sections as $section ) {
+		if ( ! is_array( $section ) || empty( $section['type'] ) ) {
+			continue;
+		}
+		if ( 'feature' === $section['type'] && ! empty( $section['book'] ) && in_array( $section['book'], $remove, true ) ) {
+			continue;
+		}
+		$updated[] = $section;
+	}
+
+	update_option( $option, $updated, false );
+	update_option( 'ev_trim_home_book_features_v1', 1, false );
+}
+add_action( 'init', 'ev_trim_home_book_features_v1', 36 );
+
+/**
+ * Contact-page familiar messengers (black-stage GIFs with purposeful copy).
+ *
+ * @return array<int,array<string,string>>
+ */
+function ev_contact_familiars() {
+	return array(
+		array(
+			'name' => __( 'Bramble', 'eleanor-vance' ),
+			'role' => __( 'Keeps watch while you write', 'eleanor-vance' ),
+			'text' => __( 'Begin your letter below — Bramble stays with the page until it is ready to leave.', 'eleanor-vance' ),
+			'alt'  => __( 'Bramble, the canopy familiar, animated on a black stage.', 'eleanor-vance' ),
+			'file' => 'squirrel_sass_clear',
+		),
+		array(
+			'name' => __( 'Solwick', 'eleanor-vance' ),
+			'role' => __( 'Carries your letter through the clearing', 'eleanor-vance' ),
+			'text' => __( 'When you press Send, Solwick takes the sealed note toward the Highland Studio.', 'eleanor-vance' ),
+			'alt'  => __( 'Solwick, the honey-winged hound, animated on a black stage.', 'eleanor-vance' ),
+			'file' => 'bee_boxer_clear',
+		),
+		array(
+			'name' => __( 'Silkwyn', 'eleanor-vance' ),
+			'role' => __( 'Spins a reply from the studio', 'eleanor-vance' ),
+			'text' => __( 'While you wait, wander the Shop — Silkwyn is already weaving the next answer.', 'eleanor-vance' ),
+			'alt'  => __( 'Silkwyn, the silk dancer, animated on a black stage.', 'eleanor-vance' ),
+			'file' => 'spider_ballet_clear',
+		),
 	);
 }
 

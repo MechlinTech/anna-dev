@@ -85,21 +85,116 @@ function ev_ensure_about_page() {
 add_action( 'init', 'ev_ensure_about_page' );
 
 /**
- * Permalink for the About page.
+ * Public brand name shown in nav, footer, and copyright.
+ *
+ * @return string
+ */
+function ev_site_brand_name() {
+	return 'David Lee Schary';
+}
+
+/**
+ * Prefer the brand name wherever WordPress asks for the site title on the front end.
+ *
+ * @param string $name Current site title.
+ * @return string
+ */
+function ev_filter_site_brand_name( $name ) {
+	if ( is_admin() ) {
+		return $name;
+	}
+
+	return ev_site_brand_name();
+}
+add_filter( 'pre_option_blogname', 'ev_filter_site_brand_name' );
+
+/**
+ * Theme brand logo URL (nav + footer circular mark).
+ *
+ * @return string
+ */
+function ev_theme_logo_url() {
+	$path = get_template_directory() . '/assets/images/site-logo.png';
+	if ( ! file_exists( $path ) ) {
+		return '';
+	}
+
+	return get_template_directory_uri() . '/assets/images/site-logo.png?ver=' . (string) filemtime( $path );
+}
+
+/**
+ * Theme brand wordmark URL (gold “David Lee Schary” lockup).
+ *
+ * @return string
+ */
+function ev_theme_wordmark_url() {
+	$path = get_template_directory() . '/assets/images/site-wordmark.png';
+	if ( ! file_exists( $path ) ) {
+		return '';
+	}
+
+	return get_template_directory_uri() . '/assets/images/site-wordmark.png?ver=' . (string) filemtime( $path );
+}
+
+/**
+ * Permalink for the Shop entry (About was renamed; Shop points at Books).
+ *
+ * @return string
+ */
+function ev_shop_url() {
+	return ev_books_url();
+}
+
+/**
+ * Legacy About URL helper — now resolves to Shop/Books.
  *
  * @return string
  */
 function ev_about_url() {
-	$page_id = (int) get_option( 'ev_about_page_id' );
-	if ( $page_id ) {
-		$url = get_permalink( $page_id );
-		if ( $url ) {
-			return $url;
-		}
+	return ev_shop_url();
+}
+
+/**
+ * Send legacy About (and optional Shop) URLs to the Books page.
+ */
+function ev_redirect_about_to_shop() {
+	if ( is_admin() || wp_doing_ajax() || ( defined( 'REST_REQUEST' ) && REST_REQUEST ) ) {
+		return;
 	}
 
-	return home_url( '/about/' );
+	if ( is_page( 'about' ) || is_page( 'shop' ) ) {
+		wp_safe_redirect( ev_books_url(), 301 );
+		exit;
+	}
 }
+add_action( 'template_redirect', 'ev_redirect_about_to_shop', 1 );
+
+/**
+ * Keep the stored About page titled Shop for clarity in WP admin.
+ */
+function ev_rename_about_page_to_shop() {
+	if ( get_option( 'ev_about_renamed_to_shop' ) ) {
+		return;
+	}
+
+	$page_id = (int) get_option( 'ev_about_page_id' );
+	if ( ! $page_id ) {
+		$existing = get_page_by_path( 'about' );
+		$page_id  = $existing instanceof WP_Post ? (int) $existing->ID : 0;
+	}
+
+	if ( $page_id ) {
+		wp_update_post(
+			array(
+				'ID'         => $page_id,
+				'post_title' => __( 'Shop', 'eleanor-vance' ),
+			)
+		);
+	}
+
+	update_option( 'ev_about_renamed_to_shop', 1, false );
+}
+add_action( 'init', 'ev_rename_about_page_to_shop', 30 );
 
 /**
  * Publish a theme page once, then remember its ID.
@@ -206,16 +301,12 @@ function ev_contact_url() {
  * @return string
  */
 function ev_current_nav() {
-	if ( is_page( 'about' ) ) {
-		return 'about';
-	}
-
 	if ( is_page( 'characters' ) ) {
 		return 'characters';
 	}
 
-	if ( is_page( 'books' ) ) {
-		return 'books';
+	if ( is_page( 'books' ) || is_page( 'about' ) || is_page( 'shop' ) ) {
+		return 'shop';
 	}
 
 	if ( is_page( 'contact' ) ) {
@@ -230,7 +321,7 @@ function ev_current_nav() {
 }
 
 /**
- * The only primary menu: Home, About, Characters, Contact.
+ * The only primary menu: Home, Shop, Characters, Contact.
  *
  * @return array<int,array{id:string,label:string,url:string,current:bool}>
  */
@@ -245,10 +336,10 @@ function ev_primary_nav() {
 			'current' => 'home' === $current,
 		),
 		array(
-			'id'      => 'about',
-			'label'   => __( 'About', 'eleanor-vance' ),
-			'url'     => ev_about_url(),
-			'current' => 'about' === $current,
+			'id'      => 'shop',
+			'label'   => __( 'Shop', 'eleanor-vance' ),
+			'url'     => ev_shop_url(),
+			'current' => 'shop' === $current,
 		),
 		array(
 			'id'      => 'characters',
@@ -298,7 +389,7 @@ function ev_enqueue_assets() {
 		'ev-theme-style',
 		get_stylesheet_uri(),
 		array( 'ev-google-fonts' ),
-		'2.0.0'
+		file_exists( get_stylesheet_directory() . '/style.css' ) ? (string) filemtime( get_stylesheet_directory() . '/style.css' ) : '2.0.1'
 	);
 
 	wp_enqueue_script(
@@ -318,7 +409,7 @@ function ev_enqueue_assets() {
 		'ev-theme-script',
 		get_template_directory_uri() . '/assets/js/theme.js',
 		array(),
-		'2.0.0',
+		file_exists( get_template_directory() . '/assets/js/theme.js' ) ? (string) filemtime( get_template_directory() . '/assets/js/theme.js' ) : '2.0.1',
 		true
 	);
 
@@ -582,4 +673,31 @@ function ev_get_chronicles_books() {
 			),
 		),
 	);
+}
+
+/**
+ * Book ID shown on Shop / Home feature (single active volume).
+ *
+ * @return string
+ */
+function ev_active_shop_book_id() {
+	return 'whispering-oak';
+}
+
+/**
+ * Books available in the Shop (currently a single volume).
+ *
+ * @return array<int,array<string,mixed>>
+ */
+function ev_get_shop_books() {
+	$active = ev_active_shop_book_id();
+	$books  = array();
+
+	foreach ( ev_get_chronicles_books() as $book ) {
+		if ( isset( $book['id'] ) && $active === $book['id'] ) {
+			$books[] = $book;
+		}
+	}
+
+	return $books;
 }

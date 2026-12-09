@@ -17,11 +17,41 @@ if ( ! defined( 'ABSPATH' ) ) {
 <footer class="w-full bg-[#f7f3eb] dark:bg-[#14130e] text-[#1c1c17] dark:text-[#e7e2d9] border-t border-[#e6dfd1] dark:border-[#2b2a24] transition-colors duration-300">
 	<div class="max-w-[1280px] mx-auto px-6 sm:px-8 lg:px-12 py-16 reveal-on-scroll">
 		<div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-center py-6 border-t border-b border-[#e6dfd1]/80 dark:border-[#2b2a24]">
-			<div class="flex flex-col items-center md:items-start gap-1">
-				<span class="font-serif text-[22px] text-[#14241c] dark:text-[#fec46b] tracking-wide font-bold">
-					<?php bloginfo( 'name' ); ?>
-				</span>
-				<p class="text-[13px] text-[#434844] dark:text-[#d4c4b2]">
+			<div class="flex flex-col items-center md:items-start gap-3">
+				<?php
+				$ev_brand         = function_exists( 'ev_site_brand_name' ) ? ev_site_brand_name() : get_bloginfo( 'name' );
+				$ev_footer_logo   = function_exists( 'ev_theme_logo_url' ) ? ev_theme_logo_url() : '';
+				$ev_footer_mark   = function_exists( 'ev_theme_wordmark_url' ) ? ev_theme_wordmark_url() : '';
+				?>
+				<a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="ev-brand ev-brand--footer group" aria-label="<?php echo esc_attr( $ev_brand ); ?>">
+					<?php if ( $ev_footer_logo ) : ?>
+						<img
+							class="ev-brand__logo ev-brand__logo--footer"
+							src="<?php echo esc_url( $ev_footer_logo ); ?>"
+							alt=""
+							width="120"
+							height="120"
+							loading="lazy"
+							decoding="async"
+						/>
+					<?php endif; ?>
+					<?php if ( $ev_footer_mark ) : ?>
+						<img
+							class="ev-brand__wordmark ev-brand__wordmark--footer"
+							src="<?php echo esc_url( $ev_footer_mark ); ?>"
+							alt="<?php echo esc_attr( $ev_brand ); ?>"
+							width="1024"
+							height="148"
+							loading="lazy"
+							decoding="async"
+						/>
+					<?php else : ?>
+						<span class="ev-brand__name font-serif text-[22px] text-[#14241c] dark:text-[#fec46b] tracking-wide font-bold">
+							<?php echo esc_html( $ev_brand ); ?>
+						</span>
+					<?php endif; ?>
+				</a>
+				<p class="text-[13px] text-[#434844] dark:text-[#d4c4b2] text-center md:text-left">
 					<?php esc_html_e( 'Chronicles of Eldenmere & Other Speculative Realms', 'eleanor-vance' ); ?>
 				</p>
 			</div>
@@ -50,7 +80,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 		</div>
 
 		<div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-8 text-center text-[13px] text-[#737874] dark:text-[#9c8f7e]">
-			<p>&copy; <?php echo esc_html( gmdate( 'Y' ) ); ?> <?php bloginfo( 'name' ); ?>. <?php esc_html_e( 'All rights reserved.', 'eleanor-vance' ); ?></p>
+			<p>&copy; <?php echo esc_html( gmdate( 'Y' ) ); ?> <?php echo esc_html( function_exists( 'ev_site_brand_name' ) ? ev_site_brand_name() : get_bloginfo( 'name' ) ); ?>. <?php esc_html_e( 'All rights reserved.', 'eleanor-vance' ); ?></p>
 			<p class="text-[11px] uppercase tracking-wider text-[#815600] dark:text-[#fec46b] font-bold">
 				<?php esc_html_e( 'Crafted under lantern glow', 'eleanor-vance' ); ?>
 			</p>
