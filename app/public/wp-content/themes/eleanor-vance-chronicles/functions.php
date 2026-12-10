@@ -94,6 +94,15 @@ function ev_site_brand_name() {
 }
 
 /**
+ * Public brand tagline under the lockup.
+ *
+ * @return string
+ */
+function ev_site_tagline() {
+	return 'Two Lumps of Sugar';
+}
+
+/**
  * Prefer the brand name wherever WordPress asks for the site title on the front end.
  *
  * @param string $name Current site title.
@@ -551,9 +560,9 @@ function ev_get_chronicles_books() {
 	return array(
 		array(
 			'id'            => 'whispering-oak',
-			'volume'        => 'Book I',
-			'series'        => 'Chronicles of Eldenmere',
-			'title'         => 'The Whispering Oak',
+			'volume'        => 'Book One',
+			'series'        => 'Two Lumps of Sugar',
+			'title'         => 'Two Lumps of Sugar',
 			'pages'         => '384',
 			'published'     => '2024',
 			'isbn'          => '978-1-914820-01-4',
@@ -561,32 +570,32 @@ function ev_get_chronicles_books() {
 			'price'         => '$26.99 Deluxe Hardcover',
 			'narrator'      => 'Morven Christie',
 			'chord_hz'      => 220,
-			'cover_token'   => 'theme:images/book-whispering-oak.jpg',
-			'cover_url'     => get_template_directory_uri() . '/assets/images/book-whispering-oak.jpg',
-			'synopsis'      => 'When a forgotten brass key surfaces beneath the roots of the ancient Whispering Oak, an apprentice cartographer named Mira Quill must cross into a twilight realm where memories are traded like gold.',
-			'transcript'    => 'Every tree remembers the name of the first traveler who rested beneath its boughs - and the brass key in Mira’s pocket hummed with three centuries of unspoken promises.',
-			'chapter_title' => 'Chapter I · The Key Beneath the Moss',
-			'excerpt'       => 'Rain fell in thin silver threads across the slate rooftops of Oakhaven, drumming softly against the brass astrolabe bolted to Mira Quill’s drafting desk.',
+			'cover_token'   => 'theme:images/book-two-lumps-hardcover.png',
+			'cover_url'     => get_template_directory_uri() . '/assets/images/book-two-lumps-hardcover.png',
+			'synopsis'      => "Barr'e, the thirteen-year-old Princess of Freedom, is fearless, independent, and rebellious against anyone who tries to control her. Destiny brings her together with Raven—but greater forces keep them apart.",
+			'transcript'    => "In Freedom, wonder and danger are never far apart—and nothing is quite what it seems.",
+			'chapter_title' => 'Chapter I · Expect the Unexpected',
+			'excerpt'       => "Barr'e had never been good at waiting for permission. The doors of Freedom opened for crowns and councils; she preferred the ones that only answered courage.",
 			'chapter'       => array(
-				'Rain fell in thin silver threads across the slate rooftops of Oakhaven, drumming softly against the brass astrolabe bolted to Mira Quill’s drafting desk. Before her lay six unfinished surveys of the Western Ridges - and one blank square of vellum where no surveyor had ever returned with clean ink.',
-				'She turned the small tarnished key between her thumb and forefinger. Found tangled in the wind-felled roots of the oldest oak in the Shire, its bow was wrought in the shape of two interlocking crescent leaves. Whenever lantern light grazed its teeth, faint hairline markings seemed to shift, as though the metal itself were trying to sketch a compass rose.',
-				'“A door without a hinge,” her master had muttered before vanishing into the mist last autumn, “only opens when you forget which direction home lies.” Mira extinguished the tallow candle, slipped the key into her oilskin satchel, and stepped out toward the tree line where the lanterns already burned amber in the fog.',
+				"Barr'e had never been good at waiting for permission. The doors of Freedom opened for crowns and councils; she preferred the ones that only answered courage.",
+				"Raven kept to the quieter paths—books, lessons, the careful weight of a future he did not yet understand. Elroy had trained him for leadership without naming the throne that waited in the dark.",
+				'Destiny drew their roads together. Greater forces, older than either of them, were already working to keep those roads apart.',
 			),
 			'editions'      => array(
 				array(
-					'name'   => 'Deluxe Foil Hardcover',
+					'name'   => 'Deluxe Hardcover',
 					'price'  => '$26.99',
-					'detail' => 'Emerald cloth binding, gilded edges, ribbon marker & fold-out map',
+					'detail' => 'Hardcover edition · Expect the Unexpected',
 				),
 				array(
 					'name'   => 'Unabridged Audiobook',
 					'price'  => '$19.99',
-					'detail' => '11h 42m narrated by Morven Christie with original Celtic harp score',
+					'detail' => 'Narrated edition with original score',
 				),
 				array(
-					'name'   => 'Illustrated Ebook Edition',
+					'name'   => 'Ebook Edition',
 					'price'  => '$12.99',
-					'detail' => 'DRM-free EPUB with full-color botanical chapter plates',
+					'detail' => 'DRM-free digital edition',
 				),
 			),
 		),

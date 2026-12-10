@@ -268,17 +268,33 @@ function ev_section_types() {
 				),
 				'text'         => array(
 					'type'  => 'textarea',
-					'label' => __( 'Text (the first letter becomes a decorative drop cap)', 'eleanor-vance' ),
+					'label' => __( 'Text (blank line starts a new paragraph)', 'eleanor-vance' ),
+				),
+				'look'         => array(
+					'type'    => 'select',
+					'label'   => __( 'Visual style', 'eleanor-vance' ),
+					'options' => array(
+						'classic' => __( 'Classic (drop cap)', 'eleanor-vance' ),
+						'los'     => __( 'Two Lumps story row (gold italic)', 'eleanor-vance' ),
+					),
 				),
 				'image'        => array(
 					'type'    => 'image',
 					'label'   => __( 'Image', 'eleanor-vance' ),
-					'help'    => __( 'Portrait pictures (about 3:4) fit best.', 'eleanor-vance' ),
+					'help'    => __( 'Portrait pictures (about 3:4) fit best. GIFs are supported.', 'eleanor-vance' ),
 					'heading' => __( 'Image', 'eleanor-vance' ),
 				),
 				'image_alt'    => array(
 					'type'  => 'text',
 					'label' => __( 'Image description (for screen readers)', 'eleanor-vance' ),
+				),
+				'image_2'      => array(
+					'type'  => 'image',
+					'label' => __( 'Secondary image (optional companion beside the main image)', 'eleanor-vance' ),
+				),
+				'image_2_alt'  => array(
+					'type'  => 'text',
+					'label' => __( 'Secondary image description', 'eleanor-vance' ),
 				),
 				'image_side'   => array(
 					'type'    => 'select',
@@ -318,11 +334,11 @@ function ev_section_types() {
 				),
 				'role'       => array(
 					'type'  => 'text',
-					'label' => __( 'Role (small gold line above the name)', 'eleanor-vance' ),
+					'label' => __( 'Role / eyebrow (small gold line above the name)', 'eleanor-vance' ),
 				),
 				'quote'      => array(
 					'type'  => 'textarea',
-					'label' => __( 'Quote', 'eleanor-vance' ),
+					'label' => __( 'Subtitle or quote (italic line under the name)', 'eleanor-vance' ),
 				),
 				'bio'        => array(
 					'type'  => 'textarea',
@@ -331,12 +347,20 @@ function ev_section_types() {
 				'details'    => array(
 					'type'  => 'textarea',
 					'label' => __( 'Details (one per line, written as Label: Value)', 'eleanor-vance' ),
-					'help'  => __( 'Example: Homeland: Oakhaven, the Western Ridges', 'eleanor-vance' ),
+					'help'  => __( 'Example: Traits: Fearless • Independent • Determined', 'eleanor-vance' ),
+				),
+				'look'       => array(
+					'type'    => 'select',
+					'label'   => __( 'Visual style', 'eleanor-vance' ),
+					'options' => array(
+						'classic' => __( 'Classic plate', 'eleanor-vance' ),
+						'los'     => __( 'Two Lumps cast row', 'eleanor-vance' ),
+					),
 				),
 				'image'      => array(
 					'type'    => 'image',
 					'label'   => __( 'Portrait image', 'eleanor-vance' ),
-					'help'    => __( 'Portrait pictures (about 4:5) fit best.', 'eleanor-vance' ),
+					'help'    => __( 'Transparent PNG portraits fit best on the dark cast layout.', 'eleanor-vance' ),
 					'heading' => __( 'Image', 'eleanor-vance' ),
 				),
 				'image_alt'  => array(
@@ -390,6 +414,70 @@ function ev_section_fields( $type ) {
  * @param string $page Page key.
  * @return array<int,array<string,mixed>>
  */
+/**
+ * Home story rows matching the Two Lumps of Sugar reference (below the hero).
+ *
+ * @return array<int,array<string,mixed>>
+ */
+function ev_default_los_story_sections() {
+	return array(
+		array(
+			'uid'          => 'wonder-waits',
+			'type'         => 'feature',
+			'enabled'      => 1,
+			'anchor'       => 'wonder',
+			'look'         => 'los',
+			'title'        => __( 'Wonder waits. Danger follows.', 'eleanor-vance' ),
+			'text'         => __( "Step into a kingdom where ancient secrets linger, unexpected friendships take root, and danger hides behind even the most enchanting doors. Join Barr'e and her companions on an adventure filled with curious creatures, tangled mysteries, and an evil that reaches farther than they know.\n\nIn Freedom, wonder and danger are never far apart—and nothing is quite what it seems.", 'eleanor-vance' ),
+			'image'        => ev_theme_gif_token( 'squirrel_sass_clear' ),
+			'image_alt'    => __( 'Bramble, an animated squirrel familiar with patterned fur', 'eleanor-vance' ),
+			'image_2'      => '',
+			'image_2_alt'  => '',
+			'image_side'   => 'left',
+			'button_label' => '',
+			'book'         => '',
+			'button_url'   => '',
+			'price'        => '',
+		),
+		array(
+			'uid'          => 'begin-adventure',
+			'type'         => 'feature',
+			'enabled'      => 1,
+			'anchor'       => 'adventure',
+			'look'         => 'los',
+			'title'        => __( 'Begin the Adventure', 'eleanor-vance' ),
+			'text'         => __( "Barr'e, the thirteen-year-old Princess of Freedom, is fearless, independent, and rebellious against anyone who tries to control her.\n\nAdopted at birth, thirteen-year-old Raven, shy, quiet, and intellectual, is unknowingly trained to become a leader.\n\nDestiny brings them together, but greater forces keep them apart.", 'eleanor-vance' ),
+			'image'        => 'theme:images/book-two-lumps-hardcover.png',
+			'image_alt'    => __( 'Two Lumps of Sugar hardcover book mockup', 'eleanor-vance' ),
+			'image_2'      => ev_theme_gif_token( 'spider_ballet_clear' ),
+			'image_2_alt'  => __( 'Silkwyn, an animated ballet spider hanging from golden silk', 'eleanor-vance' ),
+			'image_side'   => 'right',
+			'button_label' => __( 'Buy the Book', 'eleanor-vance' ),
+			'book'         => 'whispering-oak',
+			'button_url'   => '',
+			'price'        => '',
+		),
+		array(
+			'uid'          => 'meet-characters',
+			'type'         => 'feature',
+			'enabled'      => 1,
+			'anchor'       => 'meet-characters',
+			'look'         => 'los',
+			'title'        => __( 'Meet the Characters', 'eleanor-vance' ),
+			'text'         => __( "A rebellious princess. An unlikely hero. Companions with secrets of their own. Meet the unforgettable characters who bring the Kingdom of Freedom to life.", 'eleanor-vance' ),
+			'image'        => 'theme:images/character-barre.png',
+			'image_alt'    => __( "Barr'e, Princess of Freedom", 'eleanor-vance' ),
+			'image_2'      => '',
+			'image_2_alt'  => '',
+			'image_side'   => 'left',
+			'button_label' => __( 'Meet the Characters', 'eleanor-vance' ),
+			'book'         => '',
+			'button_url'   => '[characters]',
+			'price'        => '',
+		),
+	);
+}
+
 function ev_default_sections( $page ) {
 	$books = ev_get_chronicles_books();
 
@@ -401,10 +489,13 @@ function ev_default_sections( $page ) {
 			'type'         => 'feature',
 			'enabled'      => 1,
 			'anchor'       => $anchor,
+			'look'         => 'classic',
 			'title'        => $book['title'],
 			'text'         => $book['synopsis'],
 			'image'        => $book['cover_token'],
 			'image_alt'    => $book['title'],
+			'image_2'      => '',
+			'image_2_alt'  => '',
 			'image_side'   => 'auto',
 			'button_label' => __( 'Buy Now', 'eleanor-vance' ),
 			'book'         => $book['id'],
@@ -414,52 +505,53 @@ function ev_default_sections( $page ) {
 	};
 
 	if ( 'characters' === $page ) {
+		$cast     = ev_default_characters();
 		$sections = array(
 			array(
 				'uid'       => 'banner',
 				'type'      => 'banner',
 				'enabled'   => 1,
 				'anchor'    => '',
-				'image'     => 'theme:images/company-hall.jpg',
-				'image_alt' => __( 'The company of Elderwood gathered in the timber hall.', 'eleanor-vance' ),
+				'image'     => 'theme:images/characters-classroom.jpg',
+				'image_alt' => __( "The company of Two Lumps of Sugar gathered in Freedom's classroom", 'eleanor-vance' ),
 			),
+			$cast[0],
 			array(
-				'uid'     => 'intro',
+				'uid'     => 'company-bridge',
 				'type'    => 'intro',
 				'enabled' => 1,
 				'anchor'  => '',
-				'label'   => __( 'The Chronicles of Eldenmere', 'eleanor-vance' ),
-				'title'   => __( 'Characters', 'eleanor-vance' ),
-				'text'    => __( 'Meet the dreamers, keepers, and wanderers who carry the legend through every page of the realm.', 'eleanor-vance' ),
+				'label'   => '',
+				'title'   => __( "Meet the rest of Freedom's unforgettable company", 'eleanor-vance' ),
+				'text'    => '',
 			),
 		);
-
-		foreach ( ev_default_characters() as $character ) {
+		foreach ( array_slice( $cast, 1 ) as $character ) {
 			$sections[] = $character;
 		}
 
 		return $sections;
 	}
 
-	return array(
+	$home = array(
 		array(
 			'uid'        => 'hero',
 			'type'       => 'hero',
 			'enabled'    => 1,
 			'anchor'     => 'home',
-			'headline'   => __( 'Where forests remember', 'eleanor-vance' ),
-			'highlight'  => __( 'every secret.', 'eleanor-vance' ),
-			'subtitle'   => __( 'Immerse yourself in atmospheric fantasy shaped by ancient folklore, whispered woodland pacts, and lantern-lit courage across the storied lands of Eldenmere.', 'eleanor-vance' ),
-			'btn1_label' => __( 'Meet The Familiars', 'eleanor-vance' ),
-			'btn1_url'   => '#familiars',
-			'btn2_label' => __( 'Meet The Storyteller', 'eleanor-vance' ),
-			'btn2_url'   => '[about]',
+			'headline'   => __( 'Discover Two Lumps of Sugar and the Kingdom of Freedom', 'eleanor-vance' ),
+			'highlight'  => '',
+			'subtitle'   => __( 'Where you can Expect the Unexpected.', 'eleanor-vance' ),
+			'btn1_label' => '',
+			'btn1_url'   => '',
+			'btn2_label' => '',
+			'btn2_url'   => '',
 			'bg_image'   => 'theme:images/hero-forest-bg.jpg',
 			'bg_video'   => 'theme:video/hero-forest.mp4',
 		),
-		ev_default_gif_section(),
-		$feature( 'row-1', 'visvarsa-1', 0 ),
 	);
+
+	return array_merge( $home, ev_default_los_story_sections() );
 }
 
 /**
@@ -514,51 +606,71 @@ function ev_default_gif_section() {
 }
 
 /**
- * The four original character profiles.
+ * Two Lumps of Sugar cast for the Characters page.
  *
  * @return array<int,array<string,mixed>>
  */
 function ev_default_characters() {
 	$rows = array(
 		array(
-			'id'         => 'mira-quill',
-			'name'       => 'Mira Quill',
-			'role'       => 'The Cartographer',
-			'quote'      => 'A map drawn under starlight never stays still. The ink remembers the road before I do.',
-			'bio'        => 'A keeper of unfinished trails, pencil never far from her hand. She hears the ink whisper when a map is drawn under starlight, and follows it past the edge of every honest survey.',
-			'homeland'   => 'Oakhaven, the Western Ridges',
-			'relic'      => 'Crescent-leaf brass key',
-			'appearance' => 'Book I · The Whispering Oak',
+			'id'         => 'barre',
+			'name'       => "Meet Barr'e",
+			'role'       => 'THE WORLD OF TWO LUMPS OF SUGAR',
+			'quote'      => 'The Rebellious Princess',
+			'bio'        => "Being a princess does not make Barr'e obedient. Fearless, independent, and determined to make her own choices, the thirteen-year-old daughter of Freedom's rulers has little patience for anyone who tries to control her. With Scarlett beside her, she faces a world of strange doors and dangerous discoveries—where saving her friends may demand more courage than any royal title can provide.",
+			'traits'     => 'Fearless • Independent • Determined',
+			'image_side' => 'right',
+			'file'       => 'character-barre.png',
 		),
 		array(
-			'id'         => 'thornwick',
-			'name'       => 'Thornwick',
-			'role'       => 'Elder of the Greenwood',
-			'quote'      => 'Oaks do not hurry, little surveyor. Yet their roots outlast every crown of iron.',
-			'bio'        => 'Eldest voice of the canopy, Thornwick remembers every promise spoken beneath the oaks. The greenwood still answers when she says a name, and a path that was lost by dusk is waiting again by morning.',
-			'homeland'   => 'The Whispering Canopy, Elderwood',
-			'relic'      => 'Oak-bough promise brooch',
-			'appearance' => 'Book I · The Whispering Oak',
+			'id'         => 'raven-voci',
+			'name'       => 'Raven Voci',
+			'role'       => 'THE UNLIKELY HERO',
+			'quote'      => '',
+			'bio'        => "Quiet by nature, Raven is more comfortable learning than drawing attention to himself. Raised by Elroy, he has been taught the wisdom of a leader and the skills of a warrior, without knowing what his future may hold. Thoughtful, athletic, and braver than his shy manner suggests, he brings a different kind of strength to Freedom's unfolding story.",
+			'traits'     => 'Thoughtful • Quietly courageous • Conscientious',
+			'image_side' => 'right',
+			'file'       => 'character-raven-voci.png',
 		),
 		array(
-			'id'         => 'elowen-page',
-			'name'       => 'Elowen Page',
-			'role'       => 'The Chronicler',
-			'quote'      => 'A page will speak when it is ready. Until then, I keep it close enough to hear.',
-			'bio'        => 'She carries the realm’s written memory against her chest, quill tucked in her hair, and waits until a page is ready to speak. Nothing in the chronicles is copied down before its hour.',
-			'homeland'   => 'The High Astrarium',
-			'relic'      => 'Closed chronicle and violet quill',
-			'appearance' => 'Book III · The Starlit Conservatory',
+			'id'         => 'elroy-voci',
+			'name'       => 'Elroy Voci',
+			'role'       => 'THE WATCHFUL GUARDIAN',
+			'quote'      => '',
+			'bio'        => "Advisor to Freedom's king and queen, leader among the Vreanile, and guardian to Raven, Elroy carries the weight of quiet vigilance. Tireless and exacting, he watches the roads of Freedom with a staff in hand and a promise he will not break.",
+			'traits'     => "Tireless leader • Royal advisor • Raven's guardian",
+			'image_side' => 'left',
+			'file'       => 'character-elroy-voci.png',
 		),
 		array(
-			'id'         => 'lumen-vale',
-			'name'       => 'Lumen Vale',
-			'role'       => 'Star-Crowned',
-			'quote'      => 'The light did not ask permission. It simply chose a place to rest.',
-			'bio'        => 'A bright heart of the Starlit Conservatory, she wears its little star-crown as if the winter sky had set it there itself. Where her lantern goes, the fog remembers the color of honey.',
-			'homeland'   => 'The Starlit Conservatory',
-			'relic'      => 'Little star-crown',
-			'appearance' => 'Book II · Bells of Silvermere',
+			'id'         => 'feadora',
+			'name'       => 'Feadora Amazzy Bowler',
+			'role'       => 'A FRIEND WITH FLAIR',
+			'quote'      => '',
+			'bio'        => "Feadora does not do anything quietly—not her opinions, not her costumes, and certainly not her friendships. As a creative designer with a formidable attitude, she is Barr'e's best friend and a fierce protector of the people she loves.",
+			'traits'     => 'Creative • Outspoken • Fiercely protective',
+			'image_side' => 'right',
+			'file'       => 'character-feadora.png',
+		),
+		array(
+			'id'         => 'libra-leidy',
+			'name'       => 'Libra Leidy',
+			'role'       => 'HIDDEN BETWEEN THE SHELVES',
+			'quote'      => '',
+			'bio'        => "Raised around the Library of Freedom, Libra knows the value of a good book—and is seldom shy about sharing what she knows. Brilliant, inquisitive, and occasionally a little too certain she has the answers, she brings a scholar's mind to Barr'e's adventures. But even someone at home among the shelves can discover that the world has questions no book makes easy.",
+			'traits'     => 'Brilliant • Inquisitive • Ready for discovery',
+			'image_side' => 'left',
+			'file'       => 'character-libra-leidy.png',
+		),
+		array(
+			'id'         => 'elysa-liddilhurry',
+			'name'       => 'Ms Elysa Liddilhurry',
+			'role'       => 'MORE THAN A SCHOOLTEACHER',
+			'quote'      => '',
+			'bio'        => 'With her made-up words and fondness for the children in her classroom, Ms Liddilhurry is not a teacher anyone forgets. Her unusual expressions can make her difficult to follow, but there is more behind them than her students might imagine. Warmth, heartache, and a past she does not easily reveal make her part of a much larger story.',
+			'traits'     => 'Unconventional • Caring • Full of surprises',
+			'image_side' => 'right',
+			'file'       => 'character-elysa-liddilhurry.png',
 		),
 	);
 
@@ -569,14 +681,15 @@ function ev_default_characters() {
 			'type'       => 'character',
 			'enabled'    => 1,
 			'anchor'     => $row['id'],
+			'look'       => 'los',
 			'name'       => $row['name'],
 			'role'       => $row['role'],
 			'quote'      => $row['quote'],
 			'bio'        => $row['bio'],
-			'details'    => "Homeland: {$row['homeland']}\nSignature Relic: {$row['relic']}\nFirst Appearance: {$row['appearance']}",
-			'image'      => 'theme:images/character-' . $row['id'] . '.jpg',
+			'details'    => 'Traits: ' . $row['traits'],
+			'image'      => 'theme:images/' . $row['file'],
 			'image_alt'  => $row['name'] . ', ' . $row['role'],
-			'image_side' => 'auto',
+			'image_side' => $row['image_side'],
 		);
 	}
 
@@ -1204,6 +1317,241 @@ function ev_trim_home_book_features_v1() {
 	update_option( 'ev_trim_home_book_features_v1', 1, false );
 }
 add_action( 'init', 'ev_trim_home_book_features_v1', 36 );
+
+/**
+ * Replace Home familiars carousel + book feature with LOS story rows.
+ */
+function ev_home_los_story_rows_v1() {
+	if ( get_option( 'ev_home_los_story_rows_v1' ) ) {
+		return;
+	}
+
+	$option   = 'ev_sections_home';
+	$sections = get_option( $option, null );
+
+	if ( ! is_array( $sections ) ) {
+		update_option( 'ev_home_los_story_rows_v1', 1, false );
+		return;
+	}
+
+	$kept = array();
+	foreach ( $sections as $section ) {
+		if ( ! is_array( $section ) || empty( $section['type'] ) ) {
+			continue;
+		}
+		$type = $section['type'];
+		$uid  = isset( $section['uid'] ) ? $section['uid'] : '';
+		if ( 'gif' === $type || 'catalog' === $type ) {
+			continue;
+		}
+		if ( 'feature' === $type && ( 0 === strpos( (string) $uid, 'row-' ) || ! empty( $section['book'] ) ) ) {
+			continue;
+		}
+		if ( in_array( $uid, array( 'wonder-waits', 'begin-adventure', 'meet-characters' ), true ) ) {
+			continue;
+		}
+		$kept[] = $section;
+	}
+
+	$hero_index = null;
+	foreach ( $kept as $i => $section ) {
+		if ( isset( $section['type'] ) && 'hero' === $section['type'] ) {
+			$hero_index = $i;
+			break;
+		}
+	}
+
+	$insert_at = null === $hero_index ? 0 : $hero_index + 1;
+	array_splice( $kept, $insert_at, 0, ev_default_los_story_sections() );
+
+	update_option( $option, $kept, false );
+	update_option( 'ev_home_los_story_rows_v1', 1, false );
+}
+add_action( 'init', 'ev_home_los_story_rows_v1', 37 );
+
+/**
+ * Replace Characters page cast with Two Lumps of Sugar profiles.
+ */
+function ev_characters_los_cast_v1() {
+	if ( get_option( 'ev_characters_los_cast_v1' ) ) {
+		return;
+	}
+
+	update_option( 'ev_sections_characters', ev_default_sections( 'characters' ), false );
+	update_option( 'ev_characters_los_cast_v1', 1, false );
+}
+add_action( 'init', 'ev_characters_los_cast_v1', 38 );
+
+/**
+ * Point Home “Meet the Characters” teaser at the transparent Barr'e PNG.
+ */
+function ev_home_barre_png_v1() {
+	if ( get_option( 'ev_home_barre_png_v1' ) ) {
+		return;
+	}
+
+	$option   = 'ev_sections_home';
+	$sections = get_option( $option, null );
+	if ( is_array( $sections ) ) {
+		foreach ( $sections as &$section ) {
+			if ( ! is_array( $section ) || empty( $section['uid'] ) || 'meet-characters' !== $section['uid'] ) {
+				continue;
+			}
+			$section['image']     = 'theme:images/character-barre.png';
+			$section['image_alt'] = __( "Barr'e, Princess of Freedom", 'eleanor-vance' );
+		}
+		unset( $section );
+		update_option( $option, $sections, false );
+	}
+
+	update_option( 'ev_home_barre_png_v1', 1, false );
+}
+add_action( 'init', 'ev_home_barre_png_v1', 39 );
+
+/**
+ * Refresh Home hero copy to the Two Lumps of Sugar lockup.
+ */
+function ev_home_los_hero_copy_v1() {
+	if ( get_option( 'ev_home_los_hero_copy_v1' ) ) {
+		return;
+	}
+
+	$option   = 'ev_sections_home';
+	$sections = get_option( $option, null );
+	if ( is_array( $sections ) ) {
+		foreach ( $sections as &$section ) {
+			if ( ! is_array( $section ) || empty( $section['type'] ) || 'hero' !== $section['type'] ) {
+				continue;
+			}
+			$section['headline']   = __( 'Discover Two Lumps of Sugar and the Kingdom of Freedom', 'eleanor-vance' );
+			$section['highlight']  = '';
+			$section['subtitle']   = __( 'Where you can Expect the Unexpected.', 'eleanor-vance' );
+			$section['btn1_label'] = '';
+			$section['btn1_url']   = '';
+			$section['btn2_label'] = '';
+			$section['btn2_url']   = '';
+		}
+		unset( $section );
+		update_option( $option, $sections, false );
+	}
+
+	update_option( 'ev_home_los_hero_copy_v1', 1, false );
+}
+add_action( 'init', 'ev_home_los_hero_copy_v1', 40 );
+
+/**
+ * Refresh cast portraits to the new vignette character arts (Characters + Home teaser).
+ */
+function ev_los_character_arts_v2() {
+	if ( get_option( 'ev_los_character_arts_v2' ) ) {
+		return;
+	}
+
+	$cast_files = array(
+		'barre'             => 'character-barre.png',
+		'raven-voci'        => 'character-raven-voci.png',
+		'elroy-voci'        => 'character-elroy-voci.png',
+		'feadora'           => 'character-feadora.png',
+		'libra-leidy'       => 'character-libra-leidy.png',
+		'elysa-liddilhurry' => 'character-elysa-liddilhurry.png',
+	);
+
+	$characters = get_option( 'ev_sections_characters', null );
+	if ( is_array( $characters ) ) {
+		foreach ( $characters as &$section ) {
+			if ( ! is_array( $section ) || empty( $section['uid'] ) || empty( $cast_files[ $section['uid'] ] ) ) {
+				continue;
+			}
+			$section['image']    = 'theme:images/' . $cast_files[ $section['uid'] ];
+			$section['image_id'] = 0;
+			$section['look']     = 'los';
+		}
+		unset( $section );
+		update_option( 'ev_sections_characters', $characters, false );
+	}
+
+	$home = get_option( 'ev_sections_home', null );
+	if ( is_array( $home ) ) {
+		foreach ( $home as &$section ) {
+			if ( ! is_array( $section ) || empty( $section['uid'] ) || 'meet-characters' !== $section['uid'] ) {
+				continue;
+			}
+			$section['image']     = 'theme:images/character-barre.png';
+			$section['image_id']  = 0;
+			$section['image_alt'] = __( "Barr'e, Princess of Freedom", 'eleanor-vance' );
+		}
+		unset( $section );
+		update_option( 'ev_sections_home', $home, false );
+	}
+
+	update_option( 'ev_los_character_arts_v2', 1, false );
+}
+add_action( 'init', 'ev_los_character_arts_v2', 41 );
+
+/**
+ * Restore / refresh the Characters page classroom banner (cropped strip).
+ */
+function ev_characters_classroom_banner_v1() {
+	if ( get_option( 'ev_characters_classroom_banner_v1' ) ) {
+		return;
+	}
+
+	$option   = 'ev_sections_characters';
+	$sections = get_option( $option, null );
+	$banner   = array(
+		'uid'       => 'banner',
+		'type'      => 'banner',
+		'enabled'   => 1,
+		'anchor'    => '',
+		'image'     => 'theme:images/characters-classroom.jpg',
+		'image_alt' => __( "The company of Two Lumps of Sugar gathered in Freedom's classroom", 'eleanor-vance' ),
+		'image_id'  => 0,
+	);
+
+	if ( ! is_array( $sections ) || ! $sections ) {
+		update_option( $option, ev_default_sections( 'characters' ), false );
+		update_option( 'ev_characters_classroom_banner_v1', 1, false );
+		return;
+	}
+
+	$found = false;
+	foreach ( $sections as &$section ) {
+		if ( ! is_array( $section ) || empty( $section['type'] ) || 'banner' !== $section['type'] ) {
+			continue;
+		}
+		$section['uid']       = 'banner';
+		$section['enabled']   = 1;
+		$section['image']     = $banner['image'];
+		$section['image_alt'] = $banner['image_alt'];
+		$section['image_id']  = 0;
+		$found                = true;
+		break;
+	}
+	unset( $section );
+
+	if ( ! $found ) {
+		array_unshift( $sections, $banner );
+	} else {
+		// Ensure banner is first so cast copy stays visible below the strip.
+		$reordered = array();
+		$banner_sec = null;
+		foreach ( $sections as $section ) {
+			if ( is_array( $section ) && isset( $section['type'] ) && 'banner' === $section['type'] && null === $banner_sec ) {
+				$banner_sec = $section;
+				continue;
+			}
+			$reordered[] = $section;
+		}
+		if ( $banner_sec ) {
+			array_unshift( $reordered, $banner_sec );
+			$sections = $reordered;
+		}
+	}
+
+	update_option( $option, $sections, false );
+	update_option( 'ev_characters_classroom_banner_v1', 1, false );
+}
+add_action( 'init', 'ev_characters_classroom_banner_v1', 42 );
 
 /**
  * Contact-page familiar messengers (black-stage GIFs with purposeful copy).

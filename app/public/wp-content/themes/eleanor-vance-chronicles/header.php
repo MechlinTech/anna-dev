@@ -32,30 +32,18 @@ if ( ! defined( 'ABSPATH' ) ) {
 <?php else : ?>
 <header class="ev-site-header fixed top-0 left-0 w-full z-50 bg-[#fdf9f1]/90 dark:bg-[#14130e]/90 backdrop-blur-md border-b border-[#e6dfd1] dark:border-[#2b2a24] shadow-[0_4px_24px_-4px_rgba(20,36,28,0.06)] dark:shadow-[0_12px_32px_-4px_rgba(0,0,0,0.65)] transition-colors duration-300">
 	<div class="ev-site-header__inner max-w-[1280px] mx-auto px-6 sm:px-8 lg:px-12 flex items-center justify-between gap-4">
-		<!-- Brand logo -->
 		<?php
 		$ev_brand    = function_exists( 'ev_site_brand_name' ) ? ev_site_brand_name() : get_bloginfo( 'name' );
-		$ev_logo     = function_exists( 'ev_theme_logo_url' ) ? ev_theme_logo_url() : '';
 		$ev_wordmark = function_exists( 'ev_theme_wordmark_url' ) ? ev_theme_wordmark_url() : '';
 		?>
 		<a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="ev-brand shrink-0 group" aria-label="<?php echo esc_attr( $ev_brand ); ?>">
-			<?php if ( $ev_logo ) : ?>
-				<img
-					class="ev-brand__logo ev-brand__logo--nav"
-					src="<?php echo esc_url( $ev_logo ); ?>"
-					alt=""
-					width="80"
-					height="80"
-					decoding="async"
-				/>
-			<?php endif; ?>
 			<?php if ( $ev_wordmark ) : ?>
 				<img
 					class="ev-brand__wordmark ev-brand__wordmark--nav"
 					src="<?php echo esc_url( $ev_wordmark ); ?>"
 					alt="<?php echo esc_attr( $ev_brand ); ?>"
 					width="1024"
-					height="148"
+					height="341"
 					decoding="async"
 				/>
 			<?php else : ?>
@@ -75,14 +63,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 		</nav>
 
 		<!-- Actions -->
-		<div class="flex items-center gap-3 shrink-0">
-			<a
-				href="<?php echo esc_url( ev_shop_url() ); ?>"
-				class="ev-order-btn hidden md:inline-flex items-center justify-center text-[12px] font-semibold uppercase tracking-wider px-5 py-2.5 rounded-full whitespace-nowrap"
-			>
-				<?php esc_html_e( 'Order Latest Novel', 'eleanor-vance' ); ?>
-			</a>
-
+		<div class="ev-site-header__actions flex items-center gap-3 shrink-0">
 			<button
 				type="button"
 				id="ev-mobile-menu-toggle"

@@ -1,6 +1,6 @@
 <?php
 /**
- * Books page.
+ * Shop / Books page — Begin the Adventure.
  *
  * @package Eleanor_Vance_Chronicles
  */
@@ -10,5 +10,5 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 get_header();
-get_template_part( 'template-parts/book-catalog' );
+get_template_part( 'template-parts/shop-adventure' );
 get_footer();

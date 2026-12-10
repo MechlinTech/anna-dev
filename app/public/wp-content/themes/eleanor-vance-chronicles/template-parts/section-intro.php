@@ -19,10 +19,11 @@ if ( empty( $s ) ) {
 	return;
 }
 
-$tag = ! empty( $args['h1'] ) ? 'h1' : 'h2';
+$tag     = ! empty( $args['h1'] ) ? 'h1' : 'h2';
+$is_bridge = isset( $s['uid'] ) && 'company-bridge' === $s['uid'];
 ?>
-<section<?php echo ev_section_id_attr( $s ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in helper. ?> class="w-full bg-[#faf6ee] dark:bg-[#1d1c16] border-b border-[#e6dfd1] dark:border-[#2b2a24] py-14 sm:py-16 lg:py-20 scroll-mt-20">
-	<div class="max-w-3xl mx-auto px-6 sm:px-8 text-center flex flex-col items-center reveal-on-scroll">
+<section<?php echo ev_section_id_attr( $s ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in helper. ?> class="<?php echo $is_bridge ? 'ev-cast-bridge' : 'w-full bg-[#faf6ee] dark:bg-[#1d1c16] border-b border-[#e6dfd1] dark:border-[#2b2a24] py-14 sm:py-16 lg:py-20'; ?> scroll-mt-20">
+	<div class="<?php echo $is_bridge ? 'ev-cast-bridge__inner' : 'max-w-3xl mx-auto px-6 sm:px-8 text-center flex flex-col items-center'; ?> reveal-on-scroll">
 		<?php if ( '' !== $s['label'] ) : ?>
 			<div class="flex items-center justify-center gap-3 mb-5">
 				<span class="w-8 h-[1.5px] bg-[#815600] dark:bg-[#fec46b]"></span>
@@ -31,7 +32,7 @@ $tag = ! empty( $args['h1'] ) ? 'h1' : 'h2';
 			</div>
 		<?php endif; ?>
 		<?php if ( '' !== $s['title'] ) : ?>
-			<<?php echo esc_html( $tag ); ?> class="font-serif text-[40px] sm:text-[52px] lg:text-[64px] font-semibold text-[#14241c] dark:text-[#fdf9f1] leading-[1.05] tracking-tight">
+			<<?php echo esc_html( $tag ); ?> class="<?php echo $is_bridge ? 'ev-cast-bridge__title' : 'font-serif text-[40px] sm:text-[52px] lg:text-[64px] font-semibold text-[#14241c] dark:text-[#fdf9f1] leading-[1.05] tracking-tight'; ?>">
 				<?php echo esc_html( $s['title'] ); ?>
 			</<?php echo esc_html( $tag ); ?>>
 		<?php endif; ?>

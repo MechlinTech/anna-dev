@@ -50,18 +50,18 @@ if ( ! empty( $s['bg_video'] ) || ! empty( $s['bg_video_id'] ) ) {
 		<div class="ev-hero-scrim absolute inset-0"></div>
 	</div>
 	<div class="relative z-10 max-w-[1280px] mx-auto px-6 sm:px-8 lg:px-12">
-		<div class="ev-hero__content flex flex-col items-center text-center gap-5 sm:gap-6 reveal-on-scroll is-visible lg:min-h-[520px] lg:justify-center max-w-3xl mx-auto">
+		<div class="ev-hero__content flex flex-col items-center text-center gap-4 sm:gap-5 reveal-on-scroll is-visible lg:min-h-[520px] lg:justify-center max-w-3xl mx-auto">
 			<?php if ( '' !== $s['headline'] || '' !== $s['highlight'] ) : ?>
-				<h1 class="font-serif text-4xl sm:text-5xl lg:text-[58px] font-semibold tracking-tight text-[#14241c] dark:text-[#fdf9f1] leading-[1.12]">
+				<h1 class="ev-hero__title font-serif italic text-[32px] sm:text-5xl lg:text-[56px] font-normal tracking-tight text-white leading-[1.15] max-w-[18ch] sm:max-w-none">
 					<?php echo esc_html( $s['headline'] ); ?>
 					<?php if ( '' !== $s['highlight'] ) : ?>
-						<span class="italic text-[#815600] dark:text-[#fec46b] font-normal"><?php echo esc_html( $s['highlight'] ); ?></span>
+						<span class="ev-hero__highlight italic text-[#fec46b] font-normal"><?php echo esc_html( $s['highlight'] ); ?></span>
 					<?php endif; ?>
 				</h1>
 			<?php endif; ?>
 
 			<?php if ( '' !== $s['subtitle'] ) : ?>
-				<p class="text-[18px] sm:text-[19px] text-[#434844] dark:text-[#d4c4b2] max-w-2xl leading-relaxed">
+				<p class="ev-hero__subtitle font-serif italic text-[16px] sm:text-[20px] lg:text-[22px] text-white/95 max-w-2xl leading-relaxed">
 					<?php echo esc_html( $s['subtitle'] ); ?>
 				</p>
 			<?php endif; ?>
