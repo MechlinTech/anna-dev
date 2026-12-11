@@ -29,10 +29,29 @@ $books = function_exists( 'ev_get_shop_books' ) ? ev_get_shop_books() : ev_get_c
 				$book['isbn']
 			);
 			?>
+			<?php
+			$modal_cover = ! empty( $book['modal_cover_url'] ) ? $book['modal_cover_url'] : $book['cover_url'];
+			$frame_class = 'ev-book-sheet__frame';
+			if ( 'bells-of-silvermere' === $book['id'] ) {
+				$frame_class .= ' is-trim';
+			}
+			if ( false !== strpos( (string) $modal_cover, 'coloring' ) ) {
+				$frame_class .= ' is-static-coloring';
+			} elseif ( false !== strpos( (string) $modal_cover, 'clear' ) || false !== strpos( (string) $modal_cover, 'hardcover' ) ) {
+				$frame_class .= ' is-static-clear';
+			}
+			?>
 			<article class="ev-book-sheet" data-book-sheet="<?php echo esc_attr( $book['id'] ); ?>" hidden>
 				<div class="ev-book-sheet__media">
-					<div class="ev-book-sheet__frame<?php echo 'bells-of-silvermere' === $book['id'] ? ' is-trim' : ''; ?>">
-						<img class="ev-book-sheet__cover" src="<?php echo esc_url( $book['cover_url'] ); ?>" alt="<?php echo esc_attr( $book['title'] ); ?>" />
+					<div class="<?php echo esc_attr( $frame_class ); ?>">
+						<img
+							class="ev-book-sheet__cover"
+							src="<?php echo esc_url( $modal_cover ); ?>"
+							alt="<?php echo esc_attr( $book['title'] ); ?>"
+							width="480"
+							height="677"
+							decoding="async"
+						/>
 					</div>
 					<button type="button" class="ev-listen" data-chord="<?php echo esc_attr( $book['chord_hz'] ); ?>">
 						<span class="material-symbols-outlined ev-listen__phones" aria-hidden="true">headphones</span>

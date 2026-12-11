@@ -445,10 +445,10 @@ function ev_default_los_story_sections() {
 			'enabled'      => 1,
 			'anchor'       => 'adventure',
 			'look'         => 'los',
-			'title'        => __( 'Begin the Adventure', 'eleanor-vance' ),
-			'text'         => __( "Barr'e, the thirteen-year-old Princess of Freedom, is fearless, independent, and rebellious against anyone who tries to control her.\n\nAdopted at birth, thirteen-year-old Raven, shy, quiet, and intellectual, is unknowingly trained to become a leader.\n\nDestiny brings them together, but greater forces keep them apart.", 'eleanor-vance' ),
-			'image'        => 'theme:images/book-two-lumps-hardcover.png',
-			'image_alt'    => __( 'Two Lumps of Sugar hardcover book mockup', 'eleanor-vance' ),
+			'title'        => __( 'Two Lumps of Sugar: Expect the Unexpected', 'eleanor-vance' ),
+			'text'         => __( "In the Kingdom of Freedom, a princess wants a way out. A quiet boy is being prepared for a future he knows nothing about. And an ancient enemy has been waiting centuries for the right moment.\n\nThirteen-year-old Barr’e has little patience for being told what to do. Fearless, independent, and fiercely rebellious, she longs to escape the restrictions of royal life.\n\nRaven’s life could hardly be more different. Adopted at birth and raised by Elroy, he is shy, thoughtful, and unaware that his upbringing has been quietly preparing him to become a leader. When destiny draws him and Barr’e together, powerful forces threaten to keep them apart.", 'eleanor-vance' ),
+			'image'        => 'theme:images/book-two-lumps-coloring.gif',
+			'image_alt'    => __( 'Two Lumps of Sugar coloring companion book mockup', 'eleanor-vance' ),
 			'image_2'      => ev_theme_gif_token( 'spider_ballet_clear' ),
 			'image_2_alt'  => __( 'Silkwyn, an animated ballet spider hanging from golden silk', 'eleanor-vance' ),
 			'image_side'   => 'right',
@@ -1552,6 +1552,170 @@ function ev_characters_classroom_banner_v1() {
 	update_option( 'ev_characters_classroom_banner_v1', 1, false );
 }
 add_action( 'init', 'ev_characters_classroom_banner_v1', 42 );
+
+/**
+ * Point Begin the Adventure / shop hardcover at the dark cover mockup JPG.
+ */
+function ev_los_hardcover_jpg_v1() {
+	if ( get_option( 'ev_los_hardcover_jpg_v1' ) ) {
+		return;
+	}
+
+	$option   = 'ev_sections_home';
+	$sections = get_option( $option, null );
+	if ( is_array( $sections ) ) {
+		foreach ( $sections as &$section ) {
+			if ( ! is_array( $section ) || empty( $section['uid'] ) || 'begin-adventure' !== $section['uid'] ) {
+				continue;
+			}
+			$section['image']    = 'theme:images/book-two-lumps-hardcover.jpg';
+			$section['image_id'] = 0;
+		}
+		unset( $section );
+		update_option( $option, $sections, false );
+	}
+
+	update_option( 'ev_los_hardcover_jpg_v1', 1, false );
+}
+add_action( 'init', 'ev_los_hardcover_jpg_v1', 43 );
+
+/**
+ * Swap Begin the Adventure / shop hardcover to the animated GIF mockup.
+ */
+function ev_los_hardcover_gif_v1() {
+	if ( get_option( 'ev_los_hardcover_gif_v1' ) ) {
+		return;
+	}
+
+	$option   = 'ev_sections_home';
+	$sections = get_option( $option, null );
+	if ( is_array( $sections ) ) {
+		foreach ( $sections as &$section ) {
+			if ( ! is_array( $section ) || empty( $section['uid'] ) || 'begin-adventure' !== $section['uid'] ) {
+				continue;
+			}
+			$section['image']    = 'theme:images/book-two-lumps-hardcover.gif';
+			$section['image_id'] = 0;
+		}
+		unset( $section );
+		update_option( $option, $sections, false );
+	}
+
+	update_option( 'ev_los_hardcover_gif_v1', 1, false );
+}
+add_action( 'init', 'ev_los_hardcover_gif_v1', 44 );
+
+/**
+ * Refresh Home Begin the Adventure copy to Book One sales title + synopsis teaser.
+ */
+function ev_home_begin_adventure_copy_v2() {
+	if ( get_option( 'ev_home_begin_adventure_copy_v2' ) ) {
+		return;
+	}
+
+	$option   = 'ev_sections_home';
+	$sections = get_option( $option, null );
+	if ( is_array( $sections ) ) {
+		foreach ( $sections as &$section ) {
+			if ( ! is_array( $section ) || empty( $section['uid'] ) || 'begin-adventure' !== $section['uid'] ) {
+				continue;
+			}
+			$section['title'] = __( 'Two Lumps of Sugar: Expect the Unexpected', 'eleanor-vance' );
+			$section['text']  = __( "In the Kingdom of Freedom, a princess wants a way out. A quiet boy is being prepared for a future he knows nothing about. And an ancient enemy has been waiting centuries for the right moment.\n\nThirteen-year-old Barr’e has little patience for being told what to do. Fearless, independent, and fiercely rebellious, she longs to escape the restrictions of royal life.\n\nRaven’s life could hardly be more different. Adopted at birth and raised by Elroy, he is shy, thoughtful, and unaware that his upbringing has been quietly preparing him to become a leader. When destiny draws him and Barr’e together, powerful forces threaten to keep them apart.", 'eleanor-vance' );
+			$section['image']     = 'theme:images/book-two-lumps-hardcover.gif';
+			$section['image_alt'] = __( 'Two Lumps of Sugar hardcover book mockup', 'eleanor-vance' );
+			$section['image_id']  = 0;
+			$section['book']      = 'whispering-oak';
+		}
+		unset( $section );
+		update_option( $option, $sections, false );
+	}
+
+	update_option( 'ev_home_begin_adventure_copy_v2', 1, false );
+}
+add_action( 'init', 'ev_home_begin_adventure_copy_v2', 45 );
+
+/**
+ * Swap Begin the Adventure book art to the coloring companion mockup.
+ */
+function ev_los_coloring_mockup_v1() {
+	if ( get_option( 'ev_los_coloring_mockup_v1' ) ) {
+		return;
+	}
+
+	$option   = 'ev_sections_home';
+	$sections = get_option( $option, null );
+	if ( is_array( $sections ) ) {
+		foreach ( $sections as &$section ) {
+			if ( ! is_array( $section ) || empty( $section['uid'] ) || 'begin-adventure' !== $section['uid'] ) {
+				continue;
+			}
+			$section['image']     = 'theme:images/book-two-lumps-coloring.gif';
+			$section['image_alt'] = __( 'Two Lumps of Sugar coloring companion book mockup', 'eleanor-vance' );
+			$section['image_id']  = 0;
+		}
+		unset( $section );
+		update_option( $option, $sections, false );
+	}
+
+	update_option( 'ev_los_coloring_mockup_v1', 1, false );
+}
+add_action( 'init', 'ev_los_coloring_mockup_v1', 46 );
+
+/**
+ * Upgrade coloring companion art to the animated transparent GIF.
+ */
+function ev_los_coloring_gif_v1() {
+	if ( get_option( 'ev_los_coloring_gif_v1' ) ) {
+		return;
+	}
+
+	$option   = 'ev_sections_home';
+	$sections = get_option( $option, null );
+	if ( is_array( $sections ) ) {
+		foreach ( $sections as &$section ) {
+			if ( ! is_array( $section ) || empty( $section['uid'] ) || 'begin-adventure' !== $section['uid'] ) {
+				continue;
+			}
+			$section['image']     = 'theme:images/book-two-lumps-coloring.gif';
+			$section['image_alt'] = __( 'Two Lumps of Sugar coloring companion book mockup', 'eleanor-vance' );
+			$section['image_id']  = 0;
+		}
+		unset( $section );
+		update_option( $option, $sections, false );
+	}
+
+	update_option( 'ev_los_coloring_gif_v1', 1, false );
+}
+add_action( 'init', 'ev_los_coloring_gif_v1', 47 );
+
+/**
+ * Restore coloring companion GIF after a hardcover swap.
+ */
+function ev_los_coloring_gif_restore_v1() {
+	if ( get_option( 'ev_los_coloring_gif_restore_v1' ) ) {
+		return;
+	}
+
+	$option   = 'ev_sections_home';
+	$sections = get_option( $option, null );
+	if ( is_array( $sections ) ) {
+		foreach ( $sections as &$section ) {
+			if ( ! is_array( $section ) || empty( $section['uid'] ) || 'begin-adventure' !== $section['uid'] ) {
+				continue;
+			}
+			$section['image']     = 'theme:images/book-two-lumps-coloring.gif';
+			$section['image_alt'] = __( 'Two Lumps of Sugar coloring companion book mockup', 'eleanor-vance' );
+			$section['image_id']  = 0;
+		}
+		unset( $section );
+		update_option( $option, $sections, false );
+	}
+
+	delete_option( 'ev_los_hardcover_clear_gif_v2' );
+	update_option( 'ev_los_coloring_gif_restore_v1', 1, false );
+}
+add_action( 'init', 'ev_los_coloring_gif_restore_v1', 49 );
 
 /**
  * Contact-page familiar messengers (black-stage GIFs with purposeful copy).

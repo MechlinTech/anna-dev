@@ -29,7 +29,7 @@ if ( ! empty( $s['bg_video'] ) || ! empty( $s['bg_video_id'] ) ) {
 	}
 }
 ?>
-<section<?php echo ev_section_id_attr( $s ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in helper. ?> class="ev-hero relative w-full overflow-hidden -mt-20 pt-28 sm:pt-32 pb-20 md:pb-28 lg:pb-32 bg-gradient-to-b from-[#f7f3eb] via-[#fdf9f1] to-[#fdf9f1] dark:from-[#14130e] dark:to-[#14130e] border-b border-[#e6dfd1] dark:border-[#2b2a24]">
+<section<?php echo ev_section_id_attr( $s ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in helper. ?> class="ev-hero relative w-full overflow-hidden -mt-[5.75rem] md:-mt-[6.25rem] lg:-mt-[6.5rem] pt-32 sm:pt-36 lg:pt-40 pb-20 md:pb-28 lg:pb-32 bg-gradient-to-b from-[#f7f3eb] via-[#fdf9f1] to-[#fdf9f1] dark:from-[#14130e] dark:to-[#14130e] border-b border-[#e6dfd1] dark:border-[#2b2a24]">
 	<div class="ev-hero-media absolute inset-0 pointer-events-none" aria-hidden="true">
 		<?php if ( $bg_url ) : ?>
 			<div class="ev-hero-fallback absolute inset-0 bg-cover bg-center scale-105" style="background-image: url('<?php echo esc_url( $bg_url ); ?>');"></div>
@@ -52,16 +52,16 @@ if ( ! empty( $s['bg_video'] ) || ! empty( $s['bg_video_id'] ) ) {
 	<div class="relative z-10 max-w-[1280px] mx-auto px-6 sm:px-8 lg:px-12">
 		<div class="ev-hero__content flex flex-col items-center text-center gap-4 sm:gap-5 reveal-on-scroll is-visible lg:min-h-[520px] lg:justify-center max-w-3xl mx-auto">
 			<?php if ( '' !== $s['headline'] || '' !== $s['highlight'] ) : ?>
-				<h1 class="ev-hero__title font-serif italic text-[32px] sm:text-5xl lg:text-[56px] font-normal tracking-tight text-white leading-[1.15] max-w-[18ch] sm:max-w-none">
+				<h1 class="ev-hero__title font-serif italic text-[32px] sm:text-5xl lg:text-[56px] font-semibold tracking-tight max-w-[20ch] sm:max-w-none">
 					<?php echo esc_html( $s['headline'] ); ?>
 					<?php if ( '' !== $s['highlight'] ) : ?>
-						<span class="ev-hero__highlight italic text-[#fec46b] font-normal"><?php echo esc_html( $s['highlight'] ); ?></span>
+						<span class="ev-hero__highlight italic font-semibold"><?php echo esc_html( $s['highlight'] ); ?></span>
 					<?php endif; ?>
 				</h1>
 			<?php endif; ?>
 
 			<?php if ( '' !== $s['subtitle'] ) : ?>
-				<p class="ev-hero__subtitle font-serif italic text-[16px] sm:text-[20px] lg:text-[22px] text-white/95 max-w-2xl leading-relaxed">
+				<p class="ev-hero__subtitle font-serif italic text-[16px] sm:text-[20px] lg:text-[22px] max-w-2xl leading-relaxed">
 					<?php echo esc_html( $s['subtitle'] ); ?>
 				</p>
 			<?php endif; ?>
