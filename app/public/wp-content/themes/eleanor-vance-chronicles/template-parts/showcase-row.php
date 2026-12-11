@@ -62,6 +62,9 @@ if ( empty( $s['image_id'] ) && preg_match( '#^theme:images/book-([a-z\-]+)\.jpe
 if ( false !== strpos( (string) $image_value, 'book-two-lumps-hardcover' ) ) {
 	$cover_class = 'is-cover-hardcover';
 }
+if ( false !== strpos( (string) $image_value, 'book-two-lumps-coloring' ) ) {
+	$cover_class = 'is-cover-coloring';
+}
 
 $paragraphs = array_values( array_filter( array_map( 'trim', preg_split( '/\R{2,}/', (string) $s['text'] ) ) ) );
 $first      = $paragraphs ? array_shift( $paragraphs ) : '';
@@ -129,8 +132,15 @@ if ( 'los' === $look ) :
 							class="ev-los-row__image"
 							src="<?php echo esc_url( $image_url ); ?>"
 							alt="<?php echo esc_attr( '' !== $s['image_alt'] ? $s['image_alt'] : $s['title'] ); ?>"
-							loading="lazy"
-							decoding="async"
+							<?php if ( 'is-cover-coloring' === $cover_class ) : ?>
+								width="900"
+								height="720"
+								decoding="async"
+								fetchpriority="high"
+							<?php else : ?>
+								loading="lazy"
+								decoding="async"
+							<?php endif; ?>
 						/>
 					</figure>
 				</div>

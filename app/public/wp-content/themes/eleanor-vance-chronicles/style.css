@@ -306,23 +306,43 @@ h1, h2, h3, h4, .font-editorial {
 
 /* Brand lockup: David Lee Schary + Two Lumps of Sugar */
 .ev-site-header__inner {
-  height: 5.25rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 0.75rem 1rem;
+  height: 5.75rem;
 }
 
 .ev-site-main {
-  padding-top: 5.25rem;
+  padding-top: 5.75rem;
 }
 
 .ev-brand {
   display: inline-flex;
   align-items: center;
   min-width: 0;
-  max-width: min(100%, 15rem);
+  max-width: min(100%, 17rem);
   line-height: 0;
+}
+
+.ev-brand--header {
+  justify-self: start;
+  z-index: 2;
 }
 
 .ev-brand--footer {
   max-width: 16rem;
+}
+
+.ev-site-header__nav {
+  justify-self: center;
+  grid-column: 2;
+}
+
+.ev-site-header__actions {
+  justify-self: end;
+  grid-column: 3;
+  min-width: 2.5rem;
 }
 
 .ev-brand__wordmark {
@@ -337,9 +357,9 @@ h1, h2, h3, h4, .font-editorial {
 }
 
 .ev-brand__wordmark--nav {
-  height: 2.55rem;
+  height: 3rem;
   width: auto;
-  max-width: min(58vw, 12.5rem);
+  max-width: min(62vw, 14.5rem);
 }
 
 .ev-brand__wordmark--footer {
@@ -358,24 +378,34 @@ h1, h2, h3, h4, .font-editorial {
   transform: scale(1.02);
 }
 
+/* Home: let the logo sit clearly over the hero video */
+.home .ev-site-header,
+.ev-page-home .ev-site-header,
+body[data-nav="home"] .ev-site-header {
+  background: linear-gradient(to bottom, rgba(20, 19, 14, 0.72) 0%, rgba(20, 19, 14, 0.28) 70%, rgba(20, 19, 14, 0) 100%);
+  border-bottom-color: transparent;
+  box-shadow: none;
+  backdrop-filter: blur(6px);
+}
+
 @media (min-width: 480px) {
   .ev-brand {
-    max-width: min(100%, 18rem);
+    max-width: min(100%, 20rem);
   }
 
   .ev-brand__wordmark--nav {
-    height: 2.85rem;
-    max-width: min(52vw, 15rem);
+    height: 3.35rem;
+    max-width: min(56vw, 17rem);
   }
 }
 
 @media (min-width: 768px) {
   .ev-site-header__inner {
-    height: 5.75rem;
+    height: 6.25rem;
   }
 
   .ev-site-main {
-    padding-top: 5.75rem;
+    padding-top: 6.25rem;
   }
 
   .ev-brand {
@@ -387,8 +417,8 @@ h1, h2, h3, h4, .font-editorial {
   }
 
   .ev-brand__wordmark--nav {
-    height: 3.25rem;
-    max-width: 17.5rem;
+    height: 3.85rem;
+    max-width: 20.5rem;
   }
 
   .ev-brand__wordmark--footer {
@@ -397,9 +427,32 @@ h1, h2, h3, h4, .font-editorial {
 }
 
 @media (min-width: 1024px) {
+  .ev-site-header__inner {
+    height: 6.5rem;
+  }
+
+  .ev-site-main {
+    padding-top: 6.5rem;
+  }
+
   .ev-brand__wordmark--nav {
-    height: 3.55rem;
-    max-width: 19rem;
+    height: 4.25rem;
+    max-width: 23rem;
+  }
+
+  /* Keep side columns equal so centered nav stays true-center */
+  .ev-site-header__actions {
+    min-width: 23rem;
+  }
+}
+
+@media (max-width: 1023px) {
+  .ev-site-header__inner {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .ev-site-header__actions {
+    grid-column: 2;
   }
 }
 
@@ -504,12 +557,8 @@ h1, h2, h3, h4, .font-editorial {
   display: none !important;
 }
 
-.ev-site-header__inner {
-  justify-content: flex-start;
-}
-
 .ev-site-header__inner > nav {
-  margin-left: auto;
+  margin-left: 0;
 }
 
 .ev-page-contact .ev-site-header {
@@ -536,7 +585,7 @@ h1, h2, h3, h4, .font-editorial {
 
 .ev-page-contact .ev-site-footer {
   background: #16150f;
-  border-top: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
   color: #e7e2d9;
 }
 
@@ -1096,19 +1145,47 @@ footer a.rounded-full:hover {
 }
 
 .ev-hero__content {
-  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.45);
+  text-shadow: none;
+  overflow: visible;
 }
 
 .dark .ev-hero__content {
-  text-shadow: 0 2px 22px rgba(0, 0, 0, 0.55);
+  text-shadow: none;
 }
 
 .ev-hero__title {
+  display: block;
+  overflow: visible;
+  line-height: 1.38;
+  padding: 0.12em 0.15em 0.28em;
+  margin: 0 -0.15em;
   text-wrap: balance;
+  background: linear-gradient(180deg, #ffe9b5 0%, #d9ad55 48%, #b8862e 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+.ev-hero__title .ev-hero__highlight {
+  background: inherit;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
 }
 
 .ev-hero__subtitle {
+  display: block;
+  overflow: visible;
   margin-top: 0.15rem;
+  padding: 0.08em 0.1em 0.2em;
+  line-height: 1.45;
+  background: linear-gradient(180deg, #f0d9a0 0%, #d4a24a 52%, #c08a32 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
 }
 
 .ev-book-card {
@@ -1233,6 +1310,31 @@ footer a.rounded-full:hover {
 .ev-book-sheet__frame.is-trim .ev-book-sheet__cover {
   height: 124%;
   margin-top: -17.5%;
+}
+
+/* Static coloring mockup in the product modal (never the animated GIF). */
+.ev-book-sheet__frame.is-static-coloring {
+  aspect-ratio: 5 / 4;
+  background: #1a1914;
+}
+
+.ev-book-sheet__frame.is-static-coloring .ev-book-sheet__cover {
+  object-fit: contain;
+  object-position: center center;
+  background: transparent;
+}
+
+/* Static clear hardcover in the product modal (never the animated GIF). */
+.ev-book-sheet__frame.is-static-clear {
+  aspect-ratio: 480 / 677;
+  background: transparent;
+  box-shadow: none;
+}
+
+.ev-book-sheet__frame.is-static-clear .ev-book-sheet__cover {
+  object-fit: contain;
+  object-position: center center;
+  background: transparent;
 }
 
 .ev-listen {
@@ -2967,7 +3069,7 @@ body.admin-bar header.fixed {
   overflow: visible;
 }
 
-.ev-los-row + .ev-los-row {
+.ev-los-row + .ev-los-row:not(.ev-los-row--has-companion) {
   border-top: 0;
 }
 
@@ -2976,8 +3078,21 @@ body.admin-bar header.fixed {
 }
 
 .ev-los-row--has-companion {
-  border-top: 1px solid rgba(217, 173, 85, 0.28);
+  border-top: 0;
   padding-top: 3.75rem;
+}
+
+/* Full-bleed divider the spider hangs from (Begin the Adventure) */
+.ev-los-row--has-companion::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.08);
+  pointer-events: none;
+  z-index: 3;
 }
 
 .ev-los-row__inner {
@@ -3106,9 +3221,30 @@ body.admin-bar header.fixed {
 }
 
 .ev-los-row__figure.is-cover-hardcover .ev-los-row__image {
-  width: min(100%, 360px);
-  max-height: 480px;
+  width: min(100%, 440px);
+  max-height: 580px;
   filter: drop-shadow(0 22px 36px rgba(0, 0, 0, 0.45));
+}
+
+/* Landscape coloring-book mockup GIF (cover + fanned pages, transparent). */
+.ev-los-row__figure.is-cover-coloring .ev-los-row__image {
+  width: min(100%, 640px);
+  max-height: none;
+  height: auto;
+  object-fit: contain;
+  object-position: center center;
+  background: transparent;
+  filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.4));
+}
+
+/* Wide mockup: give the media column more room, less Silkwyn clearance. */
+.ev-los-row--has-companion.ev-los-row--image-right:has(.is-cover-coloring) .ev-los-row__grid {
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: 2.25rem 2.25rem;
+}
+
+.ev-los-row--has-companion.ev-los-row--image-right:has(.is-cover-coloring) .ev-los-row__media {
+  padding-right: clamp(1.25rem, 3.5vw, 2.75rem);
 }
 
 /* Hang companion (Silkwyn) from the section top divider */
@@ -3162,6 +3298,15 @@ body.admin-bar header.fixed {
     margin: 0 auto;
   }
 
+  .ev-los-row__figure.is-cover-coloring .ev-los-row__image {
+    width: min(100%, 520px);
+    max-height: none;
+  }
+
+  .ev-los-row--has-companion.ev-los-row--image-right:has(.is-cover-coloring) .ev-los-row__media {
+    padding-right: 0;
+  }
+
   .ev-los-row__figure {
     justify-content: center;
   }
@@ -3211,7 +3356,7 @@ body.admin-bar header.fixed {
 
 .ev-page-characters .ev-site-footer {
   background: #16150f;
-  border-top: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
   color: #e7e2d9;
 }
 
@@ -3403,6 +3548,11 @@ body.admin-bar header.fixed {
     width: min(100%, 260px);
     max-height: 360px;
   }
+
+  .ev-los-row__figure.is-cover-coloring .ev-los-row__image {
+    width: min(100%, 100%);
+    max-height: none;
+  }
 }
 
 /* �� Shop page chrome �� */
@@ -3444,6 +3594,225 @@ body.admin-bar header.fixed {
   padding-top: 4rem;
   padding-bottom: 5rem;
   min-height: 0;
+}
+
+/* ── Shop sales page (Book One) ── */
+.ev-shop-sales {
+  background: #12120f;
+  color: #ece7df;
+}
+
+.ev-shop-sales__hero {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 3.5rem 0 3rem;
+}
+
+.ev-shop-sales__hero-inner {
+  width: min(1180px, calc(100% - 48px));
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 2.5rem 3.5rem;
+  align-items: center;
+}
+
+.ev-shop-sales__eyebrow {
+  margin: 0 0 0.85rem;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #d4a24a;
+}
+
+.ev-shop-sales__title {
+  margin: 0 0 0.65rem;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(2rem, 4.2vw, 3.15rem);
+  font-weight: 600;
+  font-style: italic;
+  line-height: 1.12;
+  color: #f5f1ea;
+  text-wrap: balance;
+}
+
+.ev-shop-sales__author {
+  margin: 0 0 1.75rem;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(1.05rem, 1.8vw, 1.25rem);
+  color: #d4c4b2;
+}
+
+.ev-shop-sales__buy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0.85rem 1.55rem;
+  border: 0;
+  border-radius: 999px;
+  background: #d4a24a;
+  color: #14130e;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.ev-shop-sales__buy:hover {
+  background: #e0b45f;
+}
+
+.ev-shop-sales__jump {
+  display: inline-block;
+  margin-left: 1rem;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 0.95rem;
+  font-style: italic;
+  color: #d4a24a;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.ev-shop-sales__jump:hover {
+  color: #e0b45f;
+}
+
+.ev-shop-sales__cover {
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  line-height: 0;
+}
+
+.ev-shop-sales__cover img {
+  display: block;
+  width: min(100%, 480px);
+  height: auto;
+  max-height: min(70vh, 640px);
+  object-fit: contain;
+  filter: drop-shadow(0 22px 36px rgba(0, 0, 0, 0.45));
+}
+
+.ev-shop-sales__cover--coloring img {
+  width: min(100%, 640px);
+  max-height: none;
+  height: auto;
+  background: transparent;
+  filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.4));
+}
+
+.ev-shop-sales__synopsis,
+.ev-shop-sales__chapter {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 3.25rem 0;
+}
+
+.ev-shop-sales__panel {
+  width: min(1180px, calc(100% - 48px));
+  margin: 0 auto;
+}
+
+.ev-shop-sales__heading {
+  margin: 0 0 1.35rem;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(1.55rem, 2.8vw, 2.1rem);
+  font-weight: 600;
+  font-style: italic;
+  color: #d4a24a;
+}
+
+.ev-shop-sales__heading--chapter {
+  color: #f5f1ea;
+  margin-bottom: 1.75rem;
+}
+
+.ev-shop-sales__chapter-label {
+  margin: 0 0 0.55rem;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #d4a24a;
+}
+
+.ev-shop-sales__prose p {
+  margin: 0 0 1.15rem;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(1.02rem, 1.55vw, 1.14rem);
+  line-height: 1.75;
+  color: #e7e2d9;
+}
+
+.ev-shop-sales__prose p:last-child {
+  margin-bottom: 0;
+}
+
+.ev-shop-sales__prose--chapter p {
+  font-size: clamp(1.04rem, 1.6vw, 1.16rem);
+  line-height: 1.8;
+}
+
+.ev-shop-sales__letter {
+  margin: 1.5rem 0;
+  padding: 1.15rem 1.25rem;
+  border-left: 3px solid rgba(212, 162, 74, 0.55);
+  background: rgba(255, 255, 255, 0.03);
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(1.02rem, 1.5vw, 1.12rem);
+  font-style: italic;
+  line-height: 1.75;
+  color: #f0e6d4;
+}
+
+.ev-shop-sales__chapter-cta {
+  margin-top: 2.25rem;
+  text-align: center;
+}
+
+@media (max-width: 900px) {
+  .ev-shop-sales__hero-inner {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    width: min(1180px, calc(100% - 32px));
+  }
+
+  .ev-shop-sales__copy {
+    order: 2;
+    text-align: center;
+  }
+
+  .ev-shop-sales__cover {
+    order: 1;
+  }
+
+  .ev-shop-sales__cover img {
+    width: min(100%, 340px);
+    max-height: 460px;
+  }
+
+  .ev-shop-sales__cover--coloring img {
+    width: min(100%, 520px);
+    max-height: none;
+  }
+
+  .ev-shop-sales__jump {
+    display: block;
+    margin: 1rem 0 0;
+  }
+
+  .ev-shop-sales__panel {
+    width: min(1180px, calc(100% - 32px));
+  }
+
+  .ev-shop-sales__synopsis,
+  .ev-shop-sales__chapter {
+    padding: 2.5rem 0;
+  }
 }
 
 /* Full footer on LOS pages (Shop / Characters / Contact) */
@@ -3493,6 +3862,11 @@ body.admin-bar header.fixed {
 }
 
 .ev-page-shop .ev-los-row__figure.is-cover-hardcover .ev-los-row__image {
-  width: min(100%, 400px);
-  max-height: 560px;
+  width: min(100%, 480px);
+  max-height: 640px;
+}
+
+.ev-page-shop .ev-los-row__figure.is-cover-coloring .ev-los-row__image {
+  width: min(100%, 640px);
+  max-height: none;
 }

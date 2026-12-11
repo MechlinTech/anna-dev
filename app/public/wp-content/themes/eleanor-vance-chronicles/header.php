@@ -31,12 +31,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 <main id="primary" class="eldenmere-main">
 <?php else : ?>
 <header class="ev-site-header fixed top-0 left-0 w-full z-50 bg-[#fdf9f1]/90 dark:bg-[#14130e]/90 backdrop-blur-md border-b border-[#e6dfd1] dark:border-[#2b2a24] shadow-[0_4px_24px_-4px_rgba(20,36,28,0.06)] dark:shadow-[0_12px_32px_-4px_rgba(0,0,0,0.65)] transition-colors duration-300">
-	<div class="ev-site-header__inner max-w-[1280px] mx-auto px-6 sm:px-8 lg:px-12 flex items-center justify-between gap-4">
+	<div class="ev-site-header__inner max-w-[1280px] mx-auto px-6 sm:px-8 lg:px-12">
 		<?php
 		$ev_brand    = function_exists( 'ev_site_brand_name' ) ? ev_site_brand_name() : get_bloginfo( 'name' );
 		$ev_wordmark = function_exists( 'ev_theme_wordmark_url' ) ? ev_theme_wordmark_url() : '';
 		?>
-		<a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="ev-brand shrink-0 group" aria-label="<?php echo esc_attr( $ev_brand ); ?>">
+		<a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="ev-brand ev-brand--header group" aria-label="<?php echo esc_attr( $ev_brand ); ?>">
 			<?php if ( $ev_wordmark ) : ?>
 				<img
 					class="ev-brand__wordmark ev-brand__wordmark--nav"
@@ -53,8 +53,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 			<?php endif; ?>
 		</a>
 
-		<!-- Primary Navigation -->
-		<nav aria-label="<?php esc_attr_e( 'Primary', 'eleanor-vance' ); ?>" class="hidden lg:flex items-center gap-6">
+		<!-- Primary Navigation (centered on desktop) -->
+		<nav aria-label="<?php esc_attr_e( 'Primary', 'eleanor-vance' ); ?>" class="ev-site-header__nav hidden lg:flex items-center justify-center gap-7 xl:gap-9">
 			<?php foreach ( ev_primary_nav() as $item ) : ?>
 				<a href="<?php echo esc_url( $item['url'] ); ?>" class="ev-nav-link text-[12px] uppercase tracking-[0.16em] font-semibold text-[#434844] dark:text-[#d4c4b2] hover:text-[#14241c] dark:hover:text-[#fec46b] whitespace-nowrap pb-1<?php echo $item['current'] ? ' is-active' : ''; ?>" data-nav="<?php echo esc_attr( $item['id'] ); ?>"<?php echo $item['current'] ? ' aria-current="page"' : ''; ?>>
 					<?php echo esc_html( $item['label'] ); ?>
@@ -62,8 +62,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 			<?php endforeach; ?>
 		</nav>
 
-		<!-- Actions -->
-		<div class="ev-site-header__actions flex items-center gap-3 shrink-0">
+		<!-- Actions (balances logo so nav stays centered) -->
+		<div class="ev-site-header__actions flex items-center justify-end gap-3">
 			<button
 				type="button"
 				id="ev-mobile-menu-toggle"

@@ -26,7 +26,7 @@ $ev_credit  = $ev_tagline ? $ev_brand . ' • ' . $ev_tagline : $ev_brand;
 	</div>
 
 	<div class="ev-site-footer__main max-w-[1280px] mx-auto px-6 sm:px-8 lg:px-12 pb-16 reveal-on-scroll">
-		<div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-center py-6 border-b border-[#e6dfd1]/80 dark:border-[#2b2a24]">
+		<div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-center py-6 border-t border-b border-[#e6dfd1]/80 dark:border-[#2b2a24]">
 			<div class="flex flex-col items-center md:items-start gap-3">
 				<?php $ev_footer_mark = function_exists( 'ev_theme_wordmark_url' ) ? ev_theme_wordmark_url() : ''; ?>
 				<a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="ev-brand ev-brand--footer group" aria-label="<?php echo esc_attr( $ev_brand ); ?>">
