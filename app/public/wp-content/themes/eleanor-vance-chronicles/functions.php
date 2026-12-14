@@ -12,6 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 // Page sections: registry and rendering, plus the admin screens that manage them.
 require_once get_template_directory() . '/inc/sections.php';
 require_once get_template_directory() . '/inc/admin-sections.php';
+require_once get_template_directory() . '/inc/woocommerce.php';
 
 /**
  * Set up theme defaults and register WordPress features.
@@ -314,7 +315,7 @@ function ev_current_nav() {
 		return 'characters';
 	}
 
-	if ( is_page( 'books' ) || is_page( 'about' ) || is_page( 'shop' ) ) {
+	if ( is_page( 'books' ) || is_page( 'about' ) || is_page( 'shop' ) || ( function_exists( 'is_product' ) && is_product() ) ) {
 		return 'shop';
 	}
 

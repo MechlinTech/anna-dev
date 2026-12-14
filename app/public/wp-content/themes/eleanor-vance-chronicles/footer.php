@@ -73,15 +73,26 @@ $ev_credit  = $ev_tagline ? $ev_brand . ' • ' . $ev_tagline : $ev_brand;
 
 		<div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-8 text-center text-[13px] text-[#737874] dark:text-[#9c8f7e]">
 			<p>&copy; <?php echo esc_html( gmdate( 'Y' ) ); ?> <?php echo esc_html( $ev_brand ); ?>. <?php esc_html_e( 'All rights reserved.', 'eleanor-vance' ); ?></p>
-			<p class="text-[11px] uppercase tracking-wider text-[#815600] dark:text-[#fec46b] font-bold">
-				<?php
-				printf(
-					/* translators: %s: book / series title */
-					esc_html__( 'Powered by %s', 'eleanor-vance' ),
-					esc_html( $ev_tagline ? $ev_tagline : 'Two Lumps of Sugar' )
-				);
-				?>
-			</p>
+			<div class="ev-footer-powered inline-flex items-center justify-center sm:justify-end gap-2.5 whitespace-nowrap text-[11px] uppercase tracking-wider text-[#815600] dark:text-[#fec46b] font-bold">
+				<span class="ev-footer-powered__label"><?php esc_html_e( 'Powered by', 'eleanor-vance' ); ?></span>
+				<a
+					class="ev-footer-powered__badge"
+					href="https://sgmediasolutions.com/"
+					target="_blank"
+					rel="noopener noreferrer"
+					aria-label="<?php esc_attr_e( 'SG Media Solutions', 'eleanor-vance' ); ?>"
+				>
+					<img
+						class="ev-footer-powered__logo"
+						src="<?php echo esc_url( get_template_directory_uri() . '/assets/images/sg-media-solutions-logo.png?ver=' . filemtime( get_template_directory() . '/assets/images/sg-media-solutions-logo.png' ) ); ?>"
+						alt="<?php esc_attr_e( 'SG Media Solutions', 'eleanor-vance' ); ?>"
+						width="95"
+						height="40"
+						loading="lazy"
+						decoding="async"
+					/>
+				</a>
+			</div>
 		</div>
 	</div>
 </footer>

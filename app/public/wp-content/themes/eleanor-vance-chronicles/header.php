@@ -64,6 +64,17 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 		<!-- Actions (balances logo so nav stays centered) -->
 		<div class="ev-site-header__actions flex items-center justify-end gap-3">
+			<?php if ( class_exists( 'WooCommerce' ) && function_exists( 'wc_get_cart_url' ) ) : ?>
+				<?php $ev_cart_count = function_exists( 'ev_wc_cart_count' ) ? ev_wc_cart_count() : 0; ?>
+				<a
+					href="<?php echo esc_url( wc_get_cart_url() ); ?>"
+					class="ev-header-cart"
+					aria-label="<?php esc_attr_e( 'View shopping cart', 'eleanor-vance' ); ?>"
+				>
+					<span class="material-symbols-outlined text-[20px]" aria-hidden="true">shopping_cart</span>
+					<span class="ev-header-cart__count<?php echo 0 === $ev_cart_count ? ' is-empty' : ''; ?>" data-ev-cart-count><?php echo esc_html( $ev_cart_count ); ?></span>
+				</a>
+			<?php endif; ?>
 			<button
 				type="button"
 				id="ev-mobile-menu-toggle"

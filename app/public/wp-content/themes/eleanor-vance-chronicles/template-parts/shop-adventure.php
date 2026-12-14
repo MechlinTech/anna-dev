@@ -1,6 +1,8 @@
 <?php
 /**
- * Shop sales page — Book One synopsis, cover, and Chapter One.
+ * Shop page — alternating two-column rows (image right / content left, then reversed)
+ * displaying only basic product info (cover, title, price) linking to each
+ * item's WooCommerce single product page for full details.
  *
  * @package Eleanor_Vance_Chronicles
  */
@@ -9,110 +11,46 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-$book = null;
-foreach ( ev_get_chronicles_books() as $candidate ) {
-	if ( 'whispering-oak' === $candidate['id'] ) {
-		$book = $candidate;
-		break;
-	}
-}
-
-if ( ! $book ) {
-	return;
-}
-
-$cover_url = ! empty( $book['cover_url'] ) ? $book['cover_url'] : '';
-if ( $cover_url && ! empty( $book['cover_token'] ) && 0 === strpos( (string) $book['cover_token'], 'theme:' ) ) {
-	$path = function_exists( 'ev_theme_token_path' ) ? ev_theme_token_path( $book['cover_token'] ) : '';
-	if ( $path && file_exists( $path ) ) {
-		$cover_url = add_query_arg( 'ver', (string) filemtime( $path ), $cover_url );
-	}
-}
-
-$author    = ! empty( $book['author'] ) ? $book['author'] : ( function_exists( 'ev_site_brand_name' ) ? ev_site_brand_name() : 'David Lee Schary' );
-$synopsis  = array_values( array_filter( array_map( 'trim', preg_split( '/\R{2,}/', (string) $book['synopsis'] ) ) ) );
-$chapter   = ! empty( $book['chapter'] ) && is_array( $book['chapter'] ) ? $book['chapter'] : array();
-$chapter_h = ! empty( $book['chapter_title'] ) ? $book['chapter_title'] : __( 'Chapter One', 'eleanor-vance' );
-// Prefer a clean on-page chapter heading.
-$chapter_name = __( 'The Missing Princess', 'eleanor-vance' );
+$shop_products = function_exists( 'ev_wc_shop_products' ) ? ev_wc_shop_products() : array();
 ?>
-<section class="ev-shop-sales" id="shop">
-	<div class="ev-shop-sales__hero">
-		<div class="ev-shop-sales__hero-inner">
-			<div class="ev-shop-sales__copy reveal-on-scroll">
-				<p class="ev-shop-sales__eyebrow"><?php echo esc_html( $book['volume'] ); ?></p>
-				<h1 class="ev-shop-sales__title"><?php echo esc_html( $book['title'] ); ?></h1>
-				<p class="ev-shop-sales__author"><?php echo esc_html( $author ); ?></p>
-				<?php if ( ! empty( $book['editions'] ) ) : ?>
-					<button
-						type="button"
-						class="ev-shop-sales__buy ev-open-book-btn"
-						data-book-id="<?php echo esc_attr( $book['id'] ); ?>"
-						aria-haspopup="dialog"
-					>
-						<?php esc_html_e( 'Buy the Book', 'eleanor-vance' ); ?>
-					</button>
-				<?php endif; ?>
-				<a class="ev-shop-sales__jump" href="#chapter-one"><?php esc_html_e( 'Read Chapter One', 'eleanor-vance' ); ?></a>
-			</div>
-
-			<?php if ( $cover_url ) : ?>
-				<figure class="ev-shop-sales__cover ev-shop-sales__cover--coloring reveal-on-scroll">
-					<img
-						src="<?php echo esc_url( $cover_url ); ?>"
-						alt="<?php echo esc_attr( $book['title'] ); ?>"
-						width="900"
-						height="720"
-						decoding="async"
-						fetchpriority="high"
-					/>
-				</figure>
-			<?php endif; ?>
-		</div>
-	</div>
-
-	<?php if ( $synopsis ) : ?>
-		<section class="ev-shop-sales__synopsis" id="synopsis" aria-labelledby="shop-synopsis-heading">
-			<div class="ev-shop-sales__panel reveal-on-scroll">
-				<h2 id="shop-synopsis-heading" class="ev-shop-sales__heading"><?php esc_html_e( 'Synopsis', 'eleanor-vance' ); ?></h2>
-				<div class="ev-shop-sales__prose">
-					<?php foreach ( $synopsis as $para ) : ?>
-						<p><?php echo esc_html( $para ); ?></p>
-					<?php endforeach; ?>
-				</div>
-			</div>
-		</section>
-	<?php endif; ?>
-
-	<?php if ( $chapter ) : ?>
-		<section class="ev-shop-sales__chapter" id="chapter-one" aria-labelledby="shop-chapter-heading">
-			<div class="ev-shop-sales__panel reveal-on-scroll">
-				<p class="ev-shop-sales__chapter-label"><?php esc_html_e( 'Read Chapter One', 'eleanor-vance' ); ?></p>
-				<h2 id="shop-chapter-heading" class="ev-shop-sales__heading ev-shop-sales__heading--chapter"><?php echo esc_html( $chapter_name ); ?></h2>
-				<div class="ev-shop-sales__prose ev-shop-sales__prose--chapter">
-					<?php foreach ( $chapter as $index => $para ) : ?>
-						<?php if ( 7 === $index ) : ?>
-							<blockquote class="ev-shop-sales__letter"><?php echo esc_html( $para ); ?></blockquote>
-						<?php else : ?>
-							<p><?php echo esc_html( $para ); ?></p>
+<section class="ev-shop-sales" id="shop" aria-label="<?php esc_attr_e( 'Shop', 'eleanor-vance' ); ?>">
+	<?php if ( ! empty( $shop_products ) ) : ?>
+		<?php foreach ( $shop_products as $index => $wc_item ) : ?>
+			<?php $is_reversed = ( 1 === ( $index % 2 ) ); ?>
+			<div class="ev-shop-sales__hero">
+				<div class="ev-shop-sales__hero-inner<?php echo $is_reversed ? ' ev-shop-sales__hero-inner--reverse' : ''; ?>">
+					<div class="ev-shop-sales__copy reveal-on-scroll">
+						<h<?php echo 0 === $index ? '1' : '2'; ?> class="ev-shop-sales__title">
+							<a class="text-inherit no-underline hover:text-[#d4a24a] transition-colors" href="<?php echo esc_url( $wc_item['permalink'] ); ?>">
+								<?php echo esc_html( $wc_item['title'] ); ?>
+							</a>
+						</h<?php echo 0 === $index ? '1' : '2'; ?>>
+						<?php if ( '' !== $wc_item['price_html'] ) : ?>
+							<p class="ev-shop-sales__author"><?php echo wp_kses_post( $wc_item['price_html'] ); ?></p>
 						<?php endif; ?>
-					<?php endforeach; ?>
-				</div>
-				<?php if ( ! empty( $book['editions'] ) ) : ?>
-					<div class="ev-shop-sales__chapter-cta">
-						<button
-							type="button"
-							class="ev-shop-sales__buy ev-open-book-btn"
-							data-book-id="<?php echo esc_attr( $book['id'] ); ?>"
-							aria-haspopup="dialog"
-						>
-							<?php esc_html_e( 'Buy the Book', 'eleanor-vance' ); ?>
-						</button>
+						<a class="ev-shop-sales__buy no-underline" href="<?php echo esc_url( $wc_item['permalink'] ); ?>">
+							<?php esc_html_e( 'View Details', 'eleanor-vance' ); ?>
+						</a>
 					</div>
-				<?php endif; ?>
+
+					<figure class="ev-shop-sales__cover ev-shop-sales__cover--compact reveal-on-scroll">
+						<a href="<?php echo esc_url( $wc_item['permalink'] ); ?>">
+							<img
+								src="<?php echo esc_url( $wc_item['image_url'] ); ?>"
+								alt="<?php echo esc_attr( $wc_item['title'] ); ?>"
+								loading="<?php echo 0 === $index ? 'eager' : 'lazy'; ?>"
+								decoding="async"
+							/>
+						</a>
+					</figure>
+				</div>
 			</div>
-		</section>
+		<?php endforeach; ?>
+	<?php else : ?>
+		<div class="ev-shop-sales__hero">
+			<div class="ev-shop-sales__panel">
+				<p class="ev-shop-sales__author"><?php esc_html_e( 'No products are currently available in the shop.', 'eleanor-vance' ); ?></p>
+			</div>
+		</div>
 	<?php endif; ?>
 </section>
-<?php
-ev_render_book_modal();

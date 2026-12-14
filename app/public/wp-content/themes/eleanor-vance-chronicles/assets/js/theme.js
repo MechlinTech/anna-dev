@@ -359,6 +359,13 @@ document.addEventListener('DOMContentLoaded', function () {
       var reserveBtn = event.target.closest('[data-reserve]');
       if (reserveBtn && sheet) {
         var selected = sheet.querySelector('.ev-edition.is-selected');
+        var addUrl = selected ? selected.getAttribute('data-add-to-cart-url') : '';
+        if (addUrl) {
+          reserveBtn.textContent = 'Adding to Cart…';
+          reserveBtn.disabled = true;
+          window.location.href = addUrl;
+          return;
+        }
         var editionName = selected ? selected.getAttribute('data-edition-name') : 'this edition';
         reserveBtn.textContent = 'Request received · ' + editionName;
         reserveBtn.disabled = true;
@@ -388,6 +395,50 @@ document.addEventListener('DOMContentLoaded', function () {
         closeModal();
       }
     });
+  }
+
+  document.querySelectorAll('[data-product-editions]').forEach(function (group) {
+    var buyLink = group.parentElement ? group.parentElement.querySelector('[data-product-buy-link]') : null;
+    group.addEventListener('click', function (event) {
+      var btn = event.target.closest('.ev-edition');
+      if (!btn) return;
+      group.querySelectorAll('.ev-edition').forEach(function (item) {
+        item.classList.toggle('is-selected', item === btn);
+      });
+      if (buyLink) {
+        var url = btn.getAttribute('data-add-to-cart-url');
+        var name = btn.getAttribute('data-edition-name');
+        if (url) buyLink.setAttribute('href', url);
+        if (name) buyLink.textContent = 'Add to Cart · ' + name;
+      }
+    });
+  });
+
+  // Keep header cart count badge synced with WooCommerce Blocks (Store API) & classic AJAX.
+  var updateCartBadges = function (count) {
+    if (typeof count !== 'number' || isNaN(count)) return;
+    document.querySelectorAll('[data-ev-cart-count]').forEach(function (el) {
+      el.textContent = String(count);
+      el.classList.toggle('is-empty', count <= 0);
+    });
+  };
+
+  if (typeof window.fetch === 'function' && document.querySelector('[data-ev-cart-count]')) {
+    var origFetch = window.fetch;
+    window.fetch = function () {
+      var req = arguments[0];
+      var url = typeof req === 'string' ? req : (req && req.url ? req.url : '');
+      return origFetch.apply(this, arguments).then(function (res) {
+        if (url && url.indexOf('/wc/store/') !== -1 && url.indexOf('/cart') !== -1) {
+          res.clone().json().then(function (data) {
+            if (data && typeof data.items_count === 'number') {
+              updateCartBadges(data.items_count);
+            }
+          }).catch(function () {});
+        }
+        return res;
+      });
+    };
   }
 
   // 6. Character dialog

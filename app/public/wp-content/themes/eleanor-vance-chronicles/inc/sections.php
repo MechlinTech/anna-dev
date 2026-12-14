@@ -465,7 +465,7 @@ function ev_default_los_story_sections() {
 			'look'         => 'los',
 			'title'        => __( 'Meet the Characters', 'eleanor-vance' ),
 			'text'         => __( "A rebellious princess. An unlikely hero. Companions with secrets of their own. Meet the unforgettable characters who bring the Kingdom of Freedom to life.", 'eleanor-vance' ),
-			'image'        => 'theme:images/character-barre.png',
+			'image'        => 'theme:images/character-barre-home.png',
 			'image_alt'    => __( "Barr'e, Princess of Freedom", 'eleanor-vance' ),
 			'image_2'      => '',
 			'image_2_alt'  => '',
@@ -1716,6 +1716,33 @@ function ev_los_coloring_gif_restore_v1() {
 	update_option( 'ev_los_coloring_gif_restore_v1', 1, false );
 }
 add_action( 'init', 'ev_los_coloring_gif_restore_v1', 49 );
+
+/**
+ * Update Home "Meet the Characters" section to use the new Barr'e image.
+ */
+function ev_home_barre_home_png_v1() {
+	if ( get_option( 'ev_home_barre_home_png_v1' ) ) {
+		return;
+	}
+
+	$option   = 'ev_sections_home';
+	$sections = get_option( $option, null );
+	if ( is_array( $sections ) ) {
+		foreach ( $sections as &$section ) {
+			if ( ! is_array( $section ) || empty( $section['uid'] ) || 'meet-characters' !== $section['uid'] ) {
+				continue;
+			}
+			$section['image']     = 'theme:images/character-barre-home.png';
+			$section['image_id']  = 0;
+			$section['image_alt'] = __( "Barr'e, Princess of Freedom", 'eleanor-vance' );
+		}
+		unset( $section );
+		update_option( $option, $sections, false );
+	}
+
+	update_option( 'ev_home_barre_home_png_v1', 1, false );
+}
+add_action( 'init', 'ev_home_barre_home_png_v1', 50 );
 
 /**
  * Contact-page familiar messengers (black-stage GIFs with purposeful copy).

@@ -93,10 +93,22 @@ $books = function_exists( 'ev_get_shop_books' ) ? ev_get_shop_books() : ev_get_c
 						</div>
 					</div>
 
+					<?php
+					$wc_editions = function_exists( 'ev_wc_editions_for_book' ) ? ev_wc_editions_for_book( $book['id'] ) : array();
+					$editions    = ! empty( $wc_editions ) ? $wc_editions : $book['editions'];
+					?>
 					<div class="ev-book-panel" role="tabpanel" id="<?php echo esc_attr( $book['id'] . '-panel-editions' ); ?>" aria-labelledby="<?php echo esc_attr( $book['id'] . '-tab-editions' ); ?>" data-panel="editions" hidden>
 						<div class="ev-editions">
-							<?php foreach ( $book['editions'] as $edition_index => $edition ) : ?>
-								<button type="button" class="ev-edition<?php echo 0 === $edition_index ? ' is-selected' : ''; ?>" data-edition-name="<?php echo esc_attr( $edition['name'] ); ?>" data-edition-price="<?php echo esc_attr( $edition['price'] ); ?>">
+							<?php foreach ( $editions as $edition_index => $edition ) : ?>
+								<button
+									type="button"
+									class="ev-edition<?php echo 0 === $edition_index ? ' is-selected' : ''; ?>"
+									data-edition-name="<?php echo esc_attr( $edition['name'] ); ?>"
+									data-edition-price="<?php echo esc_attr( $edition['price'] ); ?>"
+									<?php if ( ! empty( $edition['add_to_cart_url'] ) ) : ?>
+										data-add-to-cart-url="<?php echo esc_url( $edition['add_to_cart_url'] ); ?>"
+									<?php endif; ?>
+								>
 									<span class="ev-edition__name"><?php echo esc_html( $edition['name'] ); ?></span>
 									<span class="ev-edition__price"><?php echo esc_html( $edition['price'] ); ?></span>
 									<span class="ev-edition__detail"><?php echo esc_html( $edition['detail'] ); ?></span>
@@ -109,8 +121,8 @@ $books = function_exists( 'ev_get_shop_books' ) ? ev_get_shop_books() : ev_get_c
 								sprintf(
 									/* translators: 1: edition name, 2: price */
 									__( 'Buy Now · %1$s · %2$s', 'eleanor-vance' ),
-									$book['editions'][0]['name'],
-									$book['editions'][0]['price']
+									$editions[0]['name'],
+									$editions[0]['price']
 								)
 							);
 							?>
