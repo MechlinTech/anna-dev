@@ -412,7 +412,7 @@ function ev_enqueue_assets() {
 
 	wp_add_inline_script(
 		'ev-tailwind-cdn',
-		"tailwind.config = { darkMode: 'class', theme: { extend: { fontFamily: { serif: ['Playfair Display', 'Georgia', 'serif'], sans: ['Manrope', 'system-ui', 'sans-serif'] } } } };"
+		"tailwind.config = { darkMode: 'class', theme: { extend: { fontFamily: { serif: ['Playfair Display', 'Georgia', 'serif'], sans: ['Playfair Display', 'Georgia', 'serif'] } } } };"
 	);
 
 	wp_enqueue_script(

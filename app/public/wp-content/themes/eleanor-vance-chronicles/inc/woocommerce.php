@@ -36,6 +36,40 @@ function ev_wc_remove_sidebar() {
 add_action( 'wp', 'ev_wc_remove_sidebar' );
 
 /**
+ * Render WooCommerce product tab buttons right after the SKU/meta block in the summary.
+ */
+function ev_wc_summary_tabs() {
+	if ( ! function_exists( 'is_product' ) || ! is_product() ) {
+		return;
+	}
+
+	$product_tabs = apply_filters( 'woocommerce_product_tabs', array() );
+	if ( empty( $product_tabs ) ) {
+		return;
+	}
+	?>
+	<div class="ev-wc-summary-tabs" role="tablist" aria-label="<?php esc_attr_e( 'Product details tabs', 'eleanor-vance' ); ?>">
+		<ul>
+			<?php
+			$first = true;
+			foreach ( $product_tabs as $key => $product_tab ) :
+				?>
+				<li class="<?php echo esc_attr( $key ); ?>_tab<?php echo $first ? ' active' : ''; ?>" role="presentation">
+					<a href="#tab-<?php echo esc_attr( $key ); ?>" data-ev-wc-tab="<?php echo esc_attr( $key ); ?>">
+						<?php echo wp_kses_post( apply_filters( 'woocommerce_product_' . $key . '_tab_title', $product_tab['title'], $key ) ); ?>
+					</a>
+				</li>
+				<?php
+				$first = false;
+			endforeach;
+			?>
+		</ul>
+	</div>
+	<?php
+}
+add_action( 'woocommerce_single_product_summary', 'ev_wc_summary_tabs', 45 );
+
+/**
  * Add a theme body class on WooCommerce Cart, Checkout, Account, and Product pages.
  *
  * @param array<int,string> $classes Existing body classes.
@@ -184,6 +218,12 @@ function ev_wc_shop_products() {
 		$image_url = $image_id ? wp_get_attachment_image_url( $image_id, 'large' ) : wc_placeholder_img_src( 'large' );
 
 		if ( $featured_id && $pid === $featured_id ) {
+			$img_rel  = '/assets/images/book-two-lumps-hardcover.gif';
+			$img_path = get_template_directory() . $img_rel;
+			if ( file_exists( $img_path ) ) {
+				$image_url = add_query_arg( 'ver', (string) filemtime( $img_path ), get_template_directory_uri() . $img_rel );
+			}
+		} elseif ( false !== stripos( $product->get_name(), 'Coloring Book' ) ) {
 			$gif_rel  = '/assets/images/book-two-lumps-coloring.gif';
 			$gif_path = get_template_directory() . $gif_rel;
 			if ( file_exists( $gif_path ) ) {

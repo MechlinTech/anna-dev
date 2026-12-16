@@ -447,8 +447,8 @@ function ev_default_los_story_sections() {
 			'look'         => 'los',
 			'title'        => __( 'Two Lumps of Sugar: Expect the Unexpected', 'eleanor-vance' ),
 			'text'         => __( "In the Kingdom of Freedom, a princess wants a way out. A quiet boy is being prepared for a future he knows nothing about. And an ancient enemy has been waiting centuries for the right moment.\n\nThirteen-year-old Barr’e has little patience for being told what to do. Fearless, independent, and fiercely rebellious, she longs to escape the restrictions of royal life.\n\nRaven’s life could hardly be more different. Adopted at birth and raised by Elroy, he is shy, thoughtful, and unaware that his upbringing has been quietly preparing him to become a leader. When destiny draws him and Barr’e together, powerful forces threaten to keep them apart.", 'eleanor-vance' ),
-			'image'        => 'theme:images/book-two-lumps-coloring.gif',
-			'image_alt'    => __( 'Two Lumps of Sugar coloring companion book mockup', 'eleanor-vance' ),
+			'image'        => 'theme:images/book-two-lumps-hardcover.gif',
+			'image_alt'    => __( 'Two Lumps of Sugar: Expect the Unexpected hardcover book', 'eleanor-vance' ),
 			'image_2'      => ev_theme_gif_token( 'spider_ballet_clear' ),
 			'image_2_alt'  => __( 'Silkwyn, an animated ballet spider hanging from golden silk', 'eleanor-vance' ),
 			'image_side'   => 'right',
@@ -1743,6 +1743,87 @@ function ev_home_barre_home_png_v1() {
 	update_option( 'ev_home_barre_home_png_v1', 1, false );
 }
 add_action( 'init', 'ev_home_barre_home_png_v1', 50 );
+
+/**
+ * Update Home "begin-adventure" section to display the static hardcover book image.
+ */
+function ev_home_book_cover_jpg_v1() {
+	if ( get_option( 'ev_home_book_cover_jpg_v1' ) ) {
+		return;
+	}
+
+	$option   = 'ev_sections_home';
+	$sections = get_option( $option, null );
+	if ( is_array( $sections ) ) {
+		foreach ( $sections as &$section ) {
+			if ( ! is_array( $section ) || empty( $section['uid'] ) || 'begin-adventure' !== $section['uid'] ) {
+				continue;
+			}
+			$section['image']     = 'theme:images/book-two-lumps-home.jpg';
+			$section['image_id']  = 0;
+			$section['image_alt'] = __( 'Two Lumps of Sugar: Expect the Unexpected hardcover book', 'eleanor-vance' );
+		}
+		unset( $section );
+		update_option( $option, $sections, false );
+	}
+
+	update_option( 'ev_home_book_cover_jpg_v1', 1, false );
+}
+add_action( 'init', 'ev_home_book_cover_jpg_v1', 51 );
+
+/**
+ * Update Home "begin-adventure" section to use the transparent PNG book cover.
+ */
+function ev_home_book_cover_png_v1() {
+	if ( get_option( 'ev_home_book_cover_png_v1' ) ) {
+		return;
+	}
+
+	$option   = 'ev_sections_home';
+	$sections = get_option( $option, null );
+	if ( is_array( $sections ) ) {
+		foreach ( $sections as &$section ) {
+			if ( ! is_array( $section ) || empty( $section['uid'] ) || 'begin-adventure' !== $section['uid'] ) {
+				continue;
+			}
+			$section['image']     = 'theme:images/book-two-lumps-home.png';
+			$section['image_id']  = 0;
+			$section['image_alt'] = __( 'Two Lumps of Sugar: Expect the Unexpected hardcover book', 'eleanor-vance' );
+		}
+		unset( $section );
+		update_option( $option, $sections, false );
+	}
+
+	update_option( 'ev_home_book_cover_png_v1', 1, false );
+}
+add_action( 'init', 'ev_home_book_cover_png_v1', 52 );
+
+/**
+ * Update Home "begin-adventure" section to use the animated hardcover book GIF.
+ */
+function ev_home_book_hardcover_gif_v1() {
+	if ( get_option( 'ev_home_book_hardcover_gif_v1' ) ) {
+		return;
+	}
+
+	$option   = 'ev_sections_home';
+	$sections = get_option( $option, null );
+	if ( is_array( $sections ) ) {
+		foreach ( $sections as &$section ) {
+			if ( ! is_array( $section ) || empty( $section['uid'] ) || 'begin-adventure' !== $section['uid'] ) {
+				continue;
+			}
+			$section['image']     = 'theme:images/book-two-lumps-hardcover.gif';
+			$section['image_id']  = 0;
+			$section['image_alt'] = __( 'Two Lumps of Sugar: Expect the Unexpected animated hardcover book', 'eleanor-vance' );
+		}
+		unset( $section );
+		update_option( $option, $sections, false );
+	}
+
+	update_option( 'ev_home_book_hardcover_gif_v1', 1, false );
+}
+add_action( 'init', 'ev_home_book_hardcover_gif_v1', 53 );
 
 /**
  * Contact-page familiar messengers (black-stage GIFs with purposeful copy).

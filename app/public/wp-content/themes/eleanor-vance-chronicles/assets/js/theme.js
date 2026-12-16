@@ -441,6 +441,23 @@ document.addEventListener('DOMContentLoaded', function () {
     };
   }
 
+  // Sync summary-positioned product tab pills with WooCommerce's native tab panels.
+  document.querySelectorAll('.ev-wc-summary-tabs').forEach(function (wrap) {
+    wrap.addEventListener('click', function (event) {
+      var link = event.target.closest('a[data-ev-wc-tab]');
+      if (!link) return;
+      event.preventDefault();
+      var key = link.getAttribute('data-ev-wc-tab');
+      var nativeLink = document.querySelector('.woocommerce-tabs ul.tabs a[href="#tab-' + key + '"]');
+      if (nativeLink) {
+        nativeLink.click();
+      }
+      wrap.querySelectorAll('li').forEach(function (li) {
+        li.classList.toggle('active', li === link.parentElement);
+      });
+    });
+  });
+
   // 6. Character dialog
   var castModal = document.getElementById('ev-cast-modal');
   var castPanel = castModal ? castModal.querySelector('.ev-cast-dialog__panel') : null;
