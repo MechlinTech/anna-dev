@@ -3963,20 +3963,26 @@ body.admin-bar header.fixed {
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  padding: 0.3rem 0.65rem;
+  padding: 0.35rem 0.7rem;
   border-radius: 0.45rem;
-  background: rgba(247, 243, 235, 0.96);
+  background: #ffffff;
   border: 1px solid rgba(212, 162, 74, 0.28);
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
   line-height: 0;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.ev-footer-powered__badge:hover {
+  opacity: 0.95;
+  transform: translateY(-1px);
 }
 
 footer .ev-footer-powered__logo,
 .ev-footer-powered__logo {
   display: block;
-  height: 40px !important;
+  height: 48px !important;
   width: auto !important;
-  max-width: 180px !important;
+  max-width: 190px !important;
   object-fit: contain;
 }
 
@@ -3987,7 +3993,7 @@ footer .ev-footer-powered__logo,
 
   footer .ev-footer-powered__logo,
   .ev-footer-powered__logo {
-    height: 32px !important;
+    height: 38px !important;
     max-width: 150px !important;
   }
 }
@@ -4842,7 +4848,7 @@ body.ev-wc-page.single-product div.product .related.products {
   border-top: 1px solid rgba(255, 255, 255, 0.1);
 }
 
-body.ev-wc-page.single-product div.product .related.products > h2 {
+body.ev-wc-page.single-product div.product .related.products>h2 {
   margin: 0 0 1.25rem;
   font-size: 1.75rem;
   color: #f5f1ea;
